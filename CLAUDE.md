@@ -28,7 +28,7 @@ Users → remove the MFA factor). Deploy the site and the `admin` function toget
 aal2 check refuses an older panel that can't do MFA ("Tvåstegsverifiering krävs"), so if the GitHub
 Pages deploy lags, the live panel is locked out until it lands.
 
-Admin panel → Mejl (`initMail` in `_admin/admin.js`): reminder e-mails for students and teachers who
+Admin panel → Mejl (`initMail` in `_admin/admin.js`, three steps: audience → e-mail from `MAIL_LIBRARY` → recipients and send; the earlier one-page view is kept as `initMailV1`, "Gamla vyn", until the user says it can go): reminder e-mails for students and teachers who
 signed in before but not in the last 7 days. Static so far: drafts (`MAIL_TEMPLATES`, placeholders
 `{förnamn}`/`{klass}`) are edited, previewed per recipient and saved in the browser's localStorage; the
 Skicka button is disabled until an e-mail service (Resend/Brevo, key stored only in Supabase) is wired
