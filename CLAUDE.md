@@ -99,7 +99,15 @@ recovery links that land on the site root.
 ## Styles
 
 `stitch-assets/tailwind.css` is a prebuilt Tailwind v3 file. After adding new
-classes, rebuild it (content: `*.html`, `_admin/*`, `stitch-assets/app.js`).
+classes, rebuild it (content: `*.html`, `utkast/**/*.html`, `utkast/**/*.js`, `_admin/*`,
+`stitch-assets/app.js`).
+
+## Filer
+
+`README.md` has a map of every page. Live pages stay in the repo root under their current
+names (they are the site's URLs; Supabase redirect URLs and e-mails point at them). Old
+prototypes live in `utkast/` (`plattform-v1/` = the pre-MVP platform, also in git tag
+`plattform-v1`); don't link to them from live pages.
 
 ## Integritet (GDPR)
 

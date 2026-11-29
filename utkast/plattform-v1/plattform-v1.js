@@ -1,6 +1,5 @@
 // ARKIV: hela plattformen före MVP (gammal dashboard med sidomeny, artiklar, events,
-// verktyg, min resa, profil). Används bara av index-stitch-preview.html och
-// stitch-preview-*.html. Samma version finns i git-taggen plattform-v1.
+// verktyg, min resa, profil). Används bara av sidorna i utkast/plattform-v1/. Samma version finns i git-taggen plattform-v1.
 // Shared Supabase client + auth/data helpers for the UngEkonom platform pages.
 const SUPABASE_URL = 'https://psvjlxqdqcuhmafqorlv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_yuBvIFJ1sU3sfLpC0P3rmA_lNdgxITd';
@@ -49,18 +48,18 @@ function levelFromXp(xp) {
 
 async function signOut() {
   await sb.auth.signOut();
-  location.href = 'index.html';
+  location.href = '../../index.html';
 }
 
 // Legacy lesson content ("next-up-links") calls this inline via onclick to
 // jump straight to another lesson id.
 window.openLektion = function (id) {
-  location.href = 'stitch-preview-lektion.html?id=' + encodeURIComponent(id);
+  location.href = 'lektion.html?id=' + encodeURIComponent(id);
 };
 
 // Legacy lesson content ("Du har klarat allt!") calls this to return home.
 window.goHome = function () {
-  location.href = 'index-stitch-preview.html';
+  location.href = 'start.html';
 };
 
 function renderSidebarChrome(profile) {
@@ -155,7 +154,7 @@ async function renderDashboard(data) {
       </div>`;
     if (continueSubtitle) continueSubtitle.textContent = `Delkurs: ${meta.label}`;
     if (continueCta) {
-      continueCta.href = `stitch-preview-lektion.html?id=${encodeURIComponent(nextUp.lesson.id)}`;
+      continueCta.href = `lektion.html?id=${encodeURIComponent(nextUp.lesson.id)}`;
       continueCta.innerHTML = `<span>${isResume ? 'Fortsätt lära' : 'Starta lektion'}</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>`;
     }
   } else if (continueTop) {
@@ -176,7 +175,7 @@ async function renderDashboard(data) {
       const catPct = catTotal ? Math.round((catCompleted / catTotal) * 100) : 0;
       const done = catTotal > 0 && catCompleted === catTotal;
       const firstLesson = catLessons[0];
-      const href = firstLesson ? `stitch-preview-lektion.html?id=${encodeURIComponent(firstLesson.id)}` : 'stitch-preview-kurser.html';
+      const href = firstLesson ? `lektion.html?id=${encodeURIComponent(firstLesson.id)}` : 'kurser.html';
       return `
         <a href="${href}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer">
           <div class="flex flex-col gap-space-md">
@@ -211,7 +210,7 @@ async function renderDashboard(data) {
     sb.from('articles').select('id, category, title, intro, read_minutes').order('order_index').limit(3).then(({ data: articles }) => {
       if (!articles || !articles.length) return;
       articlesGrid.innerHTML = articles.map(a => `
-        <a href="stitch-preview-artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 group">
+        <a href="artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 group">
           <span class="self-start px-2.5 py-1 rounded-full bg-primary-tint text-primary-deep font-label-md text-label-md">${ARTICLE_CATEGORY_LABELS[a.category] || a.category}</span>
           <h3 class="font-headline-3 text-headline-3 text-text-primary group-hover:text-primary-deep transition-colors leading-snug mt-2">${a.title}</h3>
           <p class="font-body-regular text-[14px] leading-relaxed text-text-secondary line-clamp-2">${a.intro}</p>
@@ -239,7 +238,7 @@ async function initLessonPage(ctx) {
   const root = document.getElementById('lesson-root');
   const lessonId = new URLSearchParams(location.search).get('id');
   if (!lessonId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary underline" href="stitch-preview-kurser.html">Gå till kurser →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary underline" href="kurser.html">Gå till kurser →</a></p>';
     return;
   }
 
@@ -268,11 +267,11 @@ async function initLessonPage(ctx) {
   if (navEl) {
     navEl.innerHTML = `
       ${prevLesson
-        ? `<a href="stitch-preview-lektion.html?id=${encodeURIComponent(prevLesson.id)}" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span>${prevLesson.title}</span></a>`
+        ? `<a href="lektion.html?id=${encodeURIComponent(prevLesson.id)}" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span>${prevLesson.title}</span></a>`
         : '<span></span>'}
       ${nextLesson
-        ? `<a href="stitch-preview-lektion.html?id=${encodeURIComponent(nextLesson.id)}" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span>${nextLesson.title}</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>`
-        : '<a href="stitch-preview-kurser.html" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span>Till kurser</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>'}
+        ? `<a href="lektion.html?id=${encodeURIComponent(nextLesson.id)}" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span>${nextLesson.title}</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>`
+        : '<a href="kurser.html" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-card hover:bg-surface-subdued shadow-sm font-label-md text-label-md text-text-secondary transition-all"><span>Till kurser</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>'}
     `;
   }
 
@@ -417,9 +416,9 @@ async function initLessonPage(ctx) {
         <p class="font-body-regular text-body-regular text-text-secondary mb-6">Du fick ${correctCount} av ${quiz.length} rätt (${score}%)${alreadyCompleted ? '' : ` och tjänade <strong>+${lesson.xp_reward} XP</strong>`}.</p>
         <div class="flex items-center justify-center gap-3">
           ${nextLesson
-            ? `<a href="stitch-preview-lektion.html?id=${encodeURIComponent(nextLesson.id)}" class="px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm flex items-center gap-2"><span>Nästa: ${nextLesson.title}</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>`
-            : `<a href="index-stitch-preview.html" class="px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">Till Hem</a>`}
-          <a href="stitch-preview-kurser.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all">Fler lektioner</a>
+            ? `<a href="lektion.html?id=${encodeURIComponent(nextLesson.id)}" class="px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm flex items-center gap-2"><span>Nästa: ${nextLesson.title}</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>`
+            : `<a href="start.html" class="px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">Till Hem</a>`}
+          <a href="kurser.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all">Fler lektioner</a>
         </div>
       </div>`;
   }
@@ -475,7 +474,7 @@ function initCoursesPage(ctx) {
             const p = progressByLesson.get(l.id);
             const badge = lessonStatusBadge(p?.status);
             return `
-            <a href="stitch-preview-lektion.html?id=${encodeURIComponent(l.id)}" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <a href="lektion.html?id=${encodeURIComponent(l.id)}" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="material-symbols-outlined text-[22px] ${badge.cls}">${badge.icon}</span>
                 <div class="flex flex-col min-w-0">
@@ -499,7 +498,7 @@ function initCoursesPage(ctx) {
         <h2 class="font-headline-2 text-headline-2 text-text-primary">Video lektioner</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <a href="stitch-preview-video.html" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+        <a href="video.html" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
           <div class="flex items-center gap-3 min-w-0">
             <span class="material-symbols-outlined text-[22px] text-text-tertiary">play_circle</span>
             <div class="flex flex-col min-w-0">
@@ -580,13 +579,13 @@ function initJourneyPage(ctx) {
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md mb-space-xl">${catCards}</div>
     <h2 class="font-headline-2 text-headline-2 text-text-primary mb-space-md">Avklarade lektioner</h2>
     ${completedList.length ? `<div class="flex flex-col gap-2">${completedList.map(({ p, lesson }) => `
-      <a href="stitch-preview-lektion.html?id=${encodeURIComponent(lesson.id)}" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all">
+      <a href="lektion.html?id=${encodeURIComponent(lesson.id)}" class="flex items-center justify-between gap-3 bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all">
         <div class="flex items-center gap-3">
           <span class="material-symbols-outlined text-[20px] text-positive-spruce">check_circle</span>
           <span class="font-label-md text-label-md text-text-primary">${lesson.title}</span>
         </div>
         <span class="font-caption-micro text-caption-micro text-text-tertiary">Quiz: ${p.quiz_score ?? '–'}%</span>
-      </a>`).join('')}</div>` : `<p class="font-body-regular text-body-regular text-text-secondary">Du har inte slutfört någon lektion än. <a class="text-primary underline" href="stitch-preview-kurser.html">Börja här →</a></p>`}
+      </a>`).join('')}</div>` : `<p class="font-body-regular text-body-regular text-text-secondary">Du har inte slutfört någon lektion än. <a class="text-primary underline" href="kurser.html">Börja här →</a></p>`}
   `;
 }
 
@@ -737,7 +736,7 @@ async function initProfilePage(ctx) {
     const steps = lesson.content?.steps?.length || 1;
     const pct = p ? Math.round(((p.current_step || 0) / steps) * 100) : 0;
     return `
-      <a href="stitch-preview-lektion.html?id=${encodeURIComponent(lesson.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-sm">
+      <a href="lektion.html?id=${encodeURIComponent(lesson.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-sm">
         <div class="flex items-center gap-space-xs">
           <span class="${meta.iconBg} ${meta.iconColor} font-caption-micro text-caption-micro px-2 py-0.5 rounded-full font-medium">${meta.label}</span>
           <span class="text-text-tertiary text-caption-micro font-caption-micro">• ${lesson.estimated_minutes} min</span>
@@ -774,9 +773,9 @@ async function initProfilePage(ctx) {
       </div>
       <div class="mt-4 pt-3 flex items-center justify-between font-caption-micro text-caption-micro text-text-tertiary">
         <span>${x.article.read_minutes} min lästid</span>
-        <a class="font-label-md text-label-md text-primary-container hover:underline" href="stitch-preview-artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
+        <a class="font-label-md text-label-md text-primary-container hover:underline" href="artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
       </div>
-    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary underline" href="stitch-preview-artiklar.html">Bläddra bland artiklar →</a></p>`;
+    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary underline" href="artiklar.html">Bläddra bland artiklar →</a></p>`;
 
   root.innerHTML = `
     <section class="relative bg-surface-card rounded-2xl shadow-sm p-space-xl mb-space-lg overflow-hidden">
@@ -891,7 +890,7 @@ async function initProfilePage(ctx) {
       <div class="flex flex-col">
         <div class="flex items-center justify-between mb-space-md">
           <div><h2 class="font-headline-2 text-headline-2 text-text-primary tracking-tight">Pågående kurser &amp; Nästa steg</h2><p class="font-body-regular text-body-regular text-text-secondary">Fortsätt där du slutade senast för att behålla din streak</p></div>
-          <a class="hidden sm:inline-flex items-center gap-space-xs font-label-md text-label-md text-primary-container hover:text-primary-deep" href="stitch-preview-kurser.html"><span>Se alla kurser</span><span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+          <a class="hidden sm:inline-flex items-center gap-space-xs font-label-md text-label-md text-primary-container hover:text-primary-deep" href="kurser.html"><span>Se alla kurser</span><span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">${nextStepsHtml}</div>
       </div>` : ''}
@@ -1029,7 +1028,7 @@ async function initArticlesPage() {
     <p class="font-body-regular text-body-regular text-text-secondary mb-space-lg">Fördjupning kring aktier, fonder och sparande.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
       ${articles.map(a => `
-        <a href="stitch-preview-artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2">
+        <a href="artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2">
           <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-tint text-primary-deep font-caption-micro text-caption-micro">${ARTICLE_CATEGORY_LABELS[a.category] || a.category}</span>
           <h3 class="font-headline-3 text-headline-3 text-text-primary">${a.title}</h3>
           <p class="font-body-regular text-[14px] text-text-secondary leading-relaxed line-clamp-3">${a.intro}</p>
@@ -1042,7 +1041,7 @@ async function initArticleReaderPage(ctx) {
   const root = document.getElementById('article-root');
   const articleId = new URLSearchParams(location.search).get('id');
   if (!articleId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary underline" href="stitch-preview-artiklar.html">Till artiklar →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary underline" href="artiklar.html">Till artiklar →</a></p>';
     return;
   }
   const { data: article, error } = await sb.from('articles').select('*').eq('id', articleId).single();
@@ -1070,7 +1069,7 @@ async function initArticleReaderPage(ctx) {
     <p class="font-body-medium text-body-medium text-text-secondary mb-space-lg">${article.intro}</p>
     <div class="prose-lesson">${article.body}</div>
     <div class="mt-space-xl pt-space-lg border-t border-border-subtle">
-      <a href="stitch-preview-artiklar.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all inline-flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Fler artiklar</span></a>
+      <a href="artiklar.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all inline-flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Fler artiklar</span></a>
     </div>`;
 
   const saveBtn = document.getElementById('save-article-btn');
@@ -1088,7 +1087,7 @@ async function initArticleReaderPage(ctx) {
 document.addEventListener('DOMContentLoaded', async () => {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) {
-    location.href = 'auth.html';
+    location.href = '../../auth.html';
     return;
   }
   const user = session.user;
