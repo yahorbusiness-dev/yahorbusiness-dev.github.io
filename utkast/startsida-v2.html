@@ -51,39 +51,41 @@ a{color:inherit;text-decoration:none}
 @media(max-width:420px){.hdr-logo{height:26px}.hdr-login{padding:0 10px}.hdr .btn{padding:10px 14px}}
 @media(min-width:900px){.hdr nav{display:flex}}
 
-/* Hero */
-.hero{position:relative;text-align:center;padding:72px 0 8px;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--blue-tint),rgba(239,246,255,0));pointer-events:none}
-.hero-curve{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none;opacity:.55}
-.hero .wrap{position:relative}
-.hero h1{font-size:clamp(38px,6.2vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:18px auto 0;max-width:13ch}
-.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue-deep),var(--blue) 55%,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{margin:20px auto 0;font-size:18px;max-width:36rem}
-.hero-cta{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.hero-cta .btn{font-size:16px;min-height:56px;padding:18px 34px}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;font-weight:500;color:var(--muted)}
+/* Hero: copy on the left, a 3D laptop on the right that opens as you scroll.
+   The whole hero is pinned (sticky) while the lid opens. */
+.stage{position:relative;height:230vh}
+.stage-sticky{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;overflow:hidden}
+.stage-sticky::before{content:"";position:absolute;right:-8%;top:-30%;width:min(900px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,.16),rgba(239,246,255,.5) 55%,rgba(239,246,255,0));pointer-events:none}
+.stage-sticky::after{content:"";position:absolute;left:-12%;bottom:-40%;width:620px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,129,.08),rgba(16,185,129,0));pointer-events:none}
+.hero-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding-top:28px;padding-bottom:16px}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr;align-items:center;gap:24px;padding-top:0;padding-bottom:0}}
+.proof{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--slate)}
+.proof-ic{width:26px;height:26px;border-radius:50%;background:var(--blue-tint);color:var(--blue-text);display:grid;place-items:center}
+.proof-ic .icon{font-size:16px}
+.hero-copy h1{font-size:clamp(36px,5.2vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:20px 0 0}
+.hero-copy h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue-deep),var(--blue) 55%,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy .lead{margin:20px 0 0;font-size:18px;max-width:30rem}
+.hero-cta{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-cta .btn{font-size:16px;min-height:56px;padding:18px 30px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:500;color:var(--muted)}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust .icon{font-size:16px;color:var(--green-text)}
-@media(max-width:639px){.hero{padding-top:48px}.hero-cta .btn{width:100%}}
-
-/* Laptop stage: a 3D laptop (utkast/laptop3d.js) opens as you scroll */
-.stage{position:relative;height:260vh;pointer-events:none}
-.stage-sticky{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden}
+.hero-visual{position:relative;height:100%;min-height:0}
 .laptop{position:absolute;inset:0}
 .laptop canvas{display:block;width:100%;height:100%}
-.laptop-fallback{display:none;position:absolute;left:50%;top:50%;width:min(860px,88vw);transform:translate(-50%,-50%);border-radius:18px;background:#0B1220;padding:12px;box-shadow:var(--shadow-lg)}
-.laptop-fallback img{border-radius:8px}
+.laptop-fallback{display:none;position:absolute;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);border-radius:16px;background:#0B0C0F;padding:10px;box-shadow:var(--shadow-lg)}
+.laptop-fallback img{border-radius:6px}
 .laptop.no-webgl .laptop-fallback{display:block}
-.float-box{position:absolute;left:50%;top:50%;width:min(900px,86vw);aspect-ratio:16/10;transform:translate(-50%,-46%)}
-.floater{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.floater{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .floater small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .floater .badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
 .floater.on{opacity:1;transform:none}
-.f-xp{left:0;bottom:12%}
+.f-xp{left:2%;bottom:14%}
 .f-xp .badge{background:var(--green-tint);color:var(--green-text)}
-.f-streak{right:0;top:4%;transition-delay:.12s}
+.f-streak{right:0;top:14%;transition-delay:.12s}
 .f-streak .badge{background:var(--amber-tint);color:var(--amber-text)}
-@media(max-width:639px){.stage{height:200vh}.f-xp{left:2%;bottom:6%}.f-streak{right:2%;top:-2%}.floater{padding:9px 12px;font-size:12px}.floater .badge{width:30px;height:30px}}
+@media(max-width:899px){.hero-copy{text-align:center}.hero-copy .lead{margin-left:auto;margin-right:auto}.hero-cta{align-items:center}.trust{justify-content:center}}
+@media(max-width:639px){.stage{height:190vh}.hero-copy h1{margin-top:14px}.hero-copy .lead{font-size:16px;margin-top:12px}.hero-cta{margin-top:20px;gap:10px}.hero-cta .btn{width:100%}.trust{display:none}.f-xp{left:0;bottom:6%}.f-streak{right:0;top:2%}.floater{padding:8px 12px;font-size:12px}.floater .badge{width:28px;height:28px}}
 
 /* Numbers */
 .stats{padding:24px 0 72px}
@@ -172,7 +174,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .stage{height:auto}.stage-sticky{position:relative;top:0;height:72vh;max-height:640px}
+  .stage{height:auto}.stage-sticky{position:relative;top:0;height:calc(100vh - 72px)}
   .floater{opacity:1;transform:none;transition:none}
   .rv{opacity:1;transform:none;transition:none}
 }
@@ -196,37 +198,30 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 </header>
 
 <main>
-  <!-- 1. Hero -->
-  <section class="hero">
-    <svg class="hero-curve" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#2563EB" stop-opacity="0"/><stop offset=".6" stop-color="#2563EB" stop-opacity=".18"/><stop offset="1" stop-color="#2563EB" stop-opacity=".35"/></linearGradient></defs>
-      <path d="M-20 560 C 360 540, 620 470, 860 360 S 1260 120, 1460 40" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="1400" cy="66" r="7" fill="#10B981" opacity=".55"/>
-    </svg>
-    <div class="wrap">
-      <span class="eyebrow"><span class="icon" aria-hidden="true" style="font-size:18px">trending_up</span>Ekonomi för livet</span>
-      <h1>Lär dig pengar på <em>5 minuter</em> om dagen</h1>
-      <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis, utan reklam och gjort för dig som är <span style="white-space:nowrap">16–25 år</span>.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="../auth.html?mode=register">Börja gratis<span class="icon" aria-hidden="true">arrow_forward</span></a>
-        <div class="trust">
-          <span><span class="icon" aria-hidden="true">check_circle</span>Klart på under en minut</span>
-          <span><span class="icon" aria-hidden="true">check_circle</span>Inget BankID</span>
-          <span><span class="icon" aria-hidden="true">check_circle</span>Utbildning, inte finansiell rådgivning</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Laptop that opens on scroll (3D, see laptop3d.js) -->
+  <!-- 1. Hero with the 3D laptop (pinned while the lid opens, see laptop3d.js) -->
   <div class="stage" data-stage>
     <div class="stage-sticky">
-      <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad, 6 dagars svit och 240 XP">
-        <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
-      </div>
-      <div class="float-box" aria-hidden="true">
-        <div class="floater f-xp" data-floater><span class="badge"><span class="icon">bolt</span></span><span>+50 XP<small>Lektion klar</small></span></div>
-        <div class="floater f-streak" data-floater><span class="badge"><span class="icon">local_fire_department</span></span><span>6 dagar i rad<small>Din svit</small></span></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="proof"><span class="proof-ic" aria-hidden="true"><span class="icon">school</span></span>70+ elever har börjat · Pilot på gymnasiet</span>
+          <h1>Lär dig pengar på <em>5 minuter</em> om dagen</h1>
+          <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis, utan reklam och gjort för dig som är <span style="white-space:nowrap">16–25 år</span>.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="../auth.html?mode=register">Börja gratis<span class="icon" aria-hidden="true">arrow_forward</span></a>
+            <div class="trust">
+              <span><span class="icon" aria-hidden="true">check_circle</span>Klart på under en minut</span>
+              <span><span class="icon" aria-hidden="true">check_circle</span>Inget BankID</span>
+              <span><span class="icon" aria-hidden="true">check_circle</span>Utbildning, inte rådgivning</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad, 6 dagars svit och 240 XP">
+            <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
+          </div>
+          <div class="floater f-xp" data-floater aria-hidden="true"><span class="badge"><span class="icon">bolt</span></span><span>+50 XP<small>Lektion klar</small></span></div>
+          <div class="floater f-streak" data-floater aria-hidden="true"><span class="badge"><span class="icon">local_fire_department</span></span><span>6 dagar i rad<small>Din svit</small></span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -370,24 +365,14 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     send(1);
     return;
   }
-  const hero = document.querySelector('.hero');
   const HDR = 72;
   let ticking = false, run = 1, p = 0;
-  // Pull the stage up under the hero so the closed laptop lies just below the
-  // call to action, already pinned: it starts opening on the first scroll.
-  function layout() {
-    stage.style.marginTop = '0px';
-    const heroBottom = hero.getBoundingClientRect().bottom + scrollY;
-    const stickyH = innerHeight - HDR;
-    const top = Math.max(HDR, heroBottom - stickyH * (innerWidth < 640 ? .26 : .16));
-    stage.style.marginTop = (top - heroBottom) + 'px';
-    run = Math.max(1, stage.offsetHeight - stickyH);
-  }
+  const layout = () => { run = Math.max(1, stage.offsetHeight - stage.firstElementChild.offsetHeight); };
   function update() {
     ticking = false;
     p = clamp((HDR - stage.getBoundingClientRect().top) / run);
     send(p);
-    floaters.forEach(f => f.classList.toggle('on', p > .66));
+    floaters.forEach(f => f.classList.toggle('on', p > .62));
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
