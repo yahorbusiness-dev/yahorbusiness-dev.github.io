@@ -11,172 +11,209 @@
 <style>
 :root{
   --blue:#2563EB;--blue-deep:#1E40AF;--blue-text:#004AC6;--blue-tint:#EFF6FF;--blue-light:#B4C5FF;--blue-line:#DBE1FF;
-  --green:#10B981;--green-text:#006C4A;--green-tint:#ECFDF5;--mint:#85F8C4;
+  --green:#10B981;--green-text:#006C4A;--green-tint:#ECFDF5;
   --amber-tint:#FEF3C7;--amber-text:#B45309;--amber-dark:#92400E;
-  --ink:#0F172A;--slate:#475569;--muted:#64748B;--silver:#94A3B8;--line:#E2E8F0;--grey:#F3F4F6;--bg:#F9FAFB;--white:#FFFFFF;
-  --r-sm:8px;--r:12px;--r-card:16px;--r-hero:24px;
-  --shadow:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(15,23,42,.06);--shadow-lg:0 24px 60px -18px rgba(15,23,42,.28);
+  --ink:#0F172A;--slate:#475569;--muted:#64748B;--line:#E2E8F0;--grey:#F3F4F6;--panel:#F3F5F9;--bg:#FBFBFC;--white:#FFFFFF;
+  --r:12px;--r-card:16px;--r-panel:32px;
+  --shadow:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 6px 18px rgba(15,23,42,.07);--shadow-lg:0 28px 60px -20px rgba(15,23,42,.30);
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --hdr:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
+[id]{scroll-margin-top:84px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.53;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 .icon{font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";font-size:20px;vertical-align:middle}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--blue-text)}
-.h2{font-size:clamp(28px,3.4vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.025em;margin:12px 0 0}
-.lead{font-size:17px;line-height:1.6;color:var(--slate);margin:16px 0 0;max-width:42rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 26px;border-radius:var(--r);font-weight:600;font-size:15px;line-height:1;transition:background .15s,transform .15s,box-shadow .15s;cursor:pointer;border:0;font-family:inherit}
+.display{font-size:clamp(40px,4.3vw,60px);line-height:1;font-weight:700;letter-spacing:-.04em;margin:0}
+.h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:0}
+.lead{font-size:18px;line-height:1.6;color:var(--slate);margin:18px 0 0;max-width:34rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;line-height:1;transition:background .15s,transform .15s,box-shadow .15s;cursor:pointer;border:0}
 .btn:active{transform:scale(.99)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(37,99,235,.7)}
 .btn-primary:hover{background:var(--blue-deep);transform:scale(1.01)}
-.btn-white{background:#fff;color:var(--ink);box-shadow:var(--shadow-md)}
-.btn-white:hover{background:var(--grey)}
-.link{color:var(--blue-text);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:44px}
-.link:hover{text-decoration:underline}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#1E293B}
 
 /* Header */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 8px rgba(15,23,42,.04)}
-.hdr .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.hdr nav{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--slate)}
+.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #EEF0F4}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr-logo{height:30px;width:auto}
+.hdr nav{display:none;gap:30px;font-size:14px;font-weight:500;color:var(--slate)}
 .hdr nav a:hover{color:var(--ink)}
 .hdr-actions{display:flex;align-items:center;gap:4px}
 .hdr-login{white-space:nowrap;font-size:14px;font-weight:600;color:var(--slate);padding:0 14px;min-height:44px;display:inline-flex;align-items:center}
 .hdr-login:hover{color:var(--ink)}
-.hdr .btn{min-height:40px;padding:10px 16px;font-size:14px;white-space:nowrap}
-.hdr-logo{height:32px;width:auto}
-@media(max-width:420px){.hdr-logo{height:26px}.hdr-login{padding:0 10px}.hdr .btn{padding:10px 14px}}
+.hdr .btn{min-height:40px;padding:10px 18px;font-size:14px;white-space:nowrap}
 @media(min-width:900px){.hdr nav{display:flex}}
+@media(max-width:420px){.hdr-logo{height:25px}.hdr-login{padding:0 10px}.hdr .btn{padding:10px 14px}}
 
-/* Hero: copy on the left, a 3D laptop on the right that opens as you scroll.
-   The whole hero is pinned (sticky) while the lid opens. */
-.stage{position:relative;height:230vh}
-.stage-sticky{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;overflow:hidden}
-.stage-sticky::before{content:"";position:absolute;right:-8%;top:-30%;width:min(900px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,.16),rgba(239,246,255,.5) 55%,rgba(239,246,255,0));pointer-events:none}
-.stage-sticky::after{content:"";position:absolute;left:-12%;bottom:-40%;width:620px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(16,185,129,.08),rgba(16,185,129,0));pointer-events:none}
-.hero-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding-top:28px;padding-bottom:16px}
-@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr;align-items:center;gap:24px;padding-top:0;padding-bottom:0}}
-.proof{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--slate)}
-.proof-ic{width:26px;height:26px;border-radius:50%;background:var(--blue-tint);color:var(--blue-text);display:grid;place-items:center}
-.proof-ic .icon{font-size:16px}
-.hero-copy h1{font-size:clamp(36px,5.2vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:20px 0 0}
-.hero-copy h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue-deep),var(--blue) 55%,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy .lead{margin:20px 0 0;font-size:18px;max-width:30rem}
-.hero-cta{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.hero-cta .btn{font-size:16px;min-height:56px;padding:18px 30px}
-.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:500;color:var(--muted)}
-.trust span{display:inline-flex;align-items:center;gap:6px}
-.trust .icon{font-size:16px;color:var(--green-text)}
+/* Pinned stages: an outer tall box, an inner box that sticks below the header */
+.pin{position:relative}
+.pin-inner{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:560px;overflow:hidden}
+
+/* 1. Hero panel with the 3D laptop */
+.hero-pin{height:220vh}
+.hero-pin .pin-inner{padding:16px 0}
+.panel{position:relative;height:100%;max-height:760px;margin:0 auto;max-width:1440px;width:calc(100% - 32px);border-radius:var(--r-panel);background:var(--panel);overflow:hidden}
+.panel-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr;max-width:1180px;margin:0 auto;padding:40px 24px 0}
+@media(min-width:900px){.panel-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr;align-items:center;column-gap:32px;padding:0 24px 0 56px}}
+.hero-copy .lead{font-size:18px;max-width:28rem}
+.hero-copy .btn{margin-top:30px}
+.hero-note{margin-top:16px;font-size:13px;color:var(--muted)}
 .hero-visual{position:relative;height:100%;min-height:0}
+/* Halftone glow behind the laptop */
+.halftone{position:absolute;right:-18%;bottom:-38%;width:110%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.55) 1.1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(closest-side,rgba(96,140,255,.55),rgba(147,180,255,.25) 55%,rgba(243,245,249,0) 72%);
+  -webkit-mask:radial-gradient(closest-side,#000 40%,transparent 72%);mask:radial-gradient(closest-side,#000 40%,transparent 72%);pointer-events:none}
 .laptop{position:absolute;inset:0}
 .laptop canvas{display:block;width:100%;height:100%}
-.laptop-fallback{display:none;position:absolute;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);border-radius:16px;background:#0B0C0F;padding:10px;box-shadow:var(--shadow-lg)}
+.laptop-fallback{display:none;position:absolute;left:6%;right:-6%;top:22%;border-radius:16px;background:#0B0C0F;padding:10px;box-shadow:var(--shadow-lg);transform:rotate(-4deg)}
 .laptop-fallback img{border-radius:6px}
 .laptop.no-webgl .laptop-fallback{display:block}
-.floater{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.floater small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-.floater .badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
-.floater.on{opacity:1;transform:none}
-.f-xp{left:2%;bottom:14%}
-.f-xp .badge{background:var(--green-tint);color:var(--green-text)}
-.f-streak{right:0;top:14%;transition-delay:.12s}
-.f-streak .badge{background:var(--amber-tint);color:var(--amber-text)}
-@media(max-width:899px){.hero-copy{text-align:center}.hero-copy .lead{margin-left:auto;margin-right:auto}.hero-cta{align-items:center}.trust{justify-content:center}}
-@media(max-width:639px){.stage{height:190vh}.hero-copy h1{margin-top:14px}.hero-copy .lead{font-size:16px;margin-top:12px}.hero-cta{margin-top:20px;gap:10px}.hero-cta .btn{width:100%}.trust{display:none}.f-xp{left:0;bottom:6%}.f-streak{right:0;top:2%}.floater{padding:8px 12px;font-size:12px}.floater .badge{width:28px;height:28px}}
+@media(max-width:899px){.panel-grid{text-align:center}.hero-copy .lead{margin-left:auto;margin-right:auto}.halftone{right:-40%;bottom:-30%;width:150%}}
+@media(max-width:639px){.hero-pin{height:180vh}.panel{width:calc(100% - 16px);border-radius:24px}.panel-grid{padding-top:32px}.hero-copy .lead{font-size:16px;margin-top:12px}.hero-copy .btn{margin-top:20px;width:100%}.hero-note{display:none}}
 
-/* Numbers */
-.stats{padding:24px 0 72px}
-.stats .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.stat{border-top:1px solid var(--line);padding-top:20px}
-.stat b{display:block;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em}
-.stat span{display:block;margin-top:8px;font-size:14px;color:var(--slate)}
-@media(min-width:768px){.stats .wrap{grid-template-columns:repeat(4,1fr)}}
+/* 2. Topic strip */
+.topics{padding:28px 0 8px;position:relative}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 38s linear infinite}
+.marquee.paused .marquee-track{animation-play-state:paused}
+.topic{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:#7B8494;white-space:nowrap}
+.topic .icon{font-size:22px;color:#9AA3B2}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.pause{position:absolute;right:24px;top:50%;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--slate);transform:translateY(-20%)}
+.pause .icon{font-size:18px}
 
-/* Section heads */
-section.block{padding:64px 0;overflow-x:clip}
-@media(min-width:768px){section.block{padding:96px 0}}
-.alt{background:var(--grey)}
-.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+/* 3. Statement with a network of sources */
+.net-pin{height:300vh}
+.net-stage{position:absolute;inset:0}
+.net-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.net-lines path{fill:none;stroke:#CBD2DC;stroke-width:1.2}
+.chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:#fff;box-shadow:var(--shadow-md);font-size:15px;font-weight:600;color:#3C4454;white-space:nowrap;will-change:transform,opacity}
+.chip .icon{font-size:20px;color:#7B8494}
+.chip.hot{color:var(--ink);box-shadow:0 10px 26px -8px rgba(15,23,42,.22)}
+.chip.hot .icon{color:var(--blue)}
+.net-copy{position:absolute;left:50%;top:50%;width:min(1000px,92vw);transform:translate(-50%,-50%);text-align:center;will-change:opacity,transform}
+.net-word{color:var(--blue);display:inline-block}
+.net-sub{font-size:clamp(20px,2.4vw,28px);font-weight:600;color:#6B7280;margin:22px 0 0}
+.net-phone{position:absolute;left:50%;top:54%;width:min(290px,54vw,calc((100vh - 68px) * .37));transform:translate(-50%,-50%);will-change:transform,opacity;opacity:0}
+.net-end{position:absolute;left:50%;top:3.5vh;transform:translateX(-50%);width:min(720px,92vw);margin:0;text-align:center;font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;opacity:0;will-change:opacity;background:rgba(251,251,252,.85);border-radius:14px;padding:6px 12px}
+@media(max-width:639px){.chip{padding:7px 11px;font-size:12px;border-radius:11px}.chip .icon{font-size:16px}.chip.m-hide{display:none}.net-pin{height:260vh}}
 
-/* Product tracks */
-.track{display:grid;gap:40px;align-items:center;margin-top:56px}
-@media(min-width:900px){.track{grid-template-columns:1fr 1fr;gap:72px}.track.flip .track-media{order:-1}}
-.track-label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--blue-tint);color:var(--blue-text);font-size:13px;font-weight:600}
-.track h3{font-size:clamp(24px,2.6vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:16px 0 0}
-.feat{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:22px}
-.feat li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
-.feat .plate{width:48px;height:48px;border-radius:var(--r);display:grid;place-items:center;background:var(--blue-tint);color:var(--blue-text)}
-.feat .plate .icon{font-size:26px}
-.feat li:nth-child(2) .plate{background:var(--green-tint);color:var(--green-text)}
-.feat li:nth-child(3) .plate{background:var(--amber-tint);color:var(--amber-text)}
-.feat strong{display:block;font-size:16px;font-weight:600}
-.feat p{margin:4px 0 0;color:var(--slate)}
-.track .link{margin-top:20px}
+/* Phone frame */
+.phone{position:relative;aspect-ratio:390/844;border-radius:44px;background:#111827;padding:9px;box-shadow:var(--shadow-lg),inset 0 0 0 1.5px #374151}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.phone-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .45s ease}
 
-.track-media{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
-.glow{position:absolute;inset:8% 6%;border-radius:40px;background:radial-gradient(closest-side,rgba(37,99,235,.18),rgba(37,99,235,0));filter:blur(10px)}
-.phone{position:relative;width:min(270px,62vw);aspect-ratio:390/844;border-radius:42px;background:#0B1220;padding:10px;box-shadow:var(--shadow-lg),inset 0 0 0 1.5px #2A3346}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:33px}
-.phone.back{position:absolute;width:min(230px,52vw);transform:translate(48%,6%) rotate(6deg);opacity:.98}
-.phone.front{transform:translateX(-18%) rotate(-3deg);z-index:1}
-.browser{position:relative;width:100%;border-radius:14px;background:#fff;box-shadow:var(--shadow-lg);overflow:hidden}
+/* 4. Steps: Lär, Förstå, Testa, Följ */
+.steps-pin{height:420vh}
+.steps-grid{height:100%;display:grid;grid-template-rows:auto 1fr;gap:12px;padding-top:28px}
+@media(min-width:900px){.steps-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr;align-items:center;gap:40px;padding-top:0}}
+.step-copy{position:relative;min-height:230px}
+.step-text{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.step-text.on{opacity:1;transform:none;pointer-events:auto}
+.step-text .lead{max-width:26rem}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;max-width:440px}
+.tab{background:none;border:0;padding:12px 0 0;text-align:left;font-size:14px;font-weight:600;color:#9AA3B2;cursor:pointer;position:relative;min-height:44px}
+.tab::before,.tab i{content:"";position:absolute;left:0;top:0;height:2px;border-radius:2px}
+.tab::before{right:0;background:#E5E7EB}
+.tab i{width:var(--fill,0%);background:var(--ink)}
+.tab.on{color:var(--ink)}
+.step-visual{position:relative;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.step-visual .phone{height:min(90%,640px);width:auto}
+.fcard{position:absolute;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);padding:16px 18px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+.fcard.on{opacity:1;transform:none}
+.fcard small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.fcard b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px}
+.num-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;min-width:240px}
+.num-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.num-list li > span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.bar{height:6px;border-radius:6px;background:#E5E7EB;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:60%;background:var(--blue);border-radius:6px}
+.badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.row{display:flex;align-items:center;gap:12px}
+.pos-a{left:0;top:20%}.pos-b{right:0;bottom:14%}.pos-c{right:4%;top:6%}.pos-d{left:0;bottom:20%}
+@media(max-width:899px){.step-copy{min-height:190px;text-align:center}.step-text .lead{margin-left:auto;margin-right:auto}.tabs{margin:14px auto 0}.step-visual .phone{height:min(96%,460px)}}
+@media(max-width:639px){.steps-pin{height:380vh}.step-copy{min-height:150px}.step-text .h2{font-size:30px}.step-text .lead{font-size:15px;margin-top:10px}.fcard{padding:10px 12px;border-radius:14px}.fcard b{font-size:13px}.num-list{min-width:170px;gap:8px}.pos-a{top:10%}.pos-b{bottom:6%}.pos-c{right:0;top:2%}.pos-d{bottom:10%}}
+
+/* 5. Teachers */
+section.block{padding:96px 0;overflow-x:clip}
+@media(max-width:639px){section.block{padding:64px 0}}
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px}}
+.browser{position:relative;width:100%;border-radius:16px;background:#fff;box-shadow:var(--shadow-lg);overflow:hidden}
 .browser-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:var(--grey);border-bottom:1px solid var(--line)}
 .browser-bar i{width:10px;height:10px;border-radius:50%;background:#D4DAE3}
 .browser-bar span{margin-left:12px;flex:1;max-width:260px;height:20px;border-radius:6px;background:#fff;font-size:11px;color:var(--muted);display:flex;align-items:center;padding:0 10px}
 .browser img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:var(--shadow-lg);font-size:13px;font-weight:600;z-index:3}
-.chip .icon{font-size:18px}
-.chip.c1{right:-1%;bottom:16%}.chip.c1 .icon{color:var(--green-text)}
-.chip.c2{right:0;top:6%}.chip.c2 .icon{color:var(--blue-text)}
-@media(max-width:639px){.phone.back{transform:translate(30%,6%) rotate(6deg)}.phone.front{transform:translateX(-14%) rotate(-3deg)}.chip.c1{right:0}.track-media{min-height:360px}}
+.feat{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:22px}
+.feat li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.plate{width:48px;height:48px;border-radius:var(--r);display:grid;place-items:center;background:var(--blue-tint);color:var(--blue-text)}
+.plate .icon{font-size:26px}
+.feat strong{display:block;font-size:16px;font-weight:600}
+.feat p{margin:4px 0 0;color:var(--slate)}
+.link{color:var(--blue-text);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:16px}
+.link:hover{text-decoration:underline}
 
-/* Reveal on scroll */
+/* 6. Social proof */
+.center{text-align:center}
+.quotes{display:grid;gap:24px;margin-top:48px}
+@media(min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{margin:0;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px;color:#fff;position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(8px)}
+.q1{background:linear-gradient(160deg,#1E40AF,#2563EB)}
+.q2{background:linear-gradient(160deg,#0F172A,#1E293B)}
+.q3{background:linear-gradient(160deg,#006C4A,#0E9F6E)}
+.quote blockquote{margin:0;font-size:19px;line-height:1.45;font-weight:600;position:relative;z-index:1}
+.quote figcaption{position:relative;z-index:1}
+.quote figcaption b{display:block;font-size:17px}
+.quote figcaption > span{font-size:14px;opacity:.85}
+.ph{background:var(--amber-tint);color:var(--amber-dark);border-radius:6px;padding:1px 6px;font-weight:600}
+
+/* 7. FAQ */
+.faq{max-width:760px;margin:48px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:600;cursor:pointer;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .icon{color:var(--muted);transition:transform .25s ease;flex:none}
+.faq details[open] summary .icon{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;color:var(--slate);max-width:44rem}
+.faq p a{color:var(--blue-text);font-weight:600;text-decoration:underline}
+
+/* 8. Final CTA */
+.final{padding:120px 0;background:#fff;border-top:1px solid #EEF0F4;border-bottom:1px solid #EEF0F4;text-align:center}
+.final .h2{font-size:clamp(34px,4.8vw,60px)}
+.final-sub{font-size:clamp(24px,3vw,38px);font-weight:600;color:#6B7280;letter-spacing:-.02em;margin:8px 0 0}
+.final .btn{margin-top:36px}
+.final-teacher{margin-top:18px;font-size:14px;color:var(--muted)}
+.final-teacher a{color:var(--blue-text);font-weight:600}
+.final-teacher a:hover{text-decoration:underline}
+
+/* 9. Footer */
+footer{padding:64px 0 40px;text-align:center}
+.foot-logo{height:30px;width:auto;margin:0 auto}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:28px;font-size:15px;font-weight:500;color:var(--slate)}
+.foot-links.small{font-size:13px;color:var(--muted);margin-top:18px}
+.foot-links a{min-height:32px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+.foot-legal{max-width:760px;margin:36px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:6px}
+
+/* Reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-/* Social proof */
-.quotes{display:grid;gap:24px;margin-top:48px}
-@media(min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
-.quote{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:20px}
-.quote .marks{font-size:44px;line-height:.6;color:var(--blue-light);font-weight:700;height:18px}
-.quote blockquote{margin:0;font-size:17px;line-height:1.55;font-weight:500;flex:1}
-.who{display:flex;align-items:center;gap:12px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-tint);color:var(--blue-text);display:grid;place-items:center;font-size:13px;font-weight:700}
-.who b{display:block;font-size:14px}
-.who span{font-size:13px;color:var(--muted)}
-.ph{background:var(--amber-tint);color:var(--amber-dark);border-radius:6px;padding:1px 6px;font-weight:600}
-.used{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 40px;color:var(--muted);font-size:14px;font-weight:500}
-.logo-ph{height:44px;min-width:180px;border-radius:var(--r);border:2px dashed var(--line);display:grid;place-items:center;font-size:13px;color:var(--amber-dark);background:var(--amber-tint)}
-.award{display:inline-flex;align-items:center;gap:8px}
-.award .icon{color:var(--amber-text)}
-
-/* Final CTA */
-.final{padding:32px 0 96px}
-.cta{position:relative;overflow:hidden;border-radius:var(--r-hero);background:linear-gradient(135deg,var(--blue-deep),var(--blue-text) 50%,var(--blue));color:#fff;text-align:center;padding:72px 24px;box-shadow:var(--shadow-lg)}
-.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
-.cta::before{width:340px;height:340px;right:-80px;top:-120px;background:rgba(255,255,255,.16)}
-.cta::after{width:280px;height:280px;left:-90px;bottom:-140px;background:rgba(16,185,129,.28)}
-.cta > *{position:relative}
-.cta .eyebrow{color:var(--blue-light)}
-.cta h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:14px 0 0}
-.cta p{margin:16px auto 0;max-width:34rem;font-size:17px;color:#DBE6FF}
-.cta .btn{margin-top:32px;font-size:16px;min-height:56px;padding:18px 34px}
-.cta .sub{margin-top:20px;font-size:14px;color:#DBE6FF}
-.cta .sub a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:639px){.cta .btn{width:100%}}
-
-footer{border-top:1px solid var(--line);background:#fff}
-footer .wrap{padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
-footer a:hover{color:var(--ink);text-decoration:underline}
-
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .stage{height:auto}.stage-sticky{position:relative;top:0;height:calc(100vh - 72px)}
-  .floater{opacity:1;transform:none;transition:none}
-  .rv{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  .rv,.step-text,.fcard,.phone-screen img,.faq summary .icon{transition:none}
+  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -186,8 +223,9 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   <div class="wrap">
     <a href="../index.html" aria-label="UngEkonom, till startsidan"><img class="hdr-logo" src="../stitch-assets/logo.svg" alt="UngEkonom"/></a>
     <nav aria-label="Huvudmeny">
-      <a href="#produkten">Så fungerar det</a>
+      <a href="#sa-fungerar-det">Så fungerar det</a>
       <a href="#larare">För lärare</a>
+      <a href="#fragor">Frågor</a>
       <a href="../var-vision.html">Om oss</a>
     </nav>
     <div class="hdr-actions">
@@ -198,154 +236,224 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 </header>
 
 <main>
-  <!-- 1. Hero with the 3D laptop (pinned while the lid opens, see laptop3d.js) -->
-  <div class="stage" data-stage>
-    <div class="stage-sticky">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="proof"><span class="proof-ic" aria-hidden="true"><span class="icon">school</span></span>70+ elever har börjat · Pilot på gymnasiet</span>
-          <h1>Lär dig pengar på <em>5 minuter</em> om dagen</h1>
-          <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis, utan reklam och gjort för dig som är <span style="white-space:nowrap">16–25 år</span>.</p>
-          <div class="hero-cta">
+  <!-- 1. Hero: a rounded panel, copy left, 3D laptop right (opens on scroll, see laptop3d.js) -->
+  <div class="pin hero-pin" data-pin="hero">
+    <div class="pin-inner">
+      <section class="panel" aria-labelledby="hero-title">
+        <div class="halftone" aria-hidden="true"></div>
+        <div class="panel-grid">
+          <div class="hero-copy">
+            <h1 class="display" id="hero-title">Lär dig pengar på 5 minuter om dagen</h1>
+            <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis och utan reklam.</p>
             <a class="btn btn-primary" href="../auth.html?mode=register">Börja gratis<span class="icon" aria-hidden="true">arrow_forward</span></a>
-            <div class="trust">
-              <span><span class="icon" aria-hidden="true">check_circle</span>Klart på under en minut</span>
-              <span><span class="icon" aria-hidden="true">check_circle</span>Inget BankID</span>
-              <span><span class="icon" aria-hidden="true">check_circle</span>Utbildning, inte rådgivning</span>
+            <p class="hero-note">För dig som är 16–25 år · Utbildning, inte finansiell rådgivning</p>
+          </div>
+          <div class="hero-visual">
+            <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En svart dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad">
+              <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
             </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad, 6 dagars svit och 240 XP">
-            <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 2. Topics strip -->
+  <section class="topics" aria-label="Ämnen i UngEkonom">
+    <div class="marquee" data-marquee>
+      <div class="marquee-track">
+        <span class="topic"><span class="icon" aria-hidden="true">account_balance_wallet</span>Budget</span>
+        <span class="topic"><span class="icon" aria-hidden="true">school</span>CSN</span>
+        <span class="topic"><span class="icon" aria-hidden="true">payments</span>Lön och skatt</span>
+        <span class="topic"><span class="icon" aria-hidden="true">savings</span>Sparande</span>
+        <span class="topic"><span class="icon" aria-hidden="true">trending_up</span>Aktier</span>
+        <span class="topic"><span class="icon" aria-hidden="true">pie_chart</span>Fonder</span>
+        <span class="topic"><span class="icon" aria-hidden="true">home</span>Att bo själv</span>
+        <span class="topic"><span class="icon" aria-hidden="true">credit_card</span>Lån och skulder</span>
+        <span class="topic"><span class="icon" aria-hidden="true">shield</span>Bedrägerier</span>
+        <span class="topic"><span class="icon" aria-hidden="true">percent</span>Ränta på ränta</span>
+        <span class="topic" aria-hidden="true"><span class="icon">account_balance_wallet</span>Budget</span>
+        <span class="topic" aria-hidden="true"><span class="icon">school</span>CSN</span>
+        <span class="topic" aria-hidden="true"><span class="icon">payments</span>Lön och skatt</span>
+        <span class="topic" aria-hidden="true"><span class="icon">savings</span>Sparande</span>
+        <span class="topic" aria-hidden="true"><span class="icon">trending_up</span>Aktier</span>
+        <span class="topic" aria-hidden="true"><span class="icon">pie_chart</span>Fonder</span>
+        <span class="topic" aria-hidden="true"><span class="icon">home</span>Att bo själv</span>
+        <span class="topic" aria-hidden="true"><span class="icon">credit_card</span>Lån och skulder</span>
+        <span class="topic" aria-hidden="true"><span class="icon">shield</span>Bedrägerier</span>
+        <span class="topic" aria-hidden="true"><span class="icon">percent</span>Ränta på ränta</span>
+      </div>
+    </div>
+    <button class="pause" type="button" data-pause aria-pressed="false" aria-label="Pausa rullande ämnen"><span class="icon" aria-hidden="true">pause</span></button>
+  </section>
+
+  <!-- 3. Statement: sources around the headline, then pulled into UngEkonom -->
+  <div class="pin net-pin" data-pin="net">
+    <div class="pin-inner">
+      <div class="net-stage" data-net>
+        <svg class="net-lines" aria-hidden="true"></svg>
+        <span class="chip" data-chip="TikTok"><span class="icon" aria-hidden="true">music_note</span>TikTok</span>
+        <span class="chip" data-chip="YouTube"><span class="icon" aria-hidden="true">smart_display</span>YouTube</span>
+        <span class="chip" data-chip="föräldrar"><span class="icon" aria-hidden="true">family_restroom</span>Föräldrar</span>
+        <span class="chip" data-chip="kompisar"><span class="icon" aria-hidden="true">group</span>Kompisar</span>
+        <span class="chip m-hide" data-chip="Instagram"><span class="icon" aria-hidden="true">photo_camera</span>Instagram</span>
+        <span class="chip" data-chip="Google"><span class="icon" aria-hidden="true">search</span>Google</span>
+        <span class="chip" data-chip="ChatGPT"><span class="icon" aria-hidden="true">smart_toy</span>ChatGPT</span>
+        <span class="chip m-hide" data-chip="poddar"><span class="icon" aria-hidden="true">mic</span>Poddar</span>
+        <span class="chip" data-chip="reklam"><span class="icon" aria-hidden="true">campaign</span>Reklam</span>
+        <span class="chip m-hide" data-chip="forum"><span class="icon" aria-hidden="true">forum</span>Forum</span>
+        <div class="net-copy" data-net-copy>
+          <h2 class="h2">I dag lär du dig om pengar via <span class="net-word" data-net-word>TikTok</span></h2>
+          <p class="net-sub">Allt finns. Men inte på ett ställe, och allt stämmer inte.</p>
+        </div>
+        <div class="net-phone" data-net-phone aria-hidden="true">
+          <div class="phone"><div class="phone-screen"><img src="../stitch-assets/img/v2/app-m-oversikt.webp" width="780" height="1688" alt="" loading="lazy"/></div></div>
+        </div>
+        <p class="net-end" data-net-end>UngEkonom samlar det som stämmer, i lektioner på fem minuter</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Steps -->
+  <div class="pin steps-pin" data-pin="steps" id="sa-fungerar-det">
+    <div class="pin-inner">
+      <div class="wrap steps-grid">
+        <div>
+          <div class="step-copy">
+            <div class="step-text on" data-step-text="0"><h2 class="h2">Pengar, förklarade</h2><p class="lead">Korta lektioner i steg, med exempel från din vardag: lönen, hyran och CSN.</p></div>
+            <div class="step-text" data-step-text="1"><h2 class="h2">Svåra saker, enkla ord</h2><p class="lead">Varje steg tar en sak i taget. Fetstil på det viktiga och exempel du känner igen.</p></div>
+            <div class="step-text" data-step-text="2"><h2 class="h2">Testa direkt</h2><p class="lead">Ett kort quiz efter varje lektion. Du får svar på en gång och vet att du har förstått.</p></div>
+            <div class="step-text" data-step-text="3"><h2 class="h2">Se hur du växer</h2><p class="lead">XP, svit och framsteg per lektion. Lite varje dag blir mycket på ett år.</p></div>
           </div>
-          <div class="floater f-xp" data-floater aria-hidden="true"><span class="badge"><span class="icon">bolt</span></span><span>+50 XP<small>Lektion klar</small></span></div>
-          <div class="floater f-streak" data-floater aria-hidden="true"><span class="badge"><span class="icon">local_fire_department</span></span><span>6 dagar i rad<small>Din svit</small></span></div>
+          <div class="tabs" role="tablist" aria-label="Så fungerar en lektion">
+            <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="0"><i></i>Lär</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="1"><i></i>Förstå</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="2"><i></i>Testa</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="3"><i></i>Följ</button>
+          </div>
+        </div>
+        <div class="step-visual">
+          <div class="phone">
+            <div class="phone-screen">
+              <img data-step-img="0" src="../stitch-assets/img/v2/app-m-steg1.webp" width="780" height="1688" loading="lazy" alt="Lektionssteg i mobilen: Lön och skatt, steg 1 av 3, med räkneexempel"/>
+              <img data-step-img="1" style="opacity:0" src="../stitch-assets/img/v2/app-lektion.webp" width="780" height="1688" loading="lazy" alt="Lektionssteg i mobilen: Så luras bedragare, med vanliga knep"/>
+              <img data-step-img="2" style="opacity:0" src="../stitch-assets/img/v2/app-quiz.webp" width="780" height="1688" loading="lazy" alt="Quizfråga i mobilen: Vad är en buffert? Rätt svar markerat i grönt"/>
+              <img data-step-img="3" style="opacity:0" src="../stitch-assets/img/v2/app-m-oversikt.webp" width="780" height="1688" loading="lazy" alt="Elevens översikt i mobilen: tre av fem lektioner klara"/>
+            </div>
+          </div>
+          <div class="fcard pill pos-c on" data-fcard="0" aria-hidden="true"><span class="icon" style="font-size:18px;color:var(--blue-text)">schedule</span><b>Fem minuter</b></div>
+          <div class="fcard pos-a on" data-fcard="0" aria-hidden="true"><small>Räkneexempel</small><b>25 000 kr brutto</b><b style="color:var(--green-text)">ca 20 000 kr netto</b></div>
+          <div class="fcard pos-b" data-fcard="1" aria-hidden="true">
+            <ol class="num-list">
+              <li><span>1</span><div><small>Knep</small><b>”Ditt konto är hotat”</b></div></li>
+              <li><span>2</span><div><small>Knep</small><b>”Ditt paket väntar”</b></div></li>
+              <li><span>3</span><div><small>Skydda dig</small><b>Ring banken direkt</b></div></li>
+            </ol>
+          </div>
+          <div class="fcard pos-a" data-fcard="2" aria-hidden="true"><div class="row"><span class="badge" style="background:var(--green-tint);color:var(--green-text)"><span class="icon">check</span></span><div><b>Rätt svar</b><small>Fråga 1 av 4</small></div></div></div>
+          <div class="fcard pill pos-c" data-fcard="2" aria-hidden="true"><span class="icon" style="font-size:18px;color:var(--green-text)">bolt</span><b>+50 XP</b></div>
+          <div class="fcard pos-d" data-fcard="3" aria-hidden="true"><div class="row"><span class="badge" style="background:var(--amber-tint);color:var(--amber-text)"><span class="icon">local_fire_department</span></span><div><b>6 dagar i rad</b><small>Din svit</small></div></div></div>
+          <div class="fcard pos-b" data-fcard="3" aria-hidden="true" style="min-width:200px"><small>Ek 2b</small><b>3 av 5 lektioner klara</b><div class="bar"><i></i></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Numbers -->
-  <section class="stats" aria-label="UngEkonom i siffror">
-    <div class="wrap">
-      <div class="stat rv"><b>70+</b><span>elever har börjat</span></div>
-      <div class="stat rv"><b>1</b><span>gymnasieskola i pilot</span></div>
-      <div class="stat rv"><b>5</b><span>lektioner i klasspaketet</span></div>
-      <div class="stat rv"><b>0 kr</b><span>för elever och lärare</span></div>
-    </div>
-  </section>
-
-  <!-- 2. Product: students and teachers -->
-  <section class="block alt" id="produkten">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow">Så fungerar det</span>
-        <h2 class="h2">Ett verktyg, två vägar in</h2>
-        <p class="lead">Eleverna lär sig i sin egen takt. Läraren ser hela klassen, utan extra rättning.</p>
-      </div>
-
-      <div class="track">
-        <div class="rv">
-          <span class="track-label"><span class="icon" aria-hidden="true" style="font-size:18px">school</span>För elever</span>
-          <h3>Ekonomi som går att förstå på bussen</h3>
-          <ul class="feat">
-            <li><span class="plate"><span class="icon" aria-hidden="true">schedule</span></span><div><strong>5 minuter per lektion</strong><p>Korta steg med exempel från vardagen: CSN, första lönen, hyran.</p></div></li>
-            <li><span class="plate"><span class="icon" aria-hidden="true">quiz</span></span><div><strong>Quiz efter varje lektion</strong><p>Du får svar direkt och vet att du har förstått.</p></div></li>
-            <li><span class="plate"><span class="icon" aria-hidden="true">trending_up</span></span><div><strong>XP och svit</strong><p>Se hur du växer, dag för dag.</p></div></li>
-          </ul>
-          <a class="link" href="../for-elever.html">Se hur en lektion fungerar<span class="icon" aria-hidden="true">arrow_forward</span></a>
-        </div>
-        <div class="track-media rv">
-          <div class="glow" aria-hidden="true"></div>
-          <div class="phone front"><img src="../stitch-assets/img/v2/app-lektion.webp" width="780" height="1688" loading="lazy" alt="Ett lektionssteg i mobilen: Så luras bedragare, steg 2 av 3"/></div>
-          <div class="phone back"><img src="../stitch-assets/img/v2/app-quiz.webp" width="780" height="1688" loading="lazy" alt="Quizfråga i mobilen: Vad är en buffert? Rätt svar markerat i grönt"/></div>
-          <div class="chip c1" aria-hidden="true"><span class="icon">check_circle</span>Rätt svar</div>
+  <!-- 5. Teachers -->
+  <section class="block" id="larare">
+    <div class="wrap split">
+      <div class="rv">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>ungekonom.se/larare</span></div>
+          <img src="../stitch-assets/img/v2/app-larare.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: elevlistan för klassen Ek 2b med hur många av fem lektioner varje elev har klarat"/>
         </div>
       </div>
-
-      <div class="track flip" id="larare">
-        <div class="rv">
-          <span class="track-label"><span class="icon" aria-hidden="true" style="font-size:18px">co_present</span>För lärare</span>
-          <h3>Hela klassen på en skärm</h3>
-          <ul class="feat">
-            <li><span class="plate"><span class="icon" aria-hidden="true">menu_book</span></span><div><strong>Färdigt lektionspaket</strong><p>Fem elevlektioner och en lärarhandledning att ladda ner.</p></div></li>
-            <li><span class="plate"><span class="icon" aria-hidden="true">group_add</span></span><div><strong>Klasskod på tio sekunder</strong><p>Eleverna går med själva. Du väljer hur många platser klassen har.</p></div></li>
-            <li><span class="plate"><span class="icon" aria-hidden="true">insights</span></span><div><strong>Se vem som behöver en knuff</strong><p>Framsteg per elev och lektion, utan att rätta ett enda prov.</p></div></li>
-          </ul>
-          <a class="link" href="../for-larare.html">Läs mer för lärare<span class="icon" aria-hidden="true">arrow_forward</span></a>
-        </div>
-        <div class="track-media rv">
-          <div class="glow" aria-hidden="true"></div>
-          <div class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>ungekonom.se/larare</span></div>
-            <img src="../stitch-assets/img/v2/app-larare.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: elevlistan för klassen Ek 2b med hur många av fem lektioner varje elev har klarat"/>
-          </div>
-          <div class="chip c2" aria-hidden="true"><span class="icon">groups</span>12 elever i Ek 2b</div>
-        </div>
+      <div class="rv">
+        <span class="eyebrow"><span class="icon" aria-hidden="true" style="font-size:18px">co_present</span>För lärare</span>
+        <h2 class="h2" style="margin-top:14px">Hela klassen på en skärm</h2>
+        <ul class="feat">
+          <li><span class="plate"><span class="icon" aria-hidden="true">menu_book</span></span><div><strong>Färdigt lektionspaket</strong><p>Fem elevlektioner och en lärarhandledning att ladda ner.</p></div></li>
+          <li><span class="plate"><span class="icon" aria-hidden="true">group_add</span></span><div><strong>Klasskod på tio sekunder</strong><p>Eleverna går med själva. Du väljer hur många platser klassen har.</p></div></li>
+          <li><span class="plate"><span class="icon" aria-hidden="true">insights</span></span><div><strong>Se vem som behöver en knuff</strong><p>Framsteg per elev och lektion, utan att rätta ett enda prov.</p></div></li>
+        </ul>
+        <a class="link" href="../for-larare.html">Läs mer för lärare<span class="icon" aria-hidden="true">arrow_forward</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 3. Social proof -->
-  <section class="block" id="omdomen">
+  <!-- 6. Social proof (placeholders until real quotes exist) -->
+  <section class="block" style="padding-top:24px">
     <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow">De som använder det</span>
-        <h2 class="h2">Testat i klassrummet</h2>
-        <p class="lead">Elever och lärare i vår pilot om hur det är att lära sig ekonomi med UngEkonom.</p>
-      </div>
+      <h2 class="h2 center rv">Testat i klassrummet</h2>
       <div class="quotes">
-        <figure class="quote rv">
-          <div class="marks" aria-hidden="true">”</div>
-          <blockquote><span class="ph">[Citat från elev]</span></blockquote>
-          <figcaption class="who"><span class="avatar" aria-hidden="true">E</span><span><b><span class="ph">[Förnamn]</span>, 17 år</b><span>Elev, <span class="ph">[Skolans namn]</span></span></span></figcaption>
-        </figure>
-        <figure class="quote rv">
-          <div class="marks" aria-hidden="true">”</div>
-          <blockquote><span class="ph">[Citat från elev]</span></blockquote>
-          <figcaption class="who"><span class="avatar" aria-hidden="true">E</span><span><b><span class="ph">[Förnamn]</span>, 18 år</b><span>Elev, <span class="ph">[Skolans namn]</span></span></span></figcaption>
-        </figure>
-        <figure class="quote rv">
-          <div class="marks" aria-hidden="true">”</div>
-          <blockquote><span class="ph">[Citat från lärare]</span></blockquote>
-          <figcaption class="who"><span class="avatar" aria-hidden="true">L</span><span><b><span class="ph">[Förnamn Efternamn]</span></b><span>Lärare i samhällskunskap, <span class="ph">[Skolans namn]</span></span></span></figcaption>
-        </figure>
-      </div>
-      <div class="used rv">
-        <span>Används på</span>
-        <span class="logo-ph">[Skolans logga]</span>
-        <span class="award"><span class="icon" aria-hidden="true">workspace_premium</span><span class="ph">[Utmärkelse, Business Gala 2026]</span></span>
+        <figure class="quote q1 rv"><blockquote><span class="ph">[Citat från elev]</span></blockquote><figcaption><b><span class="ph">[Förnamn]</span>, 17 år</b><span>Elev, <span class="ph">[Skolans namn]</span></span></figcaption></figure>
+        <figure class="quote q2 rv"><blockquote><span class="ph">[Citat från lärare]</span></blockquote><figcaption><b><span class="ph">[Förnamn Efternamn]</span></b><span>Lärare i samhällskunskap, <span class="ph">[Skolans namn]</span></span></figcaption></figure>
+        <figure class="quote q3 rv"><blockquote><span class="ph">[Citat från elev]</span></blockquote><figcaption><b><span class="ph">[Förnamn]</span>, 18 år</b><span>Elev, <span class="ph">[Skolans namn]</span></span></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- 4. Final CTA -->
+  <!-- 7. FAQ -->
+  <section class="block" id="fragor" style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="h2 center rv">Allt du behöver veta före första lektionen</h2>
+      <div class="faq rv">
+        <details><summary>Vad kostar UngEkonom?<span class="icon" aria-hidden="true">add</span></summary><p>Ingenting. Alla lektioner är gratis för elever och lärare, och det finns ingen reklam.</p></details>
+        <details><summary>Används riktiga pengar?<span class="icon" aria-hidden="true">add</span></summary><p>Nej. Du kopplar aldrig ett bankkonto och köper ingenting. Där du får testa att köpa aktier är det med låtsaspengar.</p></details>
+        <details><summary>Vem är UngEkonom för?<span class="icon" aria-hidden="true">add</span></summary><p>För dig som är 16–25 år och vill förstå pengar: budget, lön, sparande, lån och aktier. Lärare kan använda lektionerna med sin klass.</p></details>
+        <details><summary>Behöver jag BankID?<span class="icon" aria-hidden="true">add</span></summary><p>Nej. Du skapar ett konto med din e-postadress och ett lösenord.</p></details>
+        <details><summary>Hur kommer min klass igång?<span class="icon" aria-hidden="true">add</span></summary><p>Läraren skapar ett lärarkonto och får en klasskod när kontot är godkänt. Eleverna skapar ett elevkonto och skriver in koden under ”Gå med i din klass”.</p></details>
+        <details><summary>Vad händer med mina uppgifter?<span class="icon" aria-hidden="true">add</span></summary><p>Vi sparar bara det som behövs för att lektionerna ska fungera. Du kan radera ditt konto själv under Inställningar. Läs mer i vår <a href="../integritetspolicy.html">integritetspolicy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Final CTA -->
   <section class="final">
     <div class="wrap">
-      <div class="cta rv">
-        <span class="eyebrow">Gratis för alla</span>
-        <h2>Börja i dag. Det är gratis.</h2>
-        <p>Ett konto, alla lektioner. Ingen bindningstid och inga kort.</p>
-        <a class="btn btn-white" href="../auth.html?mode=register">Skapa gratis konto<span class="icon" aria-hidden="true">arrow_forward</span></a>
-        <p class="sub">Är du lärare? <a href="../larare-konto.html">Skapa en klass</a></p>
-      </div>
+      <h2 class="h2 rv">Lär dig i dag. Tacka dig själv sen</h2>
+      <p class="final-sub rv">UngEkonom är gratis</p>
+      <a class="btn btn-dark" href="../auth.html?mode=register">Skapa gratis konto<span class="icon" aria-hidden="true">arrow_forward</span></a>
+      <p class="final-teacher">Är du lärare? <a href="../larare-konto.html">Skapa en klass</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Innehållet är utbildning, inte finansiell rådgivning. · <a href="../integritetspolicy.html">Integritetspolicy</a> · <a href="../kontakt.html">Kontakt</a></span>
-    <span>© 2026 UngEkonom</span>
+    <img class="foot-logo" src="../stitch-assets/logo.svg" alt="UngEkonom"/>
+    <nav class="foot-links" aria-label="Sidfot">
+      <a href="../var-vision.html">Om UngEkonom</a>
+      <a href="../for-elever.html">För elever</a>
+      <a href="../for-larare.html">För lärare</a>
+      <a href="../for-gymnasieskolor.html">För skolor</a>
+      <a href="../samarbete.html">Samarbete</a>
+      <a href="../kontakt.html">Kontakt</a>
+    </nav>
+    <nav class="foot-links small" aria-label="Konto och villkor">
+      <a href="../integritetspolicy.html">Integritetspolicy</a>
+      <a href="../fragor-och-svar.html">Frågor och svar</a>
+      <a href="../auth.html">Logga in</a>
+      <a href="../larare-konto.html">Lärarinloggning</a>
+      <a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a>
+    </nav>
+    <div class="foot-legal">
+      <span>© 2026 UngEkonom</span>
+      <span>UngEkonom är utbildning, inte finansiell rådgivning.</span>
+    </div>
   </div>
 </footer>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const HDR = 68;
 
-  // Fade sections in once they enter the viewport
+  // Fade-in for static sections
   const rv = document.querySelectorAll('.rv');
   if (reduce || !('IntersectionObserver' in window)) rv.forEach(e => e.classList.add('in'));
   else {
@@ -353,32 +461,134 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     rv.forEach(e => io.observe(e));
   }
 
-  // Laptop: scroll progress p (0 closed, 1 open) is handed to the 3D model
-  const stage = document.querySelector('[data-stage]');
-  const floaters = document.querySelectorAll('[data-floater]');
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const send = p => { if (window.laptop3d) window.laptop3d.set(p); };
-  addEventListener('laptop3d-failed', () => floaters.forEach(f => f.classList.add('on')));
-  if (reduce) {
-    floaters.forEach(f => f.classList.add('on'));
-    addEventListener('laptop3d-ready', () => send(1));
-    send(1);
-    return;
+  // Topic strip pause button
+  const marquee = document.querySelector('[data-marquee]');
+  const pauseBtn = document.querySelector('[data-pause]');
+  pauseBtn.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('paused');
+    pauseBtn.setAttribute('aria-pressed', paused);
+    pauseBtn.setAttribute('aria-label', paused ? 'Spela upp rullande ämnen' : 'Pausa rullande ämnen');
+    pauseBtn.firstElementChild.textContent = paused ? 'play_arrow' : 'pause';
+  });
+
+  // Progress (0..1) through a pinned block
+  const pins = {};
+  document.querySelectorAll('[data-pin]').forEach(el => { pins[el.dataset.pin] = el; });
+  const progressOf = el => clamp((HDR - el.getBoundingClientRect().top) / Math.max(1, el.offsetHeight - el.firstElementChild.offsetHeight));
+
+  // --- Hero laptop ----------------------------------------------------
+  const sendLaptop = p => { if (window.laptop3d) window.laptop3d.set(p); };
+  let heroP = 0;
+  addEventListener('laptop3d-ready', () => sendLaptop(reduce ? 1 : heroP));
+
+  // --- Network of sources -------------------------------------------
+  const net = document.querySelector('[data-net]');
+  const chips = [...net.querySelectorAll('[data-chip]')];
+  const svg = net.querySelector('svg');
+  const copy = net.querySelector('[data-net-copy]');
+  const word = net.querySelector('[data-net-word]');
+  const phone = net.querySelector('[data-net-phone]');
+  const end = net.querySelector('[data-net-end]');
+  // Positions as fractions of the stage (x, y): a ring around the headline
+  const RING = [[.08, .26], [.28, .17], [.49, .23], [.7, .16], [.91, .25], [.91, .74], [.7, .83], [.49, .77], [.28, .84], [.08, .74]];
+  const RING_M = [[.2, .16], [.78, .12], [.84, .3], [.18, .84], [.78, .88], [.2, .7], [.82, .7]];
+  // Where each chip ends up beside the phone on wide screens: [side, y as a fraction, extra x]
+  const END = [[-1, .24, 0], [-1, .38, 60], [1, .38, 60], [1, .24, 0], [1, .54, 0], [1, .7, 60], [1, .84, 0], [-1, .54, 0], [-1, .84, 0], [-1, .7, 60]];
+  chips.forEach(() => svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')));
+  const paths = [...svg.querySelectorAll('path')];
+  let lastWord = -1;
+  function drawNet(p) {
+    const w = net.clientWidth, h = net.clientHeight, mobile = w < 640;
+    const visible = chips.filter(c => getComputedStyle(c).display !== 'none');
+    const ring = mobile ? RING_M : RING;
+    const pull = easeIO(clamp((p - .42) / .4));
+    const copyOut = clamp((p - .36) / .12);
+    const phoneIn = ease(clamp((p - .4) / .35));
+    const wi = Math.min(visible.length - 1, Math.floor(clamp(p / .38) * visible.length));
+    if (wi !== lastWord) {
+      lastWord = wi;
+      word.textContent = visible[wi].dataset.chip;
+      chips.forEach(c => c.classList.toggle('hot', c === visible[wi]));
+    }
+    copy.style.opacity = 1 - copyOut;
+    copy.style.transform = `translate(-50%, calc(-50% - ${copyOut * 40}px))`;
+    phone.style.opacity = phoneIn;
+    phone.style.transform = `translate(-50%, calc(-50% + ${(1 - phoneIn) * 45}vh)) scale(${mix(.9, 1, phoneIn)})`;
+    end.style.opacity = clamp((p - .78) / .12);
+    const cx = w / 2, cy = h / 2;
+    const half = mobile ? Math.min(w * .3, 110) : 175; // half width of the phone plus a gap
+    const pts = visible.map((c, i) => {
+      const [fx, fy] = ring[i % ring.length];
+      const bw = c.offsetWidth, bh = c.offsetHeight;
+      let side, tx, ty;
+      if (mobile) {
+        // Narrow screens: chips are pulled into the phone and fade away
+        side = fx < .5 ? -1 : 1;
+        tx = cx + side * (half - 20); ty = cy + (fy - .5) * h * .4;
+      } else {
+        const [sd, ey, ex] = END[i];
+        side = sd;
+        tx = cx + side * (half + 50 + ex + bw / 2); ty = ey * h;
+      }
+      const x = mix(fx * w, tx, pull), y = mix(fy * h, ty, pull);
+      c.style.transform = `translate(${(x - bw / 2).toFixed(1)}px, ${(y - bh / 2).toFixed(1)}px)`;
+      c.style.opacity = mobile ? (1 - clamp((pull - .55) / .4)).toFixed(3) : '1';
+      return [x, y, side, bw];
+    });
+    paths.forEach((pa, i) => {
+      if (i >= pts.length) { pa.setAttribute('d', ''); return; }
+      const [x, y, side, bw] = pts[i];
+      const [nx, ny] = pts[(i + 1) % pts.length];
+      // Before: a line to the next chip. After: a curve into the side of the phone.
+      const px = cx + side * (half - (mobile ? 30 : 40)), py = cy + (y - cy) * .3;
+      const sx = x - side * (bw / 2) * pull;
+      const ex = mix(nx, px, pull), ey = mix(ny, py, pull);
+      const qx = mix((sx + ex) / 2, (sx + px) / 2, pull), qy = mix((y + ey) / 2, y, pull);
+      pa.setAttribute('d', `M${sx.toFixed(1)},${y.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+      pa.style.opacity = mobile ? 1 - clamp((pull - .55) / .4) : (i === pts.length - 1 || i === 4) && pull < .5 ? 0 : 1;
+    });
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
-  const HDR = 72;
-  let ticking = false, run = 1, p = 0;
-  const layout = () => { run = Math.max(1, stage.offsetHeight - stage.firstElementChild.offsetHeight); };
+
+  // --- Steps --------------------------------------------------------
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const texts = [...document.querySelectorAll('[data-step-text]')];
+  const imgs = [...document.querySelectorAll('[data-step-img]')];
+  const cards = [...document.querySelectorAll('[data-fcard]')];
+  let curStep = 0;
+  function setStep(i) {
+    if (i === curStep) return;
+    curStep = i;
+    texts.forEach(t => t.classList.toggle('on', +t.dataset.stepText === i));
+    imgs.forEach(m => { m.style.opacity = +m.dataset.stepImg === i ? 1 : 0; });
+    cards.forEach(c => c.classList.toggle('on', +c.dataset.fcard === i));
+    tabs.forEach(t => { const on = +t.dataset.tab === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  }
+  function drawSteps(p) {
+    const n = tabs.length, f = p * n;
+    setStep(Math.min(n - 1, Math.floor(f)));
+    tabs.forEach((t, i) => t.style.setProperty('--fill', (clamp(f - i) * 100).toFixed(1) + '%'));
+  }
+  // Clicking a tab scrolls to that step
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const el = pins.steps, run = el.offsetHeight - el.firstElementChild.offsetHeight;
+    const y = el.getBoundingClientRect().top + scrollY - HDR + run * ((+t.dataset.tab + .5) / tabs.length);
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  // --- Frame loop on scroll -----------------------------------------
+  let ticking = false;
   function update() {
     ticking = false;
-    p = clamp((HDR - stage.getBoundingClientRect().top) / run);
-    send(p);
-    floaters.forEach(f => f.classList.toggle('on', p > .62));
+    heroP = reduce ? 1 : progressOf(pins.hero);
+    sendLaptop(heroP);
+    drawNet(progressOf(pins.net));
+    drawSteps(progressOf(pins.steps));
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { layout(); onScroll(); });
-  addEventListener('laptop3d-ready', () => send(p));
-  layout();
+  addEventListener('resize', onScroll);
+  if (document.fonts) document.fonts.ready.then(onScroll);
   update();
 })();
 </script>
