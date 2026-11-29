@@ -832,7 +832,308 @@ function fillMail(text, vars) {
   return out.replace(/\{klass\}/g, vars.klass || 'dina elever');
 }
 
+// The mail templates you can pick per audience (step 2). Each maps to a draft
+// key in MAIL_TEMPLATES; more reminders can be added here later.
+const MAIL_LIBRARY = {
+  student: [{ id: 'student', title: 'Påminnelse efter 7 dagar', text: 'Till elever som inte har loggat in på en vecka. Lockar tillbaka till nästa lektion.' }],
+  teacher: [{ id: 'teacher', title: 'Påminnelse efter 7 dagar', text: 'Till lärare som inte har loggat in på en vecka. Visar vägen till elevernas framsteg.' }],
+};
+
+// Mejl, step by step: 1 choose audience, 2 choose and edit the e-mail, 3 choose
+// recipients and send. The previous one-page view is kept as initMailV1
+// ("Gamla vyn") while we test.
 function initMail(root) {
+  const card = 'bg-surface-card rounded-2xl shadow-sm';
+  const btnPrimary = 'inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-colors';
+  const btnQuiet = 'inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-border-subtle hover:bg-surface-subdued text-text-secondary font-label-md text-label-md transition-colors';
+  const input = 'w-full px-3 py-2 rounded-xl border border-border-subtle bg-surface-card font-body-regular text-[14px] text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container';
+  const AUD = {
+    student: { label: 'Elever', one: 'elev', icon: 'school', lead: 'Elever som har loggat in tidigare men inte de senaste 7 dagarna.' },
+    teacher: { label: 'Lärare', one: 'lärare', icon: 'co_present', lead: 'Lärare som har loggat in tidigare men inte de senaste 7 dagarna.' },
+  };
+  const state = { step: 1, aud: null, tpl: null, drafts: loadMailDrafts(), users: null, classesByTeacher: new Map(), error: null, previewId: null, selected: new Set() };
+
+  const recipients = aud => !state.users ? [] : state.users
+    .filter(u => u.role === aud && u.last_sign_in_at && new Date(u.last_sign_in_at) < Date.now() - MAIL_INACTIVE_DAYS * 86400000)
+    .sort((a, b) => new Date(a.last_sign_in_at) - new Date(b.last_sign_in_at));
+  const varsFor = u => {
+    if (!u) return { name: state.aud === 'student' ? 'Alva' : 'Karin', klass: state.aud === 'teacher' ? 'Ek 1a' : '' };
+    const cls = state.classesByTeacher.get(u.id) || [];
+    return { name: u.name || '', klass: cls.length === 1 ? cls[0] : '' };
+  };
+
+  async function loadRecipients() {
+    try {
+      const [list, schools] = await Promise.all([api('list'), schoolApi('schools').catch(() => ({ schools: [] }))]);
+      for (const s of schools.schools || []) for (const c of s.classes || []) {
+        const arr = state.classesByTeacher.get(c.teacher_id) || [];
+        arr.push(c.name);
+        state.classesByTeacher.set(c.teacher_id, arr);
+      }
+      state.users = list.users || [];
+      if (state.step === 3 && !state.selected.size) state.selected = new Set(recipients(state.aud).map(u => u.id));
+    } catch (err) { state.error = err.message; }
+    render();
+  }
+
+  function go(step) {
+    state.step = step;
+    if (step === 3) state.selected = new Set(recipients(state.aud).map(u => u.id));
+    render();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function stepper() {
+    const steps = ['Målgrupp', 'Mejl', 'Mottagare och skicka'];
+    return `<ol class="flex flex-wrap items-center gap-2 mb-space-lg">${steps.map((label, i) => {
+      const n = i + 1, done = n < state.step, active = n === state.step;
+      const clickable = done;
+      return `<li class="flex items-center gap-2">
+        ${i ? '<span class="material-symbols-outlined text-[18px] text-text-tertiary">chevron_right</span>' : ''}
+        <${clickable ? `button type="button" data-goto="${n}"` : 'span'} class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-label-md text-label-md ${active ? 'bg-text-primary text-on-primary' : done ? 'bg-primary-tint text-primary-deep hover:underline' : 'bg-surface-card border border-border-subtle text-text-tertiary'}">
+          <span style="width:20px;height:20px" class="rounded-full flex items-center justify-center text-[12px] ${active ? 'bg-surface-card text-text-primary' : done ? 'bg-primary-container text-on-primary' : 'bg-surface-subdued'}">${done ? '<span class="material-symbols-outlined text-[14px]">check</span>' : n}</span>${label}
+        </${clickable ? 'button' : 'span'}>
+      </li>`;
+    }).join('')}</ol>`;
+  }
+
+  const notice = `
+    <div class="flex items-start gap-3 rounded-xl px-space-md py-3 bg-[#FEF3C7] mb-space-lg">
+      <span class="material-symbols-outlined text-[22px] text-[#B45309]">construction</span>
+      <p class="font-body-regular text-[14px] text-[#92400E]">Utskicket är inte kopplat än. Du kan gå igenom alla steg, men Skicka fungerar först när en e-posttjänst (till exempel Resend eller Brevo) är kopplad i Supabase.</p>
+    </div>`;
+
+  function previewHtml() {
+    const d = state.drafts[state.tpl];
+    const u = recipients(state.aud).find(r => r.id === state.previewId) || null;
+    const vars = varsFor(u);
+    const paras = t => fillMail(t, vars).split(/\n{2,}/).filter(p => p.trim())
+      .map(p => `<p style="margin:0 0 14px">${esc(p).replace(/\n/g, '<br/>')}</p>`).join('');
+    return `
+      <div class="${card} overflow-hidden">
+        <div class="px-space-lg py-3 bg-surface-subdued border-b border-border-subtle">
+          <p class="font-caption-micro text-caption-micro text-text-tertiary">${u ? `Till: ${esc(u.name || '')} &lt;${esc(u.email)}&gt;` : 'Exempel med påhittat namn'}</p>
+          <p class="font-label-md text-[15px] text-text-primary mt-1" data-preview-subject>${esc(fillMail(d.subject, vars))}</p>
+          <p class="font-caption-micro text-caption-micro text-text-secondary mt-0.5 truncate">${esc(fillMail(d.preheader, vars))}</p>
+        </div>
+        <div class="p-space-lg md:p-space-xl font-body-regular text-text-primary" style="font-size:15px;line-height:23px">
+          <img src="stitch-assets/logo.svg" alt="UngEkonom" class="h-8 w-auto mb-space-lg"/>
+          ${paras(d.body)}
+          ${d.button.trim() ? `<p style="margin:8px 0 22px"><span class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md">${esc(fillMail(d.button, vars))}<span class="material-symbols-outlined text-[18px]">arrow_forward</span></span></p>` : ''}
+          ${paras(d.after)}
+          <div class="border-t border-border-subtle pt-space-md mt-space-md font-caption-micro text-caption-micro text-text-tertiary">${paras(d.footer)}</div>
+        </div>
+      </div>`;
+  }
+
+  // Step 1: two big choices
+  function step1() {
+    const count = k => state.error ? '' : state.users ? `${recipients(k).length} har inte varit inne på ${MAIL_INACTIVE_DAYS} dagar` : 'Räknar mottagare…';
+    return `
+      <h2 class="font-headline-2 text-headline-2 text-text-primary">Vem ska få mejlet?</h2>
+      <p class="font-body-regular text-body-regular text-text-secondary mt-1 mb-space-lg">Välj målgrupp. Du väljer mejl och mottagare i nästa steg.</p>
+      ${state.error ? `<p class="font-body-regular text-[14px] text-critical-danger mb-space-md">Kunde inte hämta mottagare: ${esc(state.error)}</p>` : ''}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+        ${Object.entries(AUD).map(([k, a]) => `
+          <button type="button" data-aud="${k}" class="${card} p-space-lg md:p-space-xl text-left flex flex-col gap-space-sm hover:shadow-lg hover:-translate-y-1 transition-all focus:outline-none focus:ring-2 focus:ring-primary-container">
+            <span class="w-12 h-12 rounded-xl bg-primary-tint flex items-center justify-center"><span class="material-symbols-outlined text-[28px] text-primary-deep">${a.icon}</span></span>
+            <span class="font-headline-2 text-headline-2 text-text-primary mt-1">${a.label}</span>
+            <span class="font-body-regular text-[14px] text-text-secondary">${a.lead}</span>
+            <span class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container mt-1">${count(k)}<span class="material-symbols-outlined text-[18px]">arrow_forward</span></span>
+          </button>`).join('')}
+      </div>`;
+  }
+
+  // Step 2: pick the e-mail, then edit + preview it
+  function step2() {
+    const a = AUD[state.aud];
+    const lib = MAIL_LIBRARY[state.aud];
+    if (!state.tpl) return `
+      <h2 class="font-headline-2 text-headline-2 text-text-primary">Välj mejl till ${a.label.toLowerCase()}</h2>
+      <p class="font-body-regular text-body-regular text-text-secondary mt-1 mb-space-lg">Välj ett utkast. Du kan ändra texten innan du skickar.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+        ${lib.map(t => `
+          <button type="button" data-tpl="${t.id}" class="${card} p-space-lg text-left flex flex-col gap-2 hover:shadow-lg hover:-translate-y-1 transition-all focus:outline-none focus:ring-2 focus:ring-primary-container">
+            <span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary-deep"><span class="material-symbols-outlined text-[18px]">mail</span>${esc(t.title)}</span>
+            <span class="font-label-md text-[15px] text-text-primary">${esc(state.drafts[t.id].subject)}</span>
+            <span class="font-body-regular text-[14px] text-text-secondary">${esc(t.text)}</span>
+            <span class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container mt-1">Välj<span class="material-symbols-outlined text-[18px]">arrow_forward</span></span>
+          </button>`).join('')}
+        <div class="rounded-2xl border-2 border-border-subtle p-space-lg flex flex-col gap-2 justify-center" style="border-style:dashed">
+          <span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-text-tertiary"><span class="material-symbols-outlined text-[18px]">add</span>Fler mejl kommer senare</span>
+          <span class="font-body-regular text-[14px] text-text-tertiary">Till exempel välkomstmejl eller påminnelse efter 30 dagar.</span>
+        </div>
+      </div>
+      <div class="mt-space-lg"><button type="button" data-goto="1" class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Tillbaka</button></div>`;
+    const d = state.drafts[state.tpl];
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+        <form class="${card} p-space-lg md:p-space-xl flex flex-col gap-space-md" data-editor novalidate>
+          <div>
+            <p class="font-label-md text-label-md text-primary-deep">${esc(lib.find(t => t.id === state.tpl).title)} · ${a.label}</p>
+            <h2 class="font-headline-2 text-headline-2 text-text-primary mt-1">Ändra mejlet</h2>
+            <p class="font-body-regular text-[14px] text-text-secondary mt-1"><strong>{förnamn}</strong>${state.aud === 'teacher' ? ' och <strong>{klass}</strong>' : ''} fylls i för varje mottagare. Ändringarna syns direkt i förhandsvisningen.</p>
+          </div>
+          ${MAIL_FIELDS.map(f => `
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label-md text-label-md text-text-primary">${f.label}</span>
+              ${f.rows ? `<textarea name="${f.key}" rows="${f.rows}" class="${input}">${esc(d[f.key])}</textarea>` : `<input name="${f.key}" type="text" value="${esc(d[f.key])}" class="${input}"/>`}
+              ${f.hint ? `<span class="font-caption-micro text-caption-micro text-text-tertiary">${f.hint}</span>` : ''}
+            </label>`).join('')}
+          <p class="font-caption-micro text-caption-micro text-text-tertiary">Knappen leder till ${esc(MAIL_TEMPLATES[state.tpl].link)}.${state.aud === 'teacher' ? ' Har läraren flera klasser, eller ingen, blir {klass} ”dina elever”.' : ''}</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-save class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">save</span>Spara utkast</button>
+            <button type="button" data-reset class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">restart_alt</span>Återställ</button>
+          </div>
+        </form>
+        <div class="flex flex-col gap-2 min-w-0">
+          <span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Förhandsvisning</span>
+          <div data-preview>${previewHtml()}</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-between gap-2 mt-space-lg">
+        <button type="button" data-back-tpl class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Byt mejl</button>
+        <button type="button" data-goto="3" class="${btnPrimary}">Välj mottagare<span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+      </div>`;
+  }
+
+  // Step 3: recipients (all ticked by default), preview per person, send
+  function step3() {
+    const a = AUD[state.aud];
+    const list = recipients(state.aud);
+    const n = list.filter(u => state.selected.has(u.id)).length;
+    const subject = state.drafts[state.tpl].subject;
+    let table;
+    if (state.error) table = `<p class="font-body-regular text-[14px] text-critical-danger">Kunde inte hämta mottagare: ${esc(state.error)}</p>`;
+    else if (!state.users) table = `<p class="font-body-regular text-[14px] text-text-tertiary">Hämtar mottagare…</p>`;
+    else if (!list.length) table = `<p class="font-body-regular text-[14px] text-text-secondary">Inga ${a.label.toLowerCase()} har varit borta i ${MAIL_INACTIVE_DAYS} dagar just nu.</p>`;
+    else table = `
+      <div class="overflow-x-auto"><table class="w-full text-left">
+        <thead><tr class="font-label-md text-[12px] text-text-tertiary uppercase tracking-wider">
+          <th class="pb-2 pr-3 w-8"><input type="checkbox" data-all aria-label="Välj alla" class="w-4 h-4 accent-primary" ${n === list.length ? 'checked' : ''}/></th>
+          <th class="pb-2 pr-4 font-semibold">Mottagare</th>
+          ${state.aud === 'teacher' ? '<th class="pb-2 pr-4 font-semibold">Klasser</th>' : ''}
+          <th class="pb-2 pr-4 font-semibold">Senast inloggad</th>
+          <th class="pb-2"><span class="sr-only">Förhandsvisa</span></th>
+        </tr></thead>
+        <tbody>${list.map(u => `
+          <tr class="border-t border-border-subtle">
+            <td class="py-3 pr-3"><input type="checkbox" data-pick="${u.id}" aria-label="Skicka till ${esc(u.name || u.email)}" class="w-4 h-4 accent-primary" ${state.selected.has(u.id) ? 'checked' : ''}/></td>
+            <td class="py-3 pr-4"><p class="font-label-md text-[14px] text-text-primary">${esc(u.name || '–')}</p><p class="font-caption-micro text-caption-micro text-text-tertiary">${esc(u.email)}</p></td>
+            ${state.aud === 'teacher' ? `<td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary">${esc((state.classesByTeacher.get(u.id) || []).join(', ') || '–')}</td>` : ''}
+            <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${ago(u.last_sign_in_at)}</td>
+            <td class="py-3 text-right"><button type="button" data-preview-user="${u.id}" class="inline-flex items-center gap-1 font-label-md text-[13px] ${state.previewId === u.id ? 'text-text-primary' : 'text-primary-container hover:underline'}"><span class="material-symbols-outlined text-[18px]">visibility</span>${state.previewId === u.id ? 'Visas' : 'Förhandsvisa'}</button></td>
+          </tr>`).join('')}</tbody>
+      </table></div>`;
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+        <section class="${card} p-space-lg md:p-space-xl min-w-0">
+          <h2 class="font-headline-2 text-headline-2 text-text-primary">Välj mottagare</h2>
+          <p class="font-body-regular text-[14px] text-text-secondary mt-1 mb-space-md">${a.lead} Alla är valda från början.</p>
+          ${table}
+        </section>
+        <div class="flex flex-col gap-2 min-w-0">
+          <span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Förhandsvisning</span>
+          <div data-preview>${previewHtml()}</div>
+        </div>
+      </div>
+      <div class="${card} p-space-lg mt-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+        <div class="min-w-0">
+          <p class="font-label-md text-label-md text-text-primary">Redo att skicka</p>
+          <p class="font-body-regular text-[14px] text-text-secondary mt-0.5">”${esc(subject)}” till <strong>${n}</strong> ${n === 1 ? a.one : a.label.toLowerCase()}.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-goto="2" class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Tillbaka</button>
+          <button type="button" data-send class="${btnPrimary}" ${n ? '' : 'disabled style="opacity:.5;cursor:not-allowed"'}><span class="material-symbols-outlined text-[18px]">send</span>Skicka till ${n}</button>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const body = state.step === 1 ? step1() : state.step === 2 ? step2() : step3();
+    root.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">${stepper()}
+        <button type="button" data-old class="font-label-md text-[13px] text-text-tertiary hover:text-text-primary hover:underline mb-space-lg">Gamla vyn</button>
+      </div>
+      ${notice}${body}`;
+  }
+
+  function updatePreview() {
+    const el = root.querySelector('[data-preview]');
+    if (el) el.innerHTML = previewHtml();
+  }
+
+  root.addEventListener('input', e => {
+    if (!e.target.closest('[data-editor]') || !e.target.name) return;
+    state.drafts[state.tpl][e.target.name] = e.target.value;
+    updatePreview();
+  });
+  root.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('[data-all]')) {
+      state.selected = t.checked ? new Set(recipients(state.aud).map(u => u.id)) : new Set();
+      render();
+    } else if (t.matches('[data-pick]')) {
+      t.checked ? state.selected.add(t.dataset.pick) : state.selected.delete(t.dataset.pick);
+      render();
+    }
+  });
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.old !== undefined) {
+      root.replaceChildren();
+      const fresh = document.createElement('div');
+      root.parentNode.replaceChild(fresh, root);
+      initMailV1(fresh);
+      const back = document.createElement('div');
+      back.className = 'flex justify-end mb-space-md';
+      back.innerHTML = '<button type="button" class="font-label-md text-[13px] text-primary-container hover:underline">Till nya vyn</button>';
+      back.firstChild.addEventListener('click', () => {
+        const again = document.createElement('div');
+        fresh.parentNode.replaceChild(again, fresh);
+        initMail(again);
+      });
+      fresh.prepend(back);
+      return;
+    }
+    if (b.dataset.aud) { state.aud = b.dataset.aud; state.tpl = null; state.previewId = null; go(2); return; }
+    if (b.dataset.tpl) { state.tpl = b.dataset.tpl; render(); return; }
+    if (b.dataset.backTpl !== undefined) { state.tpl = null; render(); return; }
+    if (b.dataset.goto) { const n = +b.dataset.goto; if (n === 1) { state.aud = null; state.tpl = null; } go(n); return; }
+    if (b.dataset.save !== undefined) {
+      const ok = saveMailDrafts(state.drafts);
+      toast(ok ? 'Utkastet är sparat i den här webbläsaren.' : 'Kunde inte spara i den här webbläsaren.', ok ? 'info' : 'error');
+      return;
+    }
+    if (b.dataset.reset !== undefined) {
+      const ok = await confirmDialog({ title: 'Återställ utkastet?', text: 'Texten går tillbaka till originalutkastet. Dina ändringar för det här mejlet försvinner.', confirmLabel: 'Återställ' });
+      if (!ok) return;
+      for (const f of MAIL_FIELDS) state.drafts[state.tpl][f.key] = MAIL_TEMPLATES[state.tpl][f.key];
+      saveMailDrafts(state.drafts);
+      render();
+      return;
+    }
+    if (b.dataset.previewUser) {
+      state.previewId = state.previewId === b.dataset.previewUser ? null : b.dataset.previewUser;
+      render();
+      return;
+    }
+    if (b.dataset.send !== undefined) {
+      saveMailDrafts(state.drafts);
+      modal(`
+        <h2 class="font-headline-2 text-headline-2 text-text-primary">Utskicket är inte kopplat än</h2>
+        <p class="font-body-regular text-body-regular text-text-secondary mt-2">Inget mejl har skickats. När en e-posttjänst är kopplad i Supabase skickas mejlet härifrån till de ${state.selected.size} mottagare du valt. Utkastet är sparat.</p>
+        <div class="flex justify-end mt-space-lg"><button type="button" data-close class="${btnPrimary}">Okej</button></div>`);
+    }
+  });
+
+  render();
+  loadRecipients();
+}
+
+// Previous one-page version of the Mejl tab, kept as "Gamla vyn" while testing.
+function initMailV1(root) {
   const card = 'bg-surface-card rounded-2xl shadow-sm';
   const btnPrimary = 'inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-colors';
   const btnQuiet = 'inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-border-subtle hover:bg-surface-subdued text-text-secondary font-label-md text-label-md transition-colors';
