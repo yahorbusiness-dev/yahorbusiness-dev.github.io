@@ -66,34 +66,24 @@ a{color:inherit;text-decoration:none}
 .trust .icon{font-size:16px;color:var(--green-text)}
 @media(max-width:639px){.hero{padding-top:48px}.hero-cta .btn{width:100%}}
 
-/* Laptop stage: the lid opens as you scroll */
-.stage{position:relative;height:250vh;pointer-events:none}
-.stage-sticky{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;pointer-events:none;perspective:3000px;perspective-origin:50% 40%;overflow:hidden}
-.laptop{--lid:-89deg;--tilt:-34deg;--scale:.86;position:relative;width:min(980px,90vw);transform-style:preserve-3d;transform:translateY(var(--lift,40px)) scale(var(--scale)) rotateX(var(--tilt));will-change:transform}
-.lid{position:relative;aspect-ratio:16/10.35;transform-origin:50% 100%;transform:rotateX(var(--lid));transform-style:preserve-3d;will-change:transform}
-.lid-front,.lid-back{position:absolute;inset:0;border-radius:18px 18px 4px 4px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.lid-front{background:#0B1220;padding:2.2% 2.2% 3.4%;box-shadow:inset 0 0 0 1.5px #2A3346}
-.lid-front::before{content:"";position:absolute;top:1%;left:50%;width:7px;height:7px;border-radius:50%;background:#1E293B;transform:translateX(-50%)}
-.screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#fff}
-.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
-.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%);opacity:var(--glare,1);pointer-events:none}
-.screen-off{position:absolute;inset:0;background:#0B1220;opacity:var(--off,1);pointer-events:none}
-.lid-back{transform:rotateX(180deg);background:linear-gradient(160deg,#E7ECF3,#C9D2DE);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-.lid-back::after{content:"";position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;border-radius:22%;background:var(--blue);transform:translate(-50%,-50%);opacity:.9;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.deck{position:absolute;left:-5.5%;right:-5.5%;top:100%;height:44%;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,#D5DCE6,#E9EEF4);border-radius:4px 4px 22px 22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
-.deck::before{content:"";position:absolute;left:9%;right:9%;top:8%;height:52%;border-radius:8px;background:repeating-linear-gradient(90deg,#C3CCD8 0 5.6%,transparent 5.6% 6.4%),repeating-linear-gradient(180deg,#C3CCD8 0 15%,transparent 15% 20%);opacity:.55}
-.deck::after{content:"";position:absolute;left:36%;right:36%;bottom:9%;height:26%;border-radius:8px;background:#CCD4DF}
-.lip{position:absolute;left:-5.5%;right:-5.5%;top:100%;height:14px;background:linear-gradient(180deg,#DCE2EA,#AEB8C6);border-radius:0 0 18px 18px;box-shadow:0 30px 50px -18px rgba(15,23,42,.45)}
-.lip::before{content:"";position:absolute;left:50%;top:0;width:15%;height:5px;transform:translateX(-50%);background:#A3AEBD;border-radius:0 0 8px 8px}
+/* Laptop stage: a 3D laptop (utkast/laptop3d.js) opens as you scroll */
+.stage{position:relative;height:260vh;pointer-events:none}
+.stage-sticky{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden}
+.laptop{position:absolute;inset:0}
+.laptop canvas{display:block;width:100%;height:100%}
+.laptop-fallback{display:none;position:absolute;left:50%;top:50%;width:min(860px,88vw);transform:translate(-50%,-50%);border-radius:18px;background:#0B1220;padding:12px;box-shadow:var(--shadow-lg)}
+.laptop-fallback img{border-radius:8px}
+.laptop.no-webgl .laptop-fallback{display:block}
+.float-box{position:absolute;left:50%;top:50%;width:min(900px,86vw);aspect-ratio:16/10;transform:translate(-50%,-46%)}
 .floater{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .floater small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .floater .badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
 .floater.on{opacity:1;transform:none}
-.f-xp{left:-3%;bottom:16%}
+.f-xp{left:0;bottom:12%}
 .f-xp .badge{background:var(--green-tint);color:var(--green-text)}
-.f-streak{right:-2%;top:12%;transition-delay:.12s}
+.f-streak{right:0;top:4%;transition-delay:.12s}
 .f-streak .badge{background:var(--amber-tint);color:var(--amber-text)}
-@media(max-width:639px){.stage{height:180vh}.f-xp{left:2%;bottom:-6%}.f-streak{right:2%;top:-14%}.floater{padding:9px 12px;font-size:12px}.floater .badge{width:30px;height:30px}.lip{height:9px}}
+@media(max-width:639px){.stage{height:200vh}.f-xp{left:2%;bottom:6%}.f-streak{right:2%;top:-2%}.floater{padding:9px 12px;font-size:12px}.floater .badge{width:30px;height:30px}}
 
 /* Numbers */
 .stats{padding:24px 0 72px}
@@ -182,9 +172,8 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .stage{height:auto}.stage-sticky{position:relative;top:0;height:auto;padding:24px 0 56px}
-  .laptop{--lid:0deg!important;--tilt:0deg!important;--scale:1!important;--lift:0px!important}
-  .screen-off{opacity:0!important}.floater{opacity:1;transform:none;transition:none}
+  .stage{height:auto}.stage-sticky{position:relative;top:0;height:72vh;max-height:640px}
+  .floater{opacity:1;transform:none;transition:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -229,23 +218,15 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </div>
   </section>
 
-  <!-- Laptop that opens on scroll -->
+  <!-- Laptop that opens on scroll (3D, see laptop3d.js) -->
   <div class="stage" data-stage>
     <div class="stage-sticky">
-      <div class="laptop" data-laptop>
-        <div class="lid">
-          <div class="lid-front">
-            <div class="screen">
-              <img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt="Elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad, 6 dagars svit och 240 XP" fetchpriority="high"/>
-              <div class="screen-off" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="lid-back" aria-hidden="true"></div>
-        </div>
-        <div class="deck" aria-hidden="true"></div>
-        <div class="lip" aria-hidden="true"></div>
-        <div class="floater f-xp" data-floater aria-hidden="true"><span class="badge"><span class="icon">bolt</span></span><span>+50 XP<small>Lektion klar</small></span></div>
-        <div class="floater f-streak" data-floater aria-hidden="true"><span class="badge"><span class="icon">local_fire_department</span></span><span>6 dagar i rad<small>Din svit</small></span></div>
+      <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad, 6 dagars svit och 240 XP">
+        <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
+      </div>
+      <div class="float-box" aria-hidden="true">
+        <div class="floater f-xp" data-floater><span class="badge"><span class="icon">bolt</span></span><span>+50 XP<small>Lektion klar</small></span></div>
+        <div class="floater f-streak" data-floater><span class="badge"><span class="icon">local_fire_department</span></span><span>6 dagar i rad<small>Din svit</small></span></div>
       </div>
     </div>
   </div>
@@ -377,47 +358,46 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     rv.forEach(e => io.observe(e));
   }
 
-  // Laptop: the lid opens, the laptop tilts up and the screen lights up as you scroll
+  // Laptop: scroll progress p (0 closed, 1 open) is handed to the 3D model
   const stage = document.querySelector('[data-stage]');
-  const laptop = document.querySelector('[data-laptop]');
   const floaters = document.querySelectorAll('[data-floater]');
-  if (reduce) { floaters.forEach(f => f.classList.add('on')); return; }
   const clamp = v => Math.min(1, Math.max(0, v));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const mix = (a, b, t) => a + (b - a) * t;
+  const send = p => { if (window.laptop3d) window.laptop3d.set(p); };
+  addEventListener('laptop3d-failed', () => floaters.forEach(f => f.classList.add('on')));
+  if (reduce) {
+    floaters.forEach(f => f.classList.add('on'));
+    addEventListener('laptop3d-ready', () => send(1));
+    send(1);
+    return;
+  }
   const hero = document.querySelector('.hero');
   const HDR = 72;
-  let ticking = false, run = 1;
+  let ticking = false, run = 1, p = 0;
   // Pull the stage up under the hero so the closed laptop lies just below the
   // call to action, already pinned: it starts opening on the first scroll.
   function layout() {
     stage.style.marginTop = '0px';
     const heroBottom = hero.getBoundingClientRect().bottom + scrollY;
-    const hinge = (innerHeight - HDR + laptop.offsetHeight) / 2;
-    const top = Math.max(HDR, heroBottom + Math.min(56, innerHeight * .06) - hinge);
+    const stickyH = innerHeight - HDR;
+    const top = Math.max(HDR, heroBottom - stickyH * (innerWidth < 640 ? .26 : .16));
     stage.style.marginTop = (top - heroBottom) + 'px';
-    run = Math.max(1, stage.offsetHeight - (innerHeight - HDR));
+    run = Math.max(1, stage.offsetHeight - stickyH);
   }
   function update() {
     ticking = false;
-    const p = clamp((HDR - stage.getBoundingClientRect().top) / run);
-    const open = ease(clamp(p / .62));
-    const settle = ease(clamp((p - .15) / .6));
-    laptop.style.setProperty('--lid', mix(-89, 0, open).toFixed(2) + 'deg');
-    laptop.style.setProperty('--tilt', mix(-34, -7, settle).toFixed(2) + 'deg');
-    laptop.style.setProperty('--scale', mix(.86, 1, settle).toFixed(3));
-    laptop.style.setProperty('--lift', mix(40, 0, settle).toFixed(1) + 'px');
-    laptop.style.setProperty('--off', (1 - clamp((open - .3) / .45)).toFixed(3));
-    laptop.style.setProperty('--glare', clamp((open - .6) / .4).toFixed(3));
-    const show = open > .97;
-    floaters.forEach(f => f.classList.toggle('on', show));
+    p = clamp((HDR - stage.getBoundingClientRect().top) / run);
+    send(p);
+    floaters.forEach(f => f.classList.toggle('on', p > .66));
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { layout(); onScroll(); });
+  addEventListener('laptop3d-ready', () => send(p));
   layout();
   update();
 })();
 </script>
+<script type="importmap">{"imports":{"three":"../stitch-assets/vendor/three-0.160.0/three.module.min.js"}}</script>
+<script type="module" src="laptop3d.js"></script>
 </body>
 </html>
