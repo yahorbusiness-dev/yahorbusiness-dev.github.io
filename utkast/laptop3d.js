@@ -40,12 +40,12 @@ const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
 const W = 3.0, D = 2.05, TB = 0.07, TL = 0.035, R = 0.09;
 const LID_H = D - 0.02;
 
-// ---- Materials: brand blue anodised aluminium ---------------------------
-const body = new THREE.MeshPhysicalMaterial({ color: 0x1f4fd6, metalness: 0.7, roughness: 0.3, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.75 });
-const well = new THREE.MeshPhysicalMaterial({ color: 0x173fae, metalness: 0.6, roughness: 0.42, envMapIntensity: 0.7 });
-const keyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.15, roughness: 0.55 });
-const pad = new THREE.MeshPhysicalMaterial({ color: 0x2a5ae0, metalness: 0.5, roughness: 0.2, clearcoat: 0.6, envMapIntensity: 0.8 });
-const bezel = new THREE.MeshStandardMaterial({ color: 0x070b14, metalness: 0.2, roughness: 0.35 });
+// ---- Materials: black aluminium, grey keys, white logo --------------------
+const body = new THREE.MeshPhysicalMaterial({ color: 0x16181d, metalness: 0.55, roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.3, envMapIntensity: 0.9 });
+const well = new THREE.MeshPhysicalMaterial({ color: 0x0b0c0f, metalness: 0.4, roughness: 0.55, envMapIntensity: 0.6 });
+const keyMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.1, roughness: 0.62 });
+const pad = new THREE.MeshPhysicalMaterial({ color: 0x1f2228, metalness: 0.35, roughness: 0.18, clearcoat: 0.8, envMapIntensity: 0.9 });
+const bezel = new THREE.MeshStandardMaterial({ color: 0x050608, metalness: 0.2, roughness: 0.3 });
 const screenMat = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
 
 const laptop = new THREE.Group();
@@ -129,29 +129,34 @@ const screen = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), screenMat);
 screen.position.set(0, LID_H - 0.075 - sh / 2, 0.0045);
 hinge.add(screen);
 
-// Logo on the back of the lid (white symbol with blue line and green dot)
+// White UngEkonom logo (symbol and wordmark) on the back of the lid
 const lc = document.createElement('canvas');
-lc.width = lc.height = 256;
-const lg = lc.getContext('2d');
-lg.fillStyle = '#ffffff';
-lg.beginPath();
-lg.roundRect(8, 8, 240, 240, 66);
-lg.fill();
-lg.strokeStyle = '#2563EB';
-lg.lineWidth = 20;
-lg.lineCap = lg.lineJoin = 'round';
-lg.beginPath();
-lg.moveTo(68, 156); lg.lineTo(108, 102); lg.lineTo(142, 136); lg.lineTo(176, 76);
-lg.stroke();
-lg.fillStyle = '#10B981';
-lg.strokeStyle = '#ffffff';
-lg.lineWidth = 10;
-lg.beginPath(); lg.arc(176, 76, 17, 0, Math.PI * 2); lg.fill(); lg.stroke();
+lc.width = 1024; lc.height = 256;
 const logoTex = new THREE.CanvasTexture(lc);
 logoTex.colorSpace = THREE.SRGBColorSpace;
-const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, metalness: 0.3, roughness: 0.3 }));
+logoTex.anisotropy = 8;
+function drawLogo() {
+  const g = lc.getContext('2d');
+  g.clearRect(0, 0, lc.width, lc.height);
+  // Symbol: white rounded square, dark rising line, white dot (brand "white" version)
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.roundRect(24, 32, 192, 192, 54); g.fill();
+  g.strokeStyle = '#16181d'; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(72, 160); g.lineTo(104, 117); g.lineTo(131, 144); g.lineTo(158, 96); g.stroke();
+  g.fillStyle = '#ffffff'; g.lineWidth = 8;
+  g.beginPath(); g.arc(158, 96, 13, 0, Math.PI * 2); g.fill(); g.stroke();
+  // Wordmark
+  g.fillStyle = '#ffffff';
+  g.font = '700 108px "Plus Jakarta Sans", system-ui, sans-serif';
+  g.textBaseline = 'middle';
+  g.fillText('UngEkonom', 262, 132);
+  logoTex.needsUpdate = true;
+}
+drawLogo();
+if (document.fonts) document.fonts.load('700 108px "Plus Jakarta Sans"').then(() => { drawLogo(); draw(); }).catch(() => {});
+const logo = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.34), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false }));
 logo.position.set(0, LID_H / 2, -TL - 0.001);
-logo.rotation.y = Math.PI;
+logo.rotation.set(0, Math.PI, Math.PI); // readable while the lid is closed
 hinge.add(logo);
 
 // ---- Screen texture ------------------------------------------------------
@@ -188,12 +193,12 @@ function draw() {
   hinge.rotation.x = mix(Math.PI / 2, -0.32, open);
   // Screen lights up during the last part of the opening
   screenMat.color.copy(black).lerp(white, clamp((open - .45) / .45));
-  // Camera: from above to a three-quarter front view, closer when open
-  const elev = mix(68, 17, turn) * Math.PI / 180;
-  const azim = mix(0, -26, turn) * Math.PI / 180;
-  const fit = Math.max(1, 1.08 / camera.aspect);
-  const dist = mix(10.5, 8.4, turn) * fit;
-  target.set(mix(0, camera.aspect < 1 ? -0.3 : -0.12, turn), mix(0.05, 0.72, turn), mix(0.1, -0.15, turn));
+  // Camera: closed laptop seen at an angle from above -> open three-quarter view
+  const elev = mix(48, 15, turn) * Math.PI / 180;
+  const azim = mix(-38, -30, turn) * Math.PI / 180;
+  const fit = Math.max(1, 1.25 / camera.aspect);
+  const dist = mix(7.7, 7.1, turn) * fit;
+  target.set(mix(0.05, -0.05, turn), mix(0.0, 0.78, turn), mix(0.15, -0.2, turn));
   camera.position.set(
     target.x + dist * Math.cos(elev) * Math.sin(azim),
     target.y + dist * Math.sin(elev),
@@ -201,7 +206,7 @@ function draw() {
   );
   camera.lookAt(target);
   // A gentle turn of the whole laptop toward the viewer as it opens
-  laptop.rotation.y = mix(0.0, 0.1, turn);
+  laptop.rotation.y = mix(-0.12, 0.08, turn);
   renderer.render(scene, camera);
 }
 
