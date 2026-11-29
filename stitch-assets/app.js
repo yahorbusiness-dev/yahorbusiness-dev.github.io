@@ -1472,9 +1472,9 @@ async function initProfilePage(ctx) {
       </div>
       <div class="mt-4 pt-3 flex items-center justify-between font-caption-micro text-caption-micro text-text-tertiary">
         <span>${x.article.read_minutes} min lästid</span>
-        <a class="font-label-md text-label-md text-primary-container hover:underline" href="stitch-preview-artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
+        <a class="font-label-md text-label-md text-primary-container hover:underline" href="utkast/plattform-v1/artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
       </div>
-    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary underline" href="stitch-preview-artiklar.html">Bläddra bland artiklar →</a></p>`;
+    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary underline" href="utkast/plattform-v1/artiklar.html">Bläddra bland artiklar →</a></p>`;
 
   root.innerHTML = `
     <section class="relative bg-surface-card rounded-2xl shadow-sm p-space-xl mb-space-lg overflow-hidden">
@@ -1727,7 +1727,7 @@ async function initArticlesPage() {
     <p class="font-body-regular text-body-regular text-text-secondary mb-space-lg">Fördjupning kring aktier, fonder och sparande.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
       ${articles.map(a => `
-        <a href="stitch-preview-artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2">
+        <a href="utkast/plattform-v1/artikel.html?id=${encodeURIComponent(a.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2">
           <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-tint text-primary-deep font-caption-micro text-caption-micro">${ARTICLE_CATEGORY_LABELS[a.category] || a.category}</span>
           <h3 class="font-headline-3 text-headline-3 text-text-primary">${a.title}</h3>
           <p class="font-body-regular text-[14px] text-text-secondary leading-relaxed line-clamp-3">${a.intro}</p>
@@ -1740,7 +1740,7 @@ async function initArticleReaderPage(ctx) {
   const root = document.getElementById('article-root');
   const articleId = new URLSearchParams(location.search).get('id');
   if (!articleId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary underline" href="stitch-preview-artiklar.html">Till artiklar →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary underline" href="utkast/plattform-v1/artiklar.html">Till artiklar →</a></p>';
     return;
   }
   const { data: article, error } = await sb.from('articles').select('*').eq('id', articleId).single();
@@ -1768,7 +1768,7 @@ async function initArticleReaderPage(ctx) {
     <p class="font-body-medium text-body-medium text-text-secondary mb-space-lg">${article.intro}</p>
     <div class="prose-lesson">${article.body}</div>
     <div class="mt-space-xl pt-space-lg border-t border-border-subtle">
-      <a href="stitch-preview-artiklar.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all inline-flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Fler artiklar</span></a>
+      <a href="utkast/plattform-v1/artiklar.html" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all inline-flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Fler artiklar</span></a>
     </div>`;
 
   const saveBtn = document.getElementById('save-article-btn');

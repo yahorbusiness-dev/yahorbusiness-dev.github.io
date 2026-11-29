@@ -1,1 +1,70 @@
-# yahorbusiness-dev.github.io
+# UngEkonom – ungekonom-sajten
+
+Statisk sajt på GitHub Pages (grenen `main`) med Supabase som backend.
+Sidorna i roten är de riktiga sidorna. Deras namn är också adresserna på sajten,
+så de byter inte namn: Supabase och mejllänkar pekar på dem.
+
+## Karta
+
+### Publika sidor (för alla besökare)
+
+| Fil | Sida |
+|---|---|
+| `index.html` | Startsidan |
+| `var-vision.html` | Om oss |
+| `for-elever.html` | För elever |
+| `for-larare.html` | För lärare |
+| `for-gymnasieskolor.html` | För skolor |
+| `samarbete.html` | Bli samarbetspartner |
+| `engagera-dig.html` | Engagera dig |
+| `fragor-och-svar.html` | Frågor och svar |
+| `kontakt.html` | Kontakt |
+| `integritetspolicy.html` | Integritetspolicy |
+
+### Inloggning
+
+| Fil | Sida |
+|---|---|
+| `auth.html` | Elevinloggning och skapa elevkonto |
+| `larare-konto.html` | Lärarinloggning och skapa lärarkonto |
+| `nytt-losenord.html` | Välj nytt lösenord (från återställningsmejlet) |
+
+### Elevens app (kräver inloggning)
+
+| Fil | Sida |
+|---|---|
+| `oversikt.html` | Översikt: klassen, lektionspaketet, XP och svit |
+| `kurser.html` | Kurser och lektioner (lärare ser dem som Lektioner) |
+| `lektion.html` | En lektion med steg och quiz |
+
+### Lärarens app (kräver lärarkonto)
+
+| Fil | Sida |
+|---|---|
+| `larare.html` | Klassöversikt: klasser, klasskod, elever och framsteg |
+| `planering.html` | Planering |
+
+### Admin
+
+| Fil | Sida |
+|---|---|
+| `_admin/` | Adminpanelen (`index.html` och `admin.js`), öppnas från en Claude-session |
+| `admin.html` | Tillfällig publik ingång till adminpanelen under testerna |
+
+### Kod och filer som delas
+
+| Mapp | Innehåll |
+|---|---|
+| `stitch-assets/` | Gemensam kod och stil: `app.js` (elev- och lärarapp), `tailwind.css`, typsnitt, bilder, video och `vendor/` (supabase-js) |
+| `supabase/functions/` | Edge Functions: `admin` och `teacher-file` |
+| `supabase/migrations/` | Databasens tabeller, regler och funktioner |
+
+### Utkast och arkiv (inte en del av sajten som används)
+
+| Fil | Vad det är |
+|---|---|
+| `utkast/plattform-v1/` | Den gamla plattformen före MVP: `start.html`, artiklar, events, verktyg, min resa, profil med mera. Även i git-taggen `plattform-v1` |
+| `utkast/startsida-utkast.html` | Tidigare utkast till startsidan |
+| `utkast/gammal-startsida.html` | Den allra första startsidan |
+
+Mer om hur allt hänger ihop finns i `CLAUDE.md`.
