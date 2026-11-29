@@ -28,6 +28,13 @@ Users → remove the MFA factor). Deploy the site and the `admin` function toget
 aal2 check refuses an older panel that can't do MFA ("Tvåstegsverifiering krävs"), so if the GitHub
 Pages deploy lags, the live panel is locked out until it lands.
 
+Admin panel → Mejl (`initMail` in `_admin/admin.js`): reminder e-mails for students and teachers who
+signed in before but not in the last 7 days. Static so far: drafts (`MAIL_TEMPLATES`, placeholders
+`{förnamn}`/`{klass}`) are edited, previewed per recipient and saved in the browser's localStorage; the
+Skicka button is disabled until an e-mail service (Resend/Brevo, key stored only in Supabase) is wired
+up. Students in school classes get them too (the user's choice), so when sending goes live: add
+reminders to `integritetspolicy.html` and the PUB, add an opt-out, and send at most one per week.
+
 ## Roles
 
 - Students log in on `auth.html`, teachers on `larare-konto.html`. Each page
