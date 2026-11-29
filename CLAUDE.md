@@ -81,6 +81,9 @@ reminders to `integritetspolicy.html` and the PUB, add an opt-out, and send at m
 
 - supabase-js is self-hosted and pinned: `stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js`
   (no third-party CDN scripts on any page).
+- three.js is self-hosted the same way (`stitch-assets/vendor/three-0.160.0/`, with the RoomEnvironment and
+  RoundedBoxGeometry add-ons); only the landing page draft `utkast/startsida-v2.html` uses it, via an importmap and
+  `utkast/laptop3d.js` (the 3D laptop that opens on scroll).
 - Lessons are completed only via RPC `complete_lesson(lesson_id, answers[])`: it grades the quiz
   from the original option indexes, requires class membership for package lessons, a minimum
   time since `user_lesson_progress.started_at`, and awards XP/streak once. Clients may only
