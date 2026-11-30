@@ -10,7 +10,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 
 | Fil | Sida |
 |---|---|
-| `index.html` | Startsidan |
+| `index.html` | Startsidan. Heron är mörk med UE-märket i glödande partiklar (`stitch-assets/ember-hero.js`) |
 | `var-vision.html` | Om oss |
 | `for-elever.html` | För elever |
 | `for-larare.html` | För lärare |
