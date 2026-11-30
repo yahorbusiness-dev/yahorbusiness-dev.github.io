@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE-logotyp – koncept</title>
+<link rel="stylesheet" href="../stitch-assets/fonts.css">
+<style>
+  :root { --ink:#0F172A; --muted:#64748B; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#05070C; color:#E5E7EB;
+    font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header.top { max-width:1140px; margin:0 auto; padding:48px 24px 24px; }
+  .eyebrow { font-size:13px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#9CA3AF; margin:0 0 8px; }
+  h1 { font-size:36px; line-height:1.15; font-weight:600; letter-spacing:-.025em; margin:0 0 12px; color:#fff; }
+  .lead { max-width:42rem; color:#9CA3AF; font-size:15px; line-height:1.6; margin:0; }
+
+  .stage { position:relative; height:min(88vh, 760px); min-height:520px; overflow:hidden; isolation:isolate;
+    border-radius:24px; margin:24px auto; max-width:1140px; width:calc(100% - 32px); touch-action:pan-y; }
+  .stage canvas.bg { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; }
+  .stage .mark { position:absolute; left:50%; top:50%; width:min(62%, 520px); transform:translate(-50%,-50%); z-index:2; pointer-events:none; }
+  .stage .mark svg { width:100%; height:auto; display:block; overflow:visible; }
+  .label { position:absolute; left:24px; bottom:24px; z-index:3; max-width:calc(100% - 48px); }
+  .label .name { font-size:22px; font-weight:600; letter-spacing:-.02em; margin:0 0 4px; }
+  .label .desc { font-size:13px; line-height:1.5; margin:0; opacity:.75; }
+  .num { position:absolute; left:24px; top:24px; z-index:3; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
+  .hint { position:absolute; right:24px; top:24px; z-index:3; font-size:12px; font-weight:500; opacity:.55; }
+  .actions { position:absolute; right:24px; bottom:24px; z-index:3; display:flex; gap:8px; }
+  .actions button { font:inherit; font-size:13px; font-weight:600; border:0; border-radius:12px; padding:10px 16px; cursor:pointer; min-height:44px; }
+
+  /* 1 – Obsidian */
+  #s1 { background:radial-gradient(120% 90% at 50% 20%, #141821 0%, #07080B 55%, #030304 100%); color:#F3F4F6; }
+  #s1 .actions button { background:rgba(255,255,255,.08); color:#fff; backdrop-filter:blur(8px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); }
+  #s1 .mark { filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+
+  /* 2 – Ember */
+  #s2 { background:#050302; color:#FFF7ED; }
+  #s2 .actions button { background:linear-gradient(135deg,#FF8A3D,#FF4D1A); color:#1A0A02; }
+
+  /* 3 – Tillväxt */
+  #s3 { background:#F7F9F8; color:var(--ink); }
+  #s3 .desc { color:#475569; opacity:1; }
+  #s3 .actions button { background:#0F172A; color:#fff; }
+  #s3 .mark { perspective:900px; }
+  #s3 .tilt { transform-style:preserve-3d; transition:transform .25s cubic-bezier(.2,.7,.2,1); will-change:transform; }
+
+  /* original */
+  .orig { max-width:1140px; margin:24px auto 64px; width:calc(100% - 32px); display:flex; gap:16px; align-items:center; color:#9CA3AF; font-size:13px; }
+  .orig .chip { width:72px; height:72px; border-radius:16px; background:#0A2042; display:grid; place-items:center; flex:none; }
+  .orig .chip svg { width:48px; }
+
+  @media (max-width:640px){
+    h1 { font-size:28px; }
+    .stage { min-height:560px; height:78vh; }
+    .stage .mark { width:78%; top:44%; }
+    .actions { left:24px; right:auto; bottom:96px; }
+    .label { bottom:20px; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="eyebrow">Utkast · logotyp</p>
+  <h1>Tre premiumversioner av UE</h1>
+  <p class="lead">Samma märke, ritat om som vektor. Rör musen eller fingret över varje yta – bakgrunden och loggan reagerar. Klicka på knapparna för att testa effekterna.</p>
+</header>
+
+<!-- Gemensam vektor (spårad från originalet, viewBox 170 280 690 460) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ue-u" d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z"/>
+    <path id="ue-e" d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z"/>
+  </defs>
+</svg>
+
+<!-- 1 -->
+<section class="stage" id="s1" aria-label="Koncept 1, Obsidian">
+  <canvas class="bg"></canvas>
+  <span class="num">01 · Obsidian</span>
+  <span class="hint">Rör musen</span>
+  <div class="mark">
+    <svg viewBox="170 280 690 460" role="img" aria-label="UE">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".45" stop-color="#D7DBE2"/>
+          <stop offset="1" stop-color="#6B7280"/>
+        </linearGradient>
+        <linearGradient id="g1sheen" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="240" y2="740">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="c1"><use href="#ue-u"/><use href="#ue-e"/></clipPath>
+      </defs>
+      <use href="#ue-u" fill="url(#g1)"/>
+      <use href="#ue-e" fill="url(#g1)"/>
+      <g clip-path="url(#c1)">
+        <rect id="sheen1" x="0" y="280" width="240" height="460" fill="url(#g1sheen)" opacity=".55"/>
+      </g>
+    </svg>
+  </div>
+  <div class="label">
+    <p class="name">Obsidian</p>
+    <p class="desc">Svart, borstat silver och ett prickfält som lyser upp där du rör dig</p>
+  </div>
+  <div class="actions"><button type="button" data-dl="1">Ladda ner SVG</button></div>
+</section>
+
+<!-- 2 -->
+<section class="stage" id="s2" aria-label="Koncept 2, Ember">
+  <canvas class="bg"></canvas>
+  <span class="num">02 · Ember</span>
+  <span class="hint">Rör musen · klicka</span>
+  <div class="label">
+    <p class="name">Ember</p>
+    <p class="desc">5 000 glödande partiklar som bygger ihop loggan – som en AI som tänker</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="burst">Spräng</button>
+    <button type="button" data-dl="2">Ladda ner SVG</button>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="stage" id="s3" aria-label="Koncept 3, Tillväxt">
+  <canvas class="bg"></canvas>
+  <span class="num">03 · Tillväxt</span>
+  <span class="hint">Rör musen · klicka</span>
+  <div class="mark">
+    <div class="tilt">
+      <svg viewBox="170 280 690 460" role="img" aria-label="UE">
+        <defs>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0B1220"/>
+            <stop offset=".55" stop-color="#0F2A2A"/>
+            <stop offset="1" stop-color="#059669"/>
+          </linearGradient>
+          <linearGradient id="g3e" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#047857"/>
+            <stop offset="1" stop-color="#34D399"/>
+          </linearGradient>
+          <radialGradient id="g3light" gradientUnits="userSpaceOnUse" cx="515" cy="300" r="380">
+            <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="c3"><use href="#ue-u"/><use href="#ue-e"/></clipPath>
+          <filter id="sh3" x="-20%" y="-20%" width="140%" height="160%">
+            <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#064E3B" flood-opacity=".25"/>
+          </filter>
+        </defs>
+        <g filter="url(#sh3)">
+          <use href="#ue-u" fill="url(#g3)"/>
+          <use href="#ue-e" fill="url(#g3e)"/>
+        </g>
+        <rect id="light3" clip-path="url(#c3)" x="170" y="280" width="690" height="460" fill="url(#g3light)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="label">
+    <p class="name">Tillväxt</p>
+    <p class="desc">Ljust och rent, med grönt E för tillväxt. Loggan lutar i 3D och prickarna vågar ut</p>
+  </div>
+  <div class="actions"><button type="button" data-dl="3">Ladda ner SVG</button></div>
+</section>
+
+<div class="orig">
+  <div class="chip"><svg viewBox="170 280 690 460"><use href="#ue-u" fill="#fff"/><use href="#ue-e" fill="#fff"/></svg></div>
+  <span>Originalet som referens. Formen är densamma i alla tre – bara material, färg och rörelse skiljer.</span>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  const U = document.getElementById('ue-u').getAttribute('d');
+  const E = document.getElementById('ue-e').getAttribute('d');
+  const VB = { x:170, y:280, w:690, h:460 };
+
+  // Gemensam: storlek, pekare, synlighet
+  function stage(id, draw, opts = {}) {
+    const el = document.getElementById(id), cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+    const st = { el, cv, ctx, w:0, h:0, mx:-1e4, my:-1e4, inside:false, t:0, visible:true };
+    const resize = () => { const r = el.getBoundingClientRect(); st.w = r.width; st.h = r.height;
+      cv.width = r.width * DPR; cv.height = r.height * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); opts.onResize && opts.onResize(st); };
+    new ResizeObserver(resize).observe(el); resize();
+    const move = e => { const r = el.getBoundingClientRect(); st.mx = e.clientX - r.left; st.my = e.clientY - r.top; st.inside = true; opts.onMove && opts.onMove(st); };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerdown', e => { move(e); opts.onDown && opts.onDown(st, e); });
+    el.addEventListener('pointerleave', () => { st.inside = false; st.mx = st.my = -1e4; opts.onLeave && opts.onLeave(st); });
+    new IntersectionObserver(([en]) => st.visible = en.isIntersecting).observe(el);
+    const loop = t => { if (st.visible) { st.t = t / 1000; draw(st); } if (!reduce) requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    return st;
+  }
+
+  // ---------- 1. Obsidian: prickfält som lyser upp + silverglans ----------
+  const sheen = document.getElementById('sheen1');
+  let sheenX = -300;
+  stage('s1', st => {
+    const { ctx, w, h, t } = st, gap = 22;
+    ctx.clearRect(0,0,w,h);
+    const cx = st.inside ? st.mx : w/2 + Math.cos(t*.4) * w*.3, cy = st.inside ? st.my : h/2 + Math.sin(t*.55) * h*.25;
+    for (let y = gap/2; y < h; y += gap) for (let x = gap/2; x < w; x += gap) {
+      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+      const f = Math.max(0, 1 - d / 220);
+      const wave = .5 + .5 * Math.sin(x*.015 + y*.01 - t*1.2);
+      const push = f * f * 10;
+      const px = x + (d ? dx/d*push : 0), py = y + (d ? dy/d*push : 0);
+      const a = .06 + wave*.05 + f*.75;
+      ctx.fillStyle = `rgba(${200+f*55|0},${210+f*45|0},${225+f*30|0},${a})`;
+      ctx.beginPath(); ctx.arc(px, py, .9 + f*1.6, 0, 6.283); ctx.fill();
+    }
+    // glans som följer pekaren (eller sveper själv)
+    const target = st.inside ? VB.x + (st.mx / w) * VB.w * 1.3 - 260 : VB.x - 300 + ((t*180) % (VB.w + 700));
+    sheenX += (target - sheenX) * .12;
+    sheen.setAttribute('x', sheenX.toFixed(1));
+  });
+
+  // ---------- 2. Ember: partiklar som bildar loggan ----------
+  const P = []; let homesKey = '';
+  const s2 = stage('s2', st => {
+    const { ctx, w, h, t } = st;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(5,3,2,.28)'; ctx.fillRect(0,0,w,h);
+    // glöd i botten
+    const g = ctx.createRadialGradient(w/2, h*1.05, 0, w/2, h*1.05, h*.9);
+    g.addColorStop(0,'rgba(255,90,20,.10)'); g.addColorStop(1,'rgba(255,90,20,0)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation = 'lighter';
+    const R = 90;
+    for (const p of P) {
+      const dx = p.x - st.mx, dy = p.y - st.my, d2 = dx*dx + dy*dy;
+      if (d2 < R*R) { const d = Math.sqrt(d2) || 1, f = (1 - d/R) * 3.2; p.vx += dx/d*f; p.vy += dy/d*f; }
+      const jitter = .25;
+      p.vx += (p.hx - p.x) * .018 + (Math.random()-.5)*jitter;
+      p.vy += (p.hy - p.y) * .018 + (Math.random()-.5)*jitter;
+      p.vx *= .88; p.vy *= .88; p.x += p.vx; p.y += p.vy;
+      const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
+      const flick = .75 + .25*Math.sin(t*3 + p.ph);
+      // vit → orange → röd beroende på position och fart
+      const k = p.k;
+      const r = 255, gg = (235 - k*150 - sp*60)|0, b = (200 - k*190)|0;
+      ctx.fillStyle = `rgba(${r},${Math.max(60,gg)},${Math.max(10,b)},${(.55+sp*.4)*flick})`;
+      ctx.fillRect(p.x, p.y, p.s + sp*1.2, p.s + sp*1.2);
+    }
+  }, {
+    onResize: st => buildEmber(st),
+    onDown: st => burst(st, st.mx, st.my)
+  });
+  function buildEmber(st) {
+    const key = (st.w|0) + 'x' + (st.h|0); if (key === homesKey) return; homesKey = key;
+    const markW = Math.min(st.w * (st.w < 640 ? .82 : .62), 560), scale = markW / VB.w, markH = VB.h * scale;
+    const ox = (st.w - markW)/2, oy = (st.h - markH)/2 - (st.w < 640 ? st.h*.06 : 0);
+    const off = document.createElement('canvas'); off.width = st.w|0; off.height = st.h|0;
+    const o = off.getContext('2d');
+    o.setTransform(scale,0,0,scale, ox - VB.x*scale, oy - VB.y*scale);
+    o.fill(new Path2D(U)); o.fill(new Path2D(E));
+    const data = o.getImageData(0,0,off.width,off.height).data;
+    const step = Math.max(3, Math.round(Math.sqrt(markW*markH*.5 / 5000)));
+    const homes = [];
+    for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step)
+      if (data[(y*off.width + x)*4 + 3] > 128) homes.push([x + (Math.random()-.5)*step*.6, y + (Math.random()-.5)*step*.6]);
+    const first = P.length === 0;
+    P.length = 0;
+    for (const [hx, hy] of homes) {
+      const a = Math.random()*6.283, r = Math.max(st.w, st.h) * (.4 + Math.random()*.6);
+      P.push({ hx, hy, x: first ? st.w/2 + Math.cos(a)*r : hx, y: first ? st.h/2 + Math.sin(a)*r : hy,
+        vx:0, vy:0, s: Math.random() < .12 ? 2.2 : 1.4, ph: Math.random()*6.283,
+        k: Math.min(1, Math.max(0, ((hx - ox)/markW)*.7 + ((hy - oy)/markH)*.5 + (Math.random()-.5)*.15)) });
+    }
+  }
+  function burst(st, x, y) {
+    for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 26 * Math.exp(-d/260) + 4;
+      p.vx += dx/d*f + (Math.random()-.5)*6; p.vy += dy/d*f + (Math.random()-.5)*6; }
+  }
+  document.getElementById('burst').addEventListener('click', e => { e.stopPropagation(); burst(s2, s2.w/2, s2.h/2); });
+
+  // ---------- 3. Tillväxt: vågor i prickfältet + 3D-lutning ----------
+  const tilt = document.querySelector('#s3 .tilt'), light = document.getElementById('g3light');
+  const ripples = []; let lastRipple = 0;
+  stage('s3', st => {
+    const { ctx, w, h, t } = st, gap = 20;
+    ctx.clearRect(0,0,w,h);
+    for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t0 > 3) ripples.splice(i,1);
+    if (!ripples.length && t - lastRipple > 2.4) { ripples.push({ x:w*.5, y:h*.5, t0:t, s:.6 }); lastRipple = t; }
+    for (let y = gap/2; y < h; y += gap) for (let x = gap/2; x < w; x += gap) {
+      let amp = 0;
+      for (const r of ripples) { const d = Math.hypot(x - r.x, y - r.y), front = (t - r.t0) * 420, k = d - front;
+        if (k > -60 && k < 60) amp += Math.cos(k/60*Math.PI/2) * r.s * Math.max(0, 1 - (t - r.t0)/3); }
+      const near = Math.max(0, 1 - Math.hypot(x - st.mx, y - st.my)/160);
+      const v = Math.min(1, amp + near*.9);
+      ctx.fillStyle = v > .02 ? `rgba(${16 - v*10|0},${120 + v*65|0},${100 + v*29|0},${.18 + v*.7})` : 'rgba(15,23,42,.10)';
+      ctx.beginPath(); ctx.arc(x, y, 1 + v*2.2, 0, 6.283); ctx.fill();
+    }
+  }, {
+    onMove: st => {
+      const nx = st.mx / st.w - .5, ny = st.my / st.h - .5;
+      tilt.style.transform = `rotateY(${nx*22}deg) rotateX(${-ny*18}deg) translateZ(0)`;
+      light.setAttribute('cx', (VB.x + (nx+.5)*VB.w).toFixed(0));
+      light.setAttribute('cy', (VB.y + (ny+.5)*VB.h).toFixed(0));
+      if (st.t - lastRipple > .5) { ripples.push({ x:st.mx, y:st.my, t0:st.t, s:.35 }); lastRipple = st.t; }
+    },
+    onDown: st => { ripples.push({ x:st.mx, y:st.my, t0:st.t, s:1 }); lastRipple = st.t; },
+    onLeave: () => { tilt.style.transform = ''; light.setAttribute('cx', 515); light.setAttribute('cy', 300); }
+  });
+
+  // ---------- Nedladdning av statiska SVG:er ----------
+  const files = {
+    1: { bg:'#07080B', defs:`<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D7DBE2"/><stop offset="1" stop-color="#6B7280"/></linearGradient>`, u:'url(#a)', e:'url(#a)' },
+    2: { bg:'#050302', defs:`<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1E0"/><stop offset=".45" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E0360F"/></linearGradient>`, u:'url(#a)', e:'url(#a)' },
+    3: { bg:'#F7F9F8', defs:`<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset=".55" stop-color="#0F2A2A"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#047857"/><stop offset="1" stop-color="#34D399"/></linearGradient>`, u:'url(#a)', e:'url(#b)' }
+  };
+  document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const f = files[b.dataset.dl];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>${f.defs}</defs><rect width="1024" height="1024" fill="${f.bg}"/><path d="${U}" fill="${f.u}"/><path d="${E}" fill="${f.e}"/></svg>`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type:'image/svg+xml' }));
+    a.download = `ue-logo-${['','obsidian','ember','tillvaxt'][b.dataset.dl]}.svg`; a.click();
+  }));
+})();
+</script>
+</body>
+</html>
