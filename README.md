@@ -68,5 +68,6 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `utkast/startsida-utkast.html` | Tidigare utkast till startsidan |
 | `utkast/gammal-startsida.html` | Den allra första startsidan |
 | `utkast/logo-koncept.html` | Tre interaktiva koncept för den nya UE-logotypen (Obsidian, Ember, Tillväxt) med nedladdningsbara SVG:er |
+| `utkast/kopia-nr3-start-point.html` | Kopia nr 3 – start point: startsidan som den var med appbilden och maskoten till höger i heron |
 
 Mer om hur allt hänger ihop finns i `CLAUDE.md`.

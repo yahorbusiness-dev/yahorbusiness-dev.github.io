@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-bg-root" lang="sv"><head><title>Kopia nr 3 – start point</title><meta name="robots" content="noindex"/><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="Korta, gratis lektioner i privatekonomi och sparande för dig som är 16–25 år." name="description"/><style>
+@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } } ::-webkit-scrollbar { display: none; }
+</style><script>
+// Safety net: if Supabase sends a password-reset link to the site root (when
+// nytt-losenord.html isn't on its Redirect URLs list), forward it there.
+if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace('../nytt-losenord.html' + location.hash);
+</script><link href="../stitch-assets/fonts.css" rel="stylesheet"/><link href="../stitch-assets/tailwind.css" rel="stylesheet"/><link href="../stitch-assets/site.css" rel="stylesheet"/><link href="../stitch-assets/motion.css" rel="stylesheet"/><script src="../stitch-assets/vendor/lenis.min.js"></script><script src="../stitch-assets/motion.js"></script></head><body class="bg-bg-root font-body-regular text-text-primary antialiased min-h-full flex flex-col"><header class="fixed top-0 left-0 w-full z-50 bg-surface-card/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,23,42,0.04)]"><div class="h-20 max-w-[1140px] mx-auto px-margin flex items-center justify-between"><a class="flex items-center gap-space-md" href="../index.html"><img alt="UngEkonom Logo" class="h-8 w-auto object-contain" src="../stitch-assets/logo.svg"/></a><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary-deep font-label-md"><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="amnen-kurser" href="#amnen">Ämnen &amp; Kurser</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="hur-det-fungerar" href="#hur-det-fungerar">Hur det fungerar</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="artiklar" href="#artiklar">Artiklar</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="om-oss" href="../var-vision.html">Om oss</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center font-label-md text-label-md text-text-secondary hover:text-on-surface px-space-md py-space-sm transition-colors" data-path="login" href="../auth.html">Logga in</a><a class="inline-flex items-center justify-center bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md px-space-lg py-space-sm rounded-xl transition-all shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]" data-path="register" href="../auth.html?mode=register">Skapa gratis konto</a></div></div></header><main class="w-full pt-20 bg-bg-root flex-1"><div class="lp">
+<!-- 1. HERO -->
+<section class="lp-hero">
+<div class="lp-wrap lp-hero-grid">
+<div>
+<h1 class="lp-h1">Privatekonomi och sparande för unga, samlat på ett ställe</h1>
+<p class="lp-lead">Korta lektioner om budget, sparande och aktier, med ett quiz efter varje. Lär dig i din egen takt, på mobilen eller datorn.</p>
+<div class="lp-actions">
+<a class="lp-btn lp-btn-primary press" data-path="register" href="../auth.html?mode=register">Börja lära dig gratis</a>
+<a class="lp-btn lp-btn-quiet press" href="#amnen">Se alla kurser</a>
+</div>
+<ul class="lp-facts">
+<li>Gratis och utan reklam</li>
+<li>Utbildning, inte finansiell rådgivning</li>
+<li>Gjord för dig som är 16–25 år</li>
+</ul>
+</div>
+<div class="lp-shot">
+<picture>
+<source media="(max-width: 959px)" srcset="../stitch-assets/img/hero-mobile.jpg" width="920" height="1636"/>
+<img alt="UngEkonom-appen: lektionen Ränta på ränta jämför att börja spara vid 18 och vid 28 år – 4,4 mn kr mot 2,1 mn kr vid 65" height="1480" src="../stitch-assets/img/hero-desktop.jpg" width="2280" fetchpriority="high"/>
+</picture>
+</div>
+</div>
+</section>
+<!-- 2. STATS -->
+<section class="lp-wrap">
+<div class="lp-stats">
+<dl>
+<div class="lp-stat"><dt>elever har börjat</dt><dd>70+</dd></div>
+<div class="lp-stat"><dt>gymnasieskola i pilot</dt><dd>1</dd></div>
+<div class="lp-stat"><dt>lektioner öppna nu, fler på väg</dt><dd>5</dd></div>
+<div class="lp-stat"><dt>oberoende, inga sponsrade råd</dt><dd>100 %</dd></div>
+</dl>
+</div>
+</section>
+<!-- 3. SAVINGS BAND: live compound interest -->
+<section aria-labelledby="calc-title" class="lp-band lp-section" id="ranta-pa-ranta" style="margin-top:5.5rem">
+<div class="lp-wrap lp-band-grid">
+<div>
+<h2 class="lp-h2" id="calc-title">Vad blir <span id="calc-title-monthly">3 000 kr</span> i månaden efter <span id="calc-title-years">25 år</span>?</h2>
+<p class="lp-lead">När avkastningen själv börjar ge avkastning växer sparandet allt snabbare. Dra i reglagen och se hur mycket tiden betyder.</p>
+<div class="lp-controls">
+<div class="lp-control">
+<label for="savings-slider">Månadssparande <output for="savings-slider" id="savings-display">3 000 kr</output></label>
+<input class="lp-range" id="savings-slider" max="5000" min="500" step="250" type="range" value="3000"/>
+<div class="lp-range-ends" aria-hidden="true"><span>500 kr</span><span>5 000 kr</span></div>
+</div>
+<div class="lp-control">
+<label for="years-slider">Antal år <output for="years-slider" id="years-display">25 år</output></label>
+<input class="lp-range" id="years-slider" max="35" min="5" step="1" type="range" value="25"/>
+<div class="lp-range-ends" aria-hidden="true"><span>5 år</span><span>35 år</span></div>
+</div>
+</div>
+</div>
+<div>
+<p class="lp-result-label">Ungefärligt värde</p>
+<p aria-live="polite" class="lp-result" id="result-display">2 430 215 kr</p>
+<div class="lp-split">
+<span><span class="lp-key" style="background:#93C5FD"></span>Du har satt in <b id="deposit-display">900 000 kr</b></span>
+<span><span class="lp-key" style="background:var(--growth)"></span>Avkastning <b id="interest-display">+1 530 215 kr</b></span>
+</div>
+<div data-reveal="fade" id="calc-chart-wrap">
+<svg aria-hidden="true" class="lp-chart" id="calc-chart" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+<g id="calc-grid"></g>
+<clipPath id="calc-clip"><rect height="280" id="calc-clip-rect" width="640" x="0" y="0"></rect></clipPath>
+<g clip-path="url(#calc-clip)">
+<path d="" fill="#93C5FD" fill-opacity=".14" id="calc-deposit-area"></path>
+<path d="" fill="none" id="calc-ghost" stroke="#34D399" stroke-dasharray="4 6" stroke-opacity=".45" stroke-width="2"></path>
+<path d="" fill="none" id="calc-deposit" stroke="#93C5FD" stroke-width="2"></path>
+<path d="" fill="none" id="calc-value" stroke="#34D399" stroke-linecap="round" stroke-width="3.5"></path>
+</g>
+<line id="calc-marker" stroke="#fff" stroke-opacity=".35" stroke-width="1" x1="0" x2="0" y1="0" y2="0"></line>
+<circle cx="0" cy="0" fill="#34D399" id="calc-dot" r="6" stroke="#1E3A8A" stroke-width="3"></circle>
+</svg>
+</div>
+<p class="lp-note">Räknat med 7 % genomsnittlig avkastning per år. Verklig avkastning varierar från år till år och kan bli negativ. Den streckade linjen visar hur sparandet fortsätter växa om du låter det ligga kvar till 35 år.</p>
+</div>
+</div>
+</section>
+<!-- 4. TRACKS -->
+<section class="lp-section" id="amnen">
+<div class="lp-wrap">
+<div class="lp-head">
+<h2 class="lp-h2">Allt du behöver för att få koll på dina pengar</h2>
+<p class="lp-body">Sex ämnen, uppdelade i lektioner på 3–5 minuter. Varje lektion avslutas med ett quiz så att du vet att du har förstått.</p>
+</div>
+<ol class="lp-tracks">
+<li class="lp-track">
+<span class="lp-track-n">1</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Aktier</h3>
+<p class="lp-body">Från noll till ditt första aktieköp. Förstå bolagsvärdering, direktavkastning och vad som faktiskt driver aktiekursen.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">1 lektion öppen, 12 på väg</span><a class="lp-link" href="../auth.html?mode=register">Starta spåret</a></div>
+</li>
+<li class="lp-track">
+<span class="lp-track-n">2</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Fonder och indexfonder</h3>
+<p class="lp-body">Låga avgifter, bred riskspridning och skillnaden mellan aktiv och passiv förvaltning. Med avgiftskalkylator.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">1 lektion öppen, 4 på väg</span><a class="lp-link" href="../auth.html?mode=register">Starta spåret</a></div>
+</li>
+<li class="lp-track">
+<span class="lp-track-n">3</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Privatekonomi och budget</h3>
+<p class="lp-body">Få koll på CSN, gör en studentbudget med 50/30/20 och bygg en buffert utan att ge upp det roliga i livet.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">1 lektion öppen, 4 på väg</span><a class="lp-link" href="../auth.html?mode=register">Starta spåret</a></div>
+</li>
+<li class="lp-track">
+<span class="lp-track-n">4</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Värdering och analys</h3>
+<p class="lp-body">P/E-tal, fritt kassaflöde och hur du avgör om en aktie är billig eller dyr, med riktiga bolag som exempel.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">1 lektion öppen, 4 på väg</span><a class="lp-link" href="../auth.html?mode=register">Starta spåret</a></div>
+</li>
+<li class="lp-track">
+<span class="lp-track-n">5</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Ränta på ränta</h3>
+<p class="lp-body">Räkna själv på hur små summor som sparas tidigt växer över tid. Samma uträkning som i reglagen ovan, fast steg för steg.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">Interaktiv lektion</span><a class="lp-link" href="../auth.html?mode=register">Starta spåret</a></div>
+</li>
+<li class="lp-track is-paused">
+<span class="lp-track-n">6</span>
+<div class="lp-track-body">
+<h3 class="lp-h3">Krypto</h3>
+<p class="lp-body">Tekniken bakom Bitcoin, säker hantering av plånböcker och Skatteverkets regler för deklaration.</p>
+</div>
+<div class="lp-track-meta"><span class="lp-status">Pausat just nu</span></div>
+</li>
+</ol>
+</div>
+</section>
+<!-- 5. HOW IT WORKS -->
+<section class="lp-section bg-surface-card" id="hur-det-fungerar">
+<div class="lp-wrap">
+<div class="lp-head">
+<h2 class="lp-h2">Gjort för hur du faktiskt lär dig</h2>
+<p class="lp-body">Ingen torr jargong. Varje begrepp förklaras med exempel från verkligheten, i steg som är korta nog för en bussresa.</p>
+</div>
+<ol class="lp-steps" data-reveal="wave">
+<li class="lp-step" style="--i:0">
+<h3 class="lp-h3">Välj ett ämne</h3>
+<p class="lp-body">Börja där du är. Vill du öppna ditt första ISK, göra en budget eller förstå hur aktier värderas?</p>
+</li>
+<li class="lp-step" style="--i:1">
+<h3 class="lp-h3">Gå igenom en kort lektion</h3>
+<p class="lp-body">3–5 minuter med grafer och räkneexempel. Fungerar lika bra på mobilen som på datorn.</p>
+</li>
+<li class="lp-step" style="--i:2">
+<h3 class="lp-h3">Svara på quizet</h3>
+<p class="lp-body">Lektionen räknas som klar när du klarat quizet. Du får svar direkt och samlar XP och en dagssvit.</p>
+</li>
+</ol>
+</div>
+</section>
+<!-- 6. UPCOMING ARTICLES -->
+<section class="lp-section" id="artiklar">
+<div class="lp-wrap">
+<div class="lp-head">
+<h2 class="lp-h2">Artiklar på väg</h2>
+<p class="lp-body">Längre texter som går djupare än lektionerna. De första publiceras snart.</p>
+</div>
+<ul class="lp-articles">
+<li class="lp-article">
+<div class="lp-article-media"><img alt="En mobil med tillväxtgrafer bredvid ett anteckningsblock och en kaffekopp" class="lp-article-img" decoding="async" height="450" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjJwbbdoRCAkuoosbmAzvpy0VzmdUUaxWUymNyqZX1xsj3nd5V6K9C2OjcvK5uaV1PdPir_uyPz_SLg_8GZofK43-NjElNpc1V9dbXDP0EGYChMsejCB6MxVwsoyGahI5xxkooyN_yg0EEjX40JbzTIJG2hNoANCvx57wXNCbDYfqpqifFs-22kuUgPFPWPjvNXkRVL58pXwU_no6lJ29yn2Ddac3DnwC8gi3IVBs0e1zFiaTFAkY" width="800"/><span aria-hidden="true" class="lp-article-soon">Kommer snart…</span></div>
+<p class="lp-small"><b>Aktier</b>, 5 min läsning</p>
+<h3 class="lp-h3">Vad är en aktie, och varför finns de?</h3>
+<p class="lp-body">När ett företag behöver kapital kan det dela upp sig i ägarandelar och sälja dem. De ger dig rätt till en del av bolagets vinst.</p>
+</li>
+<li class="lp-article">
+<div class="lp-article-media"><img alt="En bankapp som visar månatliga utdelningar" class="lp-article-img" decoding="async" height="450" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz8ZdtK0XbuFC7nLYlbe2z7VS2jeFBGZyWMK3wLsbbkckUTreOiiYzk3NQI82jkERoepWda4TdeE7tTRwtXih0pptMyq7LzfP-7yqQq33dWLyuT6sP-mIom2ZiTAu26UKsWKZaRGLidQrrWa7qQXlO7v7EFuEWkCe91NW50KJMEbLTZ-NDyuvS9jYGfO8rdA6M_RfXLnWoFKFswIToqt3P27dH8NQjAltqZ6trNa9ZoTgZ3_Ziqto" width="800"/><span aria-hidden="true" class="lp-article-soon">Kommer snart…</span></div>
+<p class="lp-small"><b>Aktier</b>, 4 min läsning</p>
+<h3 class="lp-h3">Utdelning: att få betalt för att äga aktier</h3>
+<p class="lp-body">Många bolag delar ut en del av årsvinsten till sina ägare. Om direktavkastning och vad som händer när du återinvesterar.</p>
+</li>
+<li class="lp-article">
+<div class="lp-article-media"><img alt="Två unga studerar finansiell data på en laptop i ett bibliotek" class="lp-article-img" decoding="async" height="450" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnFYKGjWykMA1Gs0kyEZCt8uiJVh-dox-_ykXWNTji6lQHvOxHZvszp6K0UiZ9JZgvRKxUgteyZePCqx6SLh4PNKs_DZJRuJTTFZyTNyrlolsiUTC8TdyoW7sQkxcDDm1ZJAjQAb8obRto5oR6inYw6eXUoYNuvQQfNMGK9RgtVANyAkL458c_sfFpoNGE4AsgyE_dh2OLUiez2iMHLkzIvxNJIQ-wrN7EJ_kTwCuhWRoMYvteeAE" width="800"/><span aria-hidden="true" class="lp-article-soon">Kommer snart…</span></div>
+<p class="lp-small"><b>Risk</b>, 7 min läsning</p>
+<h3 class="lp-h3">Risk och avkastning hänger ihop</h3>
+<p class="lp-body">Ingen investering ger hög avkastning utan risk. Men risk går att förstå och hantera, och det är där det börjar.</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- 7. SCHOOLS -->
+<section class="lp-wrap">
+<div class="lp-schools">
+<div>
+<h2 class="lp-h2">Är du lärare eller jobbar på en gymnasieskola?</h2>
+<p class="lp-body">Vi håller gästföreläsningar och workshops i privatekonomi, kostnadsfritt för skolan. Materialet anpassas efter Skolverkets kursplaner.</p>
+</div>
+<a class="lp-btn lp-btn-primary press" data-path="for-gymnasieskolor" href="../for-gymnasieskolor.html">Boka en gästföreläsning</a>
+</div>
+</section>
+<!-- 8. CLOSE: the one card-style CTA on the page -->
+<section class="max-w-[1140px] mx-auto px-margin py-16 md:py-24 w-full">
+<div class="bg-gradient-to-br from-primary-deep via-primary to-primary-container text-on-primary rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden shadow-xl">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -left-16 -bottom-16 w-64 h-64 bg-secondary/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm text-caption-micro font-label-md text-on-primary mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+Ingen bindningstid · 100% fritt
+</span>
+<h2 class="font-display-xl text-display-xl text-on-primary tracking-tight mb-4 text-3xl sm:text-4xl">Bli en bättre Ungekonom, redan idag</h2>
+<p class="font-body-regular text-body-regular text-primary-tint/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Skapa ett gratis konto och börja med första lektionen i valfritt ämne. Det tar under en minut, och du behöver varken BankID eller betalkort.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-card text-text-primary hover:bg-surface-container-low font-label-md text-label-md px-8 py-4 rounded-xl shadow-lg transition-all hover:scale-105" data-path="register" href="../auth.html?mode=register">
+<span>Skapa gratis konto</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="lp-close-teacher">
+<div class="lp-close-teacher-text">
+<h3>Är du lärare? Testa UngEkonom i klassrummet</h3>
+<p>Följ klassens framsteg i en egen lärarvy. Skapa ett lärarkonto och testa demon redan nu.</p>
+</div>
+<a class="lp-close-teacher-btn press" href="../larare-konto.html">
+<span class="material-symbols-outlined text-[18px]">co_present</span>Lärarvy
+<span class="lp-close-teacher-soon">Demo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</div></main>
+<script>
+(function () {
+  var savingsSlider = document.getElementById('savings-slider');
+  var yearsSlider = document.getElementById('years-slider');
+  if (!savingsSlider || !yearsSlider) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var RATE = 0.07 / 12;
+  var MAX_YEARS = 35;
+  // Chart area inside the 640x280 viewBox, leaving room for axis labels
+  var scale;
+  var X0 = 84, X1 = 610, Y0 = 244, Y1 = 12;
+
+  function kr(v) { return Math.round(v).toLocaleString('sv-SE') + '\u00a0kr'; }
+  function value(monthly, years) {
+    var n = years * 12;
+    return monthly * ((Math.pow(1 + RATE, n) - 1) / RATE);
+  }
+  function axisLabel(v) {
+    if (v >= 1e6) return (v / 1e6).toLocaleString('sv-SE', { maximumFractionDigits: 1 }) + ' milj.';
+    return Math.round(v / 1000) + ' tkr';
+  }
+  function niceStep(max) {
+    var raw = max / 4, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pow;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow;
+  }
+
+  function draw(monthly, years) {
+    var step = niceStep(value(monthly, MAX_YEARS));
+    var top = Math.ceil(value(monthly, MAX_YEARS) / step) * step;
+    var x = function (y) { return X0 + (X1 - X0) * y / MAX_YEARS; };
+    var y = function (v) { return Y0 - (Y0 - Y1) * v / top; };
+    scale = { x: x, y: y };
+
+    var grid = '';
+    for (var v = 0; v <= top + 1; v += step) {
+      grid += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#fff" stroke-opacity="' + (v === 0 ? .3 : .1) + '"/>' +
+        (v === 0 ? '' : '<text x="' + (X0 - 10) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + axisLabel(v) + '</text>');
+    }
+    for (var t = 0; t <= MAX_YEARS; t += 5) {
+      grid += '<text x="' + x(t) + '" y="' + (Y0 + 30) + '" text-anchor="middle">' + t + ' år</text>';
+    }
+    $('calc-grid').innerHTML = grid;
+
+    var solid = 'M' + x(0) + ' ' + y(0), ghost = '';
+    for (var m = 1; m <= MAX_YEARS * 12; m++) {
+      var pt = x(m / 12).toFixed(1) + ' ' + y(value(monthly, m / 12)).toFixed(1);
+      if (m <= years * 12) solid += ' L' + pt;
+      if (m >= years * 12) ghost += (ghost ? ' L' : 'M') + pt;
+    }
+    var deposit = monthly * years * 12;
+    $('calc-value').setAttribute('d', solid);
+    $('calc-ghost').setAttribute('d', ghost);
+    $('calc-deposit').setAttribute('d', 'M' + x(0) + ' ' + y(0) + ' L' + x(years) + ' ' + y(deposit));
+    $('calc-deposit-area').setAttribute('d', 'M' + x(0) + ' ' + y(0) + ' L' + x(years) + ' ' + y(deposit) + ' L' + x(years) + ' ' + y(0) + ' Z');
+    var marker = $('calc-marker');
+    marker.setAttribute('x1', x(years)); marker.setAttribute('x2', x(years));
+    marker.setAttribute('y1', Y0); marker.setAttribute('y2', y(value(monthly, years)));
+    $('calc-dot').setAttribute('cx', x(years));
+    $('calc-dot').setAttribute('cy', y(value(monthly, years)));
+  }
+
+  function update() {
+    var monthly = parseFloat(savingsSlider.value);
+    var years = parseFloat(yearsSlider.value);
+    var total = value(monthly, years);
+    var deposit = monthly * years * 12;
+
+    $('savings-display').textContent = kr(monthly);
+    $('years-display').textContent = years + ' år';
+    $('calc-title-monthly').textContent = kr(monthly);
+    $('calc-title-years').textContent = years + ' år';
+    $('result-display').textContent = kr(total);
+    $('deposit-display').textContent = kr(deposit);
+    $('interest-display').textContent = '+' + kr(total - deposit);
+    draw(monthly, years);
+  }
+
+  // First time the chart is revealed, grow everything from left to right: a clip window opens
+  // across the lines, the dot rides the tip of the curve and the total shows the value at the dot.
+  var anim = 0;
+  function setReveal(yrs, monthly, done) {
+    var v = value(monthly, yrs);
+    $('calc-clip-rect').setAttribute('width', done ? 640 : scale.x(yrs));
+    $('calc-dot').setAttribute('cx', scale.x(yrs));
+    $('calc-dot').setAttribute('cy', scale.y(v));
+    ['calc-ghost', 'calc-marker'].forEach(function (id) { $(id).style.opacity = done ? '' : 0; });
+    $('result-display').textContent = kr(v);
+  }
+  function animate() {
+    var monthly = parseFloat(savingsSlider.value), years = parseFloat(yearsSlider.value);
+    var el = $('result-display'), start = performance.now() + 200, dur = 2400;
+    el.setAttribute('aria-live', 'off');
+    $('calc-dot').style.opacity = '';
+    (function tick(now) {
+      var t = Math.min(1, Math.max(0, (now - start) / dur));
+      var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      setReveal(years * e, monthly, t === 1);
+      if (t < 1) anim = requestAnimationFrame(tick);
+      else { anim = 0; el.setAttribute('aria-live', 'polite'); }
+    })(performance.now());
+  }
+  function finish() {
+    if (!anim) return;
+    cancelAnimationFrame(anim); anim = 0;
+    $('result-display').setAttribute('aria-live', 'polite');
+    setReveal(0, 0, true);
+  }
+
+  savingsSlider.addEventListener('input', function () { finish(); update(); });
+  yearsSlider.addEventListener('input', function () { finish(); update(); });
+  update();
+
+  var wrap = $('calc-chart-wrap');
+  if (wrap && document.documentElement.classList.contains('motion-ok')) {
+    setReveal(0, parseFloat(savingsSlider.value), false);
+    $('calc-dot').style.opacity = 0;
+    new MutationObserver(function (list, obs) {
+      if (!wrap.classList.contains('is-revealed')) return;
+      obs.disconnect();
+      animate();
+    }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+<footer class="w-full bg-surface-card border-t border-border-subtle mt-auto"><div class="max-w-[1140px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl pb-space-xl border-b border-border-subtle"><div class="flex flex-col items-start gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="UngEkonom Logo" class="h-7 w-auto object-contain" src="../stitch-assets/logo.svg"/></div><p class="font-body-regular text-body-regular text-text-secondary max-w-sm">Ekonomi för livet. En modern utbildningsplattform som ger unga vuxna och gymnasieelever självförtroende att bemästra sin privatekonomi.</p></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-space-lg"><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">Om oss</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="om-ungekonom" href="../var-vision.html">Om UngEkonom</a></li><li class="hover:text-on-surface transition-colors"><a data-path="fragor-och-svar" href="../fragor-och-svar.html">Frågor &amp; svar</a></li><li class="hover:text-on-surface transition-colors"><a data-path="kontakt" href="../kontakt.html">Kontakt</a></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">Samarbete</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="samarbete" href="../samarbete.html">Bli samarbetspartner</a></li><li class="hover:text-on-surface transition-colors"><a data-path="engagera-dig" href="../engagera-dig.html">Engagera dig</a></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">UngEkonom i skolan</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="for-elever" href="../for-elever.html">För elever</a></li><li class="hover:text-on-surface transition-colors"><a data-path="for-larare" href="../for-larare.html">För lärare</a></li><li class="hover:text-on-surface transition-colors"><a data-path="for-gymnasieskolor" href="../for-gymnasieskolor.html">För skolor</a></li></ul></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-caption-micro text-caption-micro text-text-tertiary"><p>Innehållet är utbildning, inte finansiell rådgivning. · <a class="hover:text-on-surface hover:underline" data-path="integritetspolicy" href="../integritetspolicy.html">Integritetspolicy</a></p><p>© 2026 UngEkonom · Byggd med ♥ i Sverige</p></div></div></footer></body></html>
