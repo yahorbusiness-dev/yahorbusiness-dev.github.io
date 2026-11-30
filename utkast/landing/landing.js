@@ -1,0 +1,349 @@
+// Gemensamt skript för de tre landningssidorna. Temat läses från <body data-theme>.
+(() => {
+  const theme = document.body.dataset.theme;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  document.documentElement.classList.remove('no-js');
+
+  // UE-märket (spårat från originalet), viewBox 170 280 690 460
+  const VB = { x: 170, y: 280, w: 690, h: 460 };
+  const U = 'M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z';
+  const E = 'M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z';
+  const maskCtx = document.createElement('canvas').getContext('2d');
+  const PU = new Path2D(U), PE = new Path2D(E);
+  const inLogo = (x, y) => maskCtx.isPointInPath(PU, x, y) || maskCtx.isPointInPath(PE, x, y);
+
+  // ---------- Mjuk scroll ----------
+  let lenis = null;
+  if (!reduce && typeof window.Lenis === 'function') {
+    lenis = window.lenis = new window.Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: true, anchors: { offset: -84 } });
+  }
+
+  // ---------- Sidhuvud och förloppslinje ----------
+  const hdr = $('.hdr'), bar = $('.progress');
+  let lastY = 0;
+  const onScroll = () => {
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle('scrolled', y > 20);
+    hdr.classList.toggle('hide', y > lastY && y > innerHeight * .9);
+    lastY = y;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    heroParallax(y);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- Rubriker som glider upp ord för ord ----------
+  $$('.split').forEach(el => {
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part; w.append(s); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(el);
+    $$('.w > span', el).forEach((s, i) => s.style.setProperty('--i', i));
+  });
+
+  // ---------- Visa element när de kommer in i bild ----------
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+    en.target.dispatchEvent(new CustomEvent('reveal'));
+  }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
+  $$('[data-reveal], .split').forEach(el => io.observe(el));
+  $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--i', i); io.observe(c); }));
+
+  // ---------- Hero ----------
+  const hero = $('.hero'), heroCv = $('.hero-bg'), slot = $('.logo-slot'), visual = $('.hero-visual');
+  const hctx = heroCv.getContext('2d');
+  const ptr = { x: -1e4, y: -1e4, inside: false, down: 0 };
+  let hw = 0, hh = 0, heroVisible = true;
+  function heroParallax(y) {
+    if (reduce || !visual) return;
+    const p = clamp(y / (hero.offsetHeight || 1));
+    visual.style.transform = `translate3d(0,${p * 90}px,0) scale(${1 - p * .12})`;
+    visual.style.opacity = 1 - p * .9;
+  }
+  const box = () => { // logons ruta i heroens koordinater
+    const r = hero.getBoundingClientRect(), s = slot.getBoundingClientRect();
+    return { x: s.left - r.left, y: s.top - r.top, w: s.width, h: s.height };
+  };
+  const sizeHero = () => {
+    const r = hero.getBoundingClientRect(); hw = r.width; hh = r.height;
+    heroCv.width = hw * DPR; heroCv.height = hh * DPR; hctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    renderer.resize && renderer.resize();
+  };
+  const heroPos = e => { const r = hero.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.inside = true; };
+  hero.addEventListener('pointermove', heroPos);
+  hero.addEventListener('pointerleave', () => { ptr.inside = false; ptr.x = ptr.y = -1e4; });
+  slot.addEventListener('pointerdown', e => { heroPos(e); renderer.burst && renderer.burst(ptr.x, ptr.y); });
+  slot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const b = box(); renderer.burst && renderer.burst(b.x + b.w / 2, b.y + b.h / 2); } });
+
+  const renderers = {
+    // Glödande partiklar som bygger märket
+    ember() {
+      const P = [];
+      const build = () => {
+        const n = hw < 640 ? 2600 : 5200; P.length = 0;
+        const first = !build.done; build.done = true;
+        while (P.length < n) {
+          const x = VB.x + Math.random() * VB.w, y = VB.y + Math.random() * VB.h;
+          if (!inLogo(x, y)) continue;
+          const u = (x - VB.x) / VB.w, v = (y - VB.y) / VB.h, a = Math.random() * 6.283, rr = .6 + Math.random();
+          P.push({ u, v, x: first && !reduce ? hw / 2 + Math.cos(a) * hw * rr : null, y: first && !reduce ? hh / 2 + Math.sin(a) * hh * rr : null,
+            vx: 0, vy: 0, s: Math.random() < .12 ? 2.2 : 1.35, ph: Math.random() * 6.283, k: clamp(u * .7 + v * .5 + (Math.random() - .5) * .15) });
+        }
+      };
+      return {
+        resize() { if (!P.length) build(); hctx.fillStyle = '#050302'; hctx.fillRect(0, 0, hw, hh); },
+        burst(x, y) { for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 26 * Math.exp(-d / 260) + 4; p.vx += dx / d * f + (Math.random() - .5) * 6; p.vy += dy / d * f + (Math.random() - .5) * 6; } },
+        draw(t) {
+          const b = box();
+          hctx.globalCompositeOperation = 'source-over';
+          hctx.fillStyle = reduce ? '#050302' : 'rgba(5,3,2,.28)'; hctx.fillRect(0, 0, hw, hh);
+          const g = hctx.createRadialGradient(b.x + b.w / 2, b.y + b.h * 1.1, 0, b.x + b.w / 2, b.y + b.h * 1.1, b.w * 1.1);
+          g.addColorStop(0, 'rgba(255,90,20,.11)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+          hctx.fillStyle = g; hctx.fillRect(0, 0, hw, hh);
+          hctx.globalCompositeOperation = 'lighter';
+          for (const p of P) {
+            const hx = b.x + p.u * b.w, hy = b.y + p.v * b.h;
+            if (p.x === null) { p.x = hx; p.y = hy; }
+            if (reduce) { p.x = hx; p.y = hy; } else {
+              const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy, R = 95;
+              if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+              p.vx += (hx - p.x) * .018 + (Math.random() - .5) * .25; p.vy += (hy - p.y) * .018 + (Math.random() - .5) * .25;
+              p.vx *= .88; p.vy *= .88; p.x += p.vx; p.y += p.vy;
+            }
+            const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6), fl = .75 + .25 * Math.sin(t * 3 + p.ph);
+            const gg = Math.max(60, 235 - p.k * 150 - sp * 60) | 0, bb = Math.max(10, 200 - p.k * 190) | 0;
+            hctx.fillStyle = `rgba(255,${gg},${bb},${(.55 + sp * .4) * fl})`;
+            hctx.fillRect(p.x, p.y, p.s + sp * 1.2, p.s + sp * 1.2);
+          }
+        }
+      };
+    },
+    // Prickfält i vitt och ljusblått, silvermärke med glans och 3D-lutning
+    obsidian() {
+      const sheen = $('[data-sheen]'), svg = $('.logo-slot svg');
+      let sx = -300; const waves = [];
+      return {
+        burst(x, y) { waves.push({ x, y, t0: performance.now() / 1000 }); },
+        draw(t) {
+          hctx.clearRect(0, 0, hw, hh);
+          const gap = hw < 640 ? 18 : 22;
+          const cx = ptr.inside ? ptr.x : hw * .62 + Math.cos(t * .4) * hw * .25, cy = ptr.inside ? ptr.y : hh / 2 + Math.sin(t * .55) * hh * .25;
+          for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t0 > 2.2) waves.splice(i, 1);
+          for (let y = gap / 2; y < hh; y += gap) for (let x = gap / 2; x < hw; x += gap) {
+            const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+            let f = reduce ? 0 : Math.max(0, 1 - d / 230);
+            for (const w of waves) { const k = Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 520; if (k > -50 && k < 50) f = Math.max(f, Math.cos(k / 50 * 1.571) * (1 - (t - w.t0) / 2.2)); }
+            const wave = .5 + .5 * Math.sin(x * .015 + y * .01 - t * 1.2), push = f * f * 10;
+            const blue = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 < .45;
+            const r0 = blue ? 180 : 240, g0 = blue ? 197 : 244;
+            hctx.fillStyle = `rgba(${r0 + (147 - r0) * f * .6 | 0},${g0 + (180 - g0) * f * .6 | 0},255,${.11 + wave * .07 + f * .8})`;
+            hctx.beginPath(); hctx.arc(x + (d ? dx / d * push : 0), y + (d ? dy / d * push : 0), .9 + f * 1.6, 0, 6.283); hctx.fill();
+          }
+          if (!reduce) {
+            const b = box(), nx = ptr.inside ? clamp((ptr.x - b.x) / b.w, -.5, 1.5) : .5 + Math.sin(t * .5) * .3;
+            const target = ptr.inside ? VB.x + nx * VB.w * 1.2 - 240 : -130 + ((t * 180) % 1390);
+            sx += (target - sx) * .12; sheen.setAttribute('x', sx.toFixed(1));
+            const ny = ptr.inside ? clamp((ptr.y - b.y) / b.h, -.5, 1.5) - .5 : 0;
+            svg.style.transform = `perspective(1000px) rotateY(${(nx - .5) * 14}deg) rotateX(${-ny * 10}deg)`;
+          }
+        }
+      };
+    },
+    // Rastrerat märke i UngEkonom-blått som förstoras kring pekaren och vågar ut i grönt
+    ungekonom() {
+      let pts = []; const waves = [];
+      const build = () => {
+        const cols = hw < 640 ? 46 : 64, step = VB.w / cols; pts = [];
+        for (let y = VB.y + step / 2; y < VB.y + VB.h; y += step) for (let x = VB.x + step / 2; x < VB.x + VB.w; x += step)
+          pts.push({ u: (x - VB.x) / VB.w, v: (y - VB.y) / VB.h, inside: inLogo(x, y), ph: Math.random() * 6.283 });
+        pts.step = step / VB.w;
+      };
+      return {
+        resize: build,
+        burst(x, y) { waves.push({ x, y, t0: performance.now() / 1000 }); },
+        draw(t) {
+          hctx.clearRect(0, 0, hw, hh);
+          // svagt bakgrundsraster
+          const g = 26; hctx.fillStyle = 'rgba(15,23,42,.07)';
+          for (let y = g / 2; y < hh; y += g) for (let x = g / 2; x < hw; x += g) hctx.fillRect(x - .75, y - .75, 1.5, 1.5);
+          const b = box(), cell = pts.step * b.w;
+          for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t0 > 2.4) waves.splice(i, 1);
+          const idle = !ptr.inside && !reduce, cx = idle ? b.x + b.w * (.5 + Math.cos(t * .5) * .45) : ptr.x, cy = idle ? b.y + b.h * (.5 + Math.sin(t * .7) * .4) : ptr.y;
+          for (const p of pts) {
+            const x = b.x + p.u * b.w, y = b.y + p.v * b.h;
+            const d = Math.hypot(x - cx, y - cy); let f = reduce ? 0 : Math.max(0, 1 - d / (b.w * .28)); f *= f;
+            let wv = 0;
+            for (const w of waves) { const k = Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 480; if (k > -40 && k < 40) wv = Math.max(wv, Math.cos(k / 40 * 1.571) * (1 - (t - w.t0) / 2.4)); }
+            if (p.inside) {
+              const r = cell * (.34 + f * .2 + wv * .12) * (.94 + .06 * Math.sin(t * 2 + p.ph));
+              const m = Math.max(f * .8, wv);
+              hctx.fillStyle = `rgb(${lerp(37, 16, m) | 0},${lerp(99, 185, m) | 0},${lerp(235, 129, m) | 0})`;
+              hctx.beginPath(); hctx.arc(x, y, r, 0, 6.283); hctx.fill();
+            } else if (f > .02 || wv > .02) {
+              hctx.fillStyle = `rgba(37,99,235,${Math.max(f, wv) * .35})`;
+              hctx.beginPath(); hctx.arc(x, y, cell * .14 * (1 + f + wv), 0, 6.283); hctx.fill();
+            }
+          }
+        }
+      };
+    }
+  };
+  const renderer = renderers[theme]();
+  new ResizeObserver(sizeHero).observe(hero); sizeHero();
+  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
+  const heroLoop = now => { if (heroVisible && !document.hidden) renderer.draw(now / 1000); if (!reduce) requestAnimationFrame(heroLoop); };
+  requestAnimationFrame(heroLoop);
+  if (document.fonts) document.fonts.ready.then(sizeHero);
+
+  // ---------- Caset: ränta på ränta ----------
+  const P = 1000, R = .07 / 12, END = 65;
+  const fv = (start, age) => { const m = Math.max(0, (age - start) * 12); return m ? P * ((1 + R) ** m - 1) / R : 0; };
+  const kr = v => (Math.round(v / 1000) * 1000).toLocaleString('sv-SE') + ' kr';
+  const range = $('#age'), ageOut = $('[data-age]'), kA = $('[data-kpi-a]'), kB = $('[data-kpi-b]'), lA = $('[data-lbl-a]'), lB = $('[data-lbl-b]'), cost = $('[data-cost]');
+  const pathA = $('[data-line-a]'), pathB = $('[data-line-b]'), area = $('[data-area]'), dotA = $('[data-dot-a]'), dotB = $('[data-dot-b]');
+  const CW = 600, CH = 280, A0 = 16; let YMAX = fv(18, END) * 1.08;
+  const X = a => (a - A0) / (END - A0) * CW, Y = v => CH - v / YMAX * CH;
+  const series = s => { let d = ''; for (let a = Math.max(A0, s); a <= END + .001; a += .5) d += (d ? 'L' : 'M') + X(a).toFixed(1) + ',' + Y(fv(s, a)).toFixed(1); return d || `M${X(END)},${CH}`; };
+  let shown = +range.value, target = +range.value, raf = 0;
+  const paint = s => {
+    const a = s, b = s + 10; YMAX = fv(a, END) * 1.08;
+    const dA = series(a), dB = series(b);
+    pathA.setAttribute('d', dA); pathB.setAttribute('d', dB);
+    area.setAttribute('d', dA + `L${X(END)},${CH}L${X(Math.max(A0, a))},${CH}Z`);
+    dotA.setAttribute('cy', Y(fv(a, END)).toFixed(1)); dotB.setAttribute('cy', Y(fv(b, END)).toFixed(1));
+    const va = fv(a, END), vb = fv(b, END);
+    kA.textContent = kr(va); kB.textContent = kr(vb);
+    cost.innerHTML = `Att vänta tio år kostar cirka <b>${kr(va - vb)}</b> vid 65 – fast du bara sätter in 120 000 kr mer om du börjar tidigt.`;
+  };
+  const tick = () => { shown = lerp(shown, target, .16); if (Math.abs(shown - target) < .01) shown = target; paint(shown); if (shown !== target) raf = requestAnimationFrame(tick); else raf = 0; };
+  const onAge = () => {
+    target = +range.value; ageOut.textContent = target; lA.textContent = target; lB.textContent = target + 10;
+    range.style.setProperty('--p', ((target - range.min) / (range.max - range.min) * 100) + '%');
+    if (reduce) { shown = target; paint(target); } else if (!raf) raf = requestAnimationFrame(tick);
+  };
+  range.addEventListener('input', onAge); onAge(); paint(shown);
+
+  // ---------- Plattformen: elev / lärare ----------
+  const tabs = $$('[role="tab"]'), pill = $('.switch .pill'), panelsWrap = $('.panels');
+  const place = btn => { pill.style.width = btn.offsetWidth + 'px'; pill.style.transform = `translateX(${btn.offsetLeft - 5}px)`; };
+  const fit = () => { const p = $('.panel:not([hidden])'); if (p) panelsWrap.style.height = p.offsetHeight + 'px'; };
+  const select = btn => {
+    tabs.forEach(b => { const on = b === btn; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !on; });
+    place(btn); fit();
+    if (btn.dataset.tab === 'larare') startTeacher();
+  };
+  tabs.forEach(b => b.addEventListener('click', () => select(b)));
+  $('.switch').addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); select(n); }
+  });
+  const replace = () => { place($('[role="tab"][aria-selected="true"]')); fit(); };
+  new ResizeObserver(replace).observe(panelsWrap.parentElement); new ResizeObserver(replace).observe($('.switch'));
+  if (document.fonts) document.fonts.ready.then(replace);
+  $$('[data-tab-go]').forEach(a => a.addEventListener('click', () => select($(`[data-tab="${a.dataset.tabGo}"]`))));
+
+  // Quiz
+  const quiz = $('[data-quiz]');
+  const fb = $('[data-fb]', quiz), xp = $('.xp', quiz), qbar = $('.q-bar i', quiz), opts = $$('.q-opt', quiz);
+  opts.forEach(o => o.addEventListener('click', () => {
+    if (o.dataset.right) {
+      o.classList.add('right'); opts.forEach(x => x.disabled = true);
+      fb.innerHTML = '<b>Rätt.</b> Du får ränta även på tidigare ränta, så pengarna växer snabbare ju längre de ligger.';
+      qbar.style.width = '100%'; xp.classList.remove('show'); void xp.offsetWidth; xp.classList.add('show');
+      $('.q-reset', quiz).hidden = false;
+    } else {
+      o.classList.remove('wrong'); void o.offsetWidth; o.classList.add('wrong'); o.disabled = true;
+      fb.textContent = 'Inte riktigt. Tänk på vad som händer med räntan du redan har fått.';
+    }
+    fit();
+  }));
+  $('.q-reset', quiz).addEventListener('click', e => {
+    opts.forEach(x => { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    fb.textContent = 'Välj ett svar.'; qbar.style.width = '66%'; e.currentTarget.hidden = true; fit();
+  });
+
+  // Lärardemo
+  const rows = $$('.t-row'); let teacherOn = false;
+  function startTeacher() {
+    if (teacherOn) return; teacherOn = true;
+    rows.forEach((r, i) => setTimeout(() => { r.classList.add('in'); const bar = $('.t-prog i', r); bar.style.width = bar.dataset.w; }, reduce ? 0 : 250 + i * 140));
+  }
+  const codeEl = $('[data-code]'); let typing = 0;
+  $('[data-newcode]').addEventListener('click', () => {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'EK2B-'; for (let i = 0; i < 6; i++) code += abc[Math.random() * abc.length | 0];
+    clearInterval(typing); let n = 0; codeEl.innerHTML = '<span class="caret"></span>';
+    typing = setInterval(() => { n++; codeEl.innerHTML = code.slice(0, n) + (n < code.length ? '<span class="caret"></span>' : ''); if (n >= code.length) clearInterval(typing); }, reduce ? 0 : 55);
+  });
+
+  // ---------- Partnerkort: ljus som följer pekaren ----------
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // ---------- Siffror som räknas upp ----------
+  $$('[data-count]').forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '';
+    el.textContent = (reduce ? end : 0) + suf;
+    io.observe(el);
+    el.addEventListener('reveal', () => {
+      if (reduce) return; const t0 = performance.now(), dur = 1400;
+      const step = now => { const p = clamp((now - t0) / dur), e = 1 - (1 - p) ** 4; el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  });
+
+  // ---------- CTA-bakgrund ----------
+  const ctaCv = $('.cta canvas');
+  if (ctaCv) {
+    const c = ctaCv.getContext('2d'), cta = ctaCv.parentElement; let w = 0, h = 0, on = false; const sp = [];
+    const size = () => { const r = cta.getBoundingClientRect(); w = r.width; h = r.height; ctaCv.width = w * DPR; ctaCv.height = h * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    new ResizeObserver(size).observe(cta); size();
+    new IntersectionObserver(([en]) => { on = en.isIntersecting; }).observe(cta);
+    for (let i = 0; i < 140; i++) sp.push({ x: Math.random(), y: Math.random(), s: .3 + Math.random() * .9, r: .6 + Math.random() * 1.6, ph: Math.random() * 6.283 });
+    const draw = now => {
+      const t = now / 1000; c.clearRect(0, 0, w, h);
+      if (theme === 'ember') {
+        const g = c.createRadialGradient(w / 2, h * 1.2, 0, w / 2, h * 1.2, h * 1.3); g.addColorStop(0, 'rgba(255,90,20,.35)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+        for (const p of sp) { const y = ((p.y - t * .05 * p.s) % 1 + 1) % 1; const x = p.x + Math.sin(t * p.s + p.ph) * .015;
+          c.fillStyle = `rgba(255,${150 + p.s * 80 | 0},${60 * p.s | 0},${.25 + .5 * (1 - y) * (.6 + .4 * Math.sin(t * 3 + p.ph))})`; c.fillRect(x * w, y * h, p.r, p.r); }
+      } else if (theme === 'obsidian') {
+        const g = 20;
+        for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) {
+          const a = .5 + .5 * Math.sin(x * .02 - t * 1.1 + Math.cos(y * .02 + t * .6));
+          const blue = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 < .45;
+          c.fillStyle = blue ? `rgba(180,197,255,${.05 + a * .22})` : `rgba(240,244,250,${.04 + a * .16})`;
+          c.beginPath(); c.arc(x, y, .9 + a * .6, 0, 6.283); c.fill();
+        }
+      } else {
+        for (const p of sp.slice(0, 6)) { const x = (p.x + Math.sin(t * .2 * p.s + p.ph) * .06) * w, y = (p.y + Math.cos(t * .17 * p.s + p.ph) * .06) * h, r = 80 + p.s * 120;
+          const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, p.r > 1.4 ? 'rgba(16,185,129,.22)' : 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+      }
+    };
+    const loop = now => { if (on && !document.hidden) draw(now); if (!reduce) requestAnimationFrame(loop); };
+    reduce ? draw(0) : requestAnimationFrame(loop);
+  }
+
+  // ---------- Nyhetsbrev (statiskt i utkastet) ----------
+  const news = $('.news');
+  if (news) news.addEventListener('submit', e => { e.preventDefault(); news.innerHTML = '<p class="small" role="status">Tack! Nyhetsbrevet startar snart.</p>'; });
+
+  onScroll();
+})();
