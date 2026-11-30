@@ -53,6 +53,21 @@ button{font-family:inherit}
 @media(min-width:900px){.hdr nav{display:flex}}
 @media(max-width:420px){.hdr-logo{height:25px}.hdr-login{padding:0 10px}.hdr .btn{padding:10px 14px}}
 
+/* 0. Obsidian-intro: UE-märket i silver över ett prickfält som lyser upp kring pekaren */
+.ob{position:relative;isolation:isolate;overflow:hidden;margin:16px auto 0;max-width:1440px;width:calc(100% - 32px);height:calc(100vh - var(--hdr) - 32px);min-height:520px;max-height:860px;border-radius:var(--r-panel);
+  background:radial-gradient(120% 90% at 50% 20%,#141821 0%,#07080B 55%,#030304 100%);color:#F3F4F6;touch-action:pan-y}
+.ob canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+.ob-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:48px 24px 96px;text-align:center}
+.ob-mark{width:min(58%,520px);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.ob-mark svg{width:100%;height:auto;display:block;overflow:visible}
+.ob-tag{margin:0;font-size:13px;line-height:18px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9CA3AF}
+.ob-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:600;color:#E5E7EB;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.ob-cue:hover{background:rgba(255,255,255,.12)}
+.ob-cue .icon{font-size:18px;animation:obnudge 1.8s ease-in-out infinite}
+@keyframes obnudge{50%{transform:translateY(3px)}}
+@media(max-width:639px){.ob{width:calc(100% - 16px);border-radius:24px;height:calc(100svh - var(--hdr) - 24px);margin-top:8px}.ob-mark{width:82%}.ob-tag{font-size:12px;letter-spacing:.24em}}
+@media (prefers-reduced-motion: reduce){.ob-cue .icon{animation:none}}
+
 /* Pinned stages: an outer tall box, an inner box that sticks below the header */
 .pin{position:relative}
 .pin-inner{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:560px;overflow:hidden}
@@ -272,6 +287,28 @@ footer{padding:64px 0 40px;text-align:center}
 </header>
 
 <main>
+  <!-- 0. Obsidian-intro: märket först, datorn kommer när man scrollar vidare -->
+  <section class="ob" aria-label="UngEkonom" data-ob>
+    <canvas aria-hidden="true"></canvas>
+    <div class="ob-inner">
+      <div class="ob-mark">
+        <svg viewBox="170 280 690 460" role="img" aria-label="UngEkonom">
+          <defs>
+            <linearGradient id="ob-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D7DBE2"/><stop offset="1" stop-color="#6B7280"/></linearGradient>
+            <linearGradient id="ob-sheen-g" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="240" y2="740"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <path id="ob-u" d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z"/>
+            <path id="ob-e" d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z"/>
+            <clipPath id="ob-clip"><use href="#ob-u"/><use href="#ob-e"/></clipPath>
+          </defs>
+          <use href="#ob-u" fill="url(#ob-g)"/><use href="#ob-e" fill="url(#ob-g)"/>
+          <g clip-path="url(#ob-clip)"><rect data-ob-sheen x="-300" y="280" width="240" height="460" fill="url(#ob-sheen-g)" opacity=".55"/></g>
+        </svg>
+      </div>
+      <p class="ob-tag">Ekonomi för livet</p>
+    </div>
+    <a class="ob-cue" href="#hero-title">Scrolla<span class="icon" aria-hidden="true">arrow_downward</span></a>
+  </section>
+
   <!-- 1. Hero: a rounded panel, copy left, 3D laptop right (opens on scroll, see laptop3d.js) -->
   <div class="pin hero-pin" data-pin="hero">
     <div class="pin-inner">
@@ -687,6 +724,37 @@ footer{padding:64px 0 40px;text-align:center}
   addEventListener('resize', onScroll);
   if (document.fonts) document.fonts.ready.then(onScroll);
   update();
+})();
+</script>
+<script>
+// Obsidian-intro: prickfält som lyser upp kring pekaren och en glans som sveper över märket
+(() => {
+  const ob = document.querySelector('[data-ob]'); if (!ob) return;
+  const cv = ob.querySelector('canvas'), ctx = cv.getContext('2d'), sheen = ob.querySelector('[data-ob-sheen]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, DPR = Math.min(devicePixelRatio || 1, 2);
+  let w = 0, h = 0, mx = 0, my = 0, inside = false, visible = true, sx = -300;
+  const size = () => { const r = ob.getBoundingClientRect(); w = r.width; h = r.height; cv.width = w * DPR; cv.height = h * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (reduce) draw(0); };
+  const pos = e => { const r = ob.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; inside = true; };
+  ob.addEventListener('pointermove', pos); ob.addEventListener('pointerdown', pos);
+  ob.addEventListener('pointerleave', () => { inside = false; });
+  function draw(t) {
+    const gap = w < 640 ? 18 : 22;
+    ctx.clearRect(0, 0, w, h);
+    const cx = inside ? mx : w / 2 + Math.cos(t * .4) * w * .3, cy = inside ? my : h / 2 + Math.sin(t * .55) * h * .25;
+    for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) {
+      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy), f = reduce ? 0 : Math.max(0, 1 - d / 220);
+      const wave = .5 + .5 * Math.sin(x * .015 + y * .01 - t * 1.2), push = f * f * 10;
+      ctx.fillStyle = `rgba(${200 + f * 55 | 0},${210 + f * 45 | 0},${225 + f * 30 | 0},${.06 + wave * .05 + f * .75})`;
+      ctx.beginPath(); ctx.arc(x + (d ? dx / d * push : 0), y + (d ? dy / d * push : 0), .9 + f * 1.6, 0, 6.283); ctx.fill();
+    }
+    if (!reduce) {
+      const target = inside ? 170 + (mx / w) * 690 * 1.3 - 260 : -130 + ((t * 180) % 1390);
+      sx += (target - sx) * .12; sheen.setAttribute('x', sx.toFixed(1));
+    }
+  }
+  new ResizeObserver(size).observe(ob); size();
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(ob);
+  if (!reduce) { const loop = t => { if (visible && !document.hidden) draw(t / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 })();
 </script>
 <script type="importmap">{"imports":{"three":"../stitch-assets/vendor/three-0.160.0/three.module.min.js"}}</script>

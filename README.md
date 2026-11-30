@@ -10,7 +10,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 
 | Fil | Sida |
 |---|---|
-| `index.html` | Startsidan. Heron är mörk med UE-märket i glödande partiklar (`stitch-assets/ember-hero.js`) |
+| `index.html` | Startsidan |
 | `var-vision.html` | Om oss |
 | `for-elever.html` | För elever |
 | `for-larare.html` | För lärare |
@@ -64,7 +64,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | Fil | Vad det är |
 |---|---|
 | `utkast/plattform-v1/` | Den gamla plattformen före MVP: `start.html`, artiklar, events, verktyg, min resa, profil med mera. Även i git-taggen `plattform-v1` |
-| `utkast/startsida-v2.html` | Ny startsida under arbete: hero med dator som öppnas när man scrollar, elev- och lärarspår, omdömen och avslutande CTA. Skärmbilderna ligger i `stitch-assets/img/v2/` |
+| `utkast/startsida-v2.html` | Ny startsida under arbete: intro med UE-märket i silver över ett interaktivt prickfält (Obsidian), sedan hero med dator som öppnas när man scrollar, elev- och lärarspår, omdömen och avslutande CTA. Skärmbilderna ligger i `stitch-assets/img/v2/` |
 | `utkast/startsida-utkast.html` | Tidigare utkast till startsidan |
 | `utkast/gammal-startsida.html` | Den allra första startsidan |
 | `utkast/logo-koncept.html` | Tre interaktiva koncept för den nya UE-logotypen (Obsidian, Ember, Tillväxt) med nedladdningsbara SVG:er |

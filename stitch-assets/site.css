@@ -191,23 +191,3 @@
 @media (min-width: 640px) {
   .lp-close-teacher { flex-direction: row; justify-content: space-between; text-align: left; gap: 2rem; }
 }
-
-/* Ember-hero (startsidan): mörk yta, partikelmärket ritas av ember-hero.js */
-.lp-hero-ember { position: relative; isolation: isolate; overflow: hidden; background: #050302; color: #FFF7ED; }
-.lp-hero-ember .ember-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
-.lp-hero-ember .lp-hero-grid > div:first-child { position: relative; z-index: 1; }
-.lp-hero-ember .lp-h1 { color: #fff; }
-.lp-hero-ember .lp-lead, .lp-hero-ember .lp-facts li { color: #D6D3D1; }
-.lp-hero-ember .lp-facts li::before { background: #FF8A3D; }
-.lp-hero-ember .lp-btn-primary { background: linear-gradient(135deg, #FF9A4D, #FF5A1F); color: #1A0A02; }
-.lp-hero-ember .lp-btn-primary:hover { background: linear-gradient(135deg, #FFAD6B, #FF6A30); }
-.lp-hero-ember .lp-btn-quiet { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
-.lp-hero-ember .lp-btn-quiet:hover { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
-.lp-hero-ember .lp-btn:focus-visible { outline: 2px solid #FF8A3D; outline-offset: 2px; }
-.ember-slot { aspect-ratio: 690 / 460; width: 100%; max-width: 560px; justify-self: center; cursor: pointer; order: -1; }
-@media (min-width: 960px) {
-  .lp-hero-ember { min-height: calc(100vh - 5rem); display: flex; align-items: center; }
-  .lp-hero-ember > .lp-wrap { width: 100%; }
-  .ember-slot { order: 0; }
-}
-@media (max-width: 959px) { .lp-hero-ember { padding-top: 2rem; } .ember-slot { max-width: 300px; margin-bottom: -1.5rem; } }
