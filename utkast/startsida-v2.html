@@ -79,6 +79,30 @@ button{font-family:inherit}
 @media(max-width:899px){.panel-grid{text-align:center}.hero-copy .lead{margin-left:auto;margin-right:auto}.halftone{right:-40%;bottom:-30%;width:150%}}
 @media(max-width:639px){.hero-pin{height:180vh}.panel{width:calc(100% - 16px);border-radius:24px}.panel-grid{padding-top:32px}.hero-copy .lead{font-size:16px;margin-top:12px}.hero-copy .btn{margin-top:20px;width:100%}.hero-note{display:none}}
 
+/* Audience switch in the hero */
+.aud{display:inline-flex;padding:4px;border-radius:999px;background:#fff;box-shadow:var(--shadow-md);margin-bottom:24px}
+.aud button{border:0;background:none;border-radius:999px;padding:9px 18px;min-height:40px;font-size:14px;font-weight:600;color:var(--slate);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.aud button .icon{font-size:18px}
+.aud button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.aud-copy[hidden]{display:none}
+.hero-copy .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.hero-copy .btn-row .btn{margin-top:0}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.btn-ghost:hover{background:var(--grey)}
+@media(max-width:899px){.hero-copy .btn-row{justify-content:center}}
+@media(max-width:639px){.aud{margin-bottom:14px}.aud button{padding:8px 14px}.hero-copy .btn-row{margin-top:18px}.hero-copy .btn-row .btn{width:100%}}
+
+/* Teacher band right under the hero */
+.teach-band{margin:8px auto 0;max-width:1440px;width:calc(100% - 32px);border-radius:24px;background:var(--ink);color:#fff;padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.teach-band p{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.teach-band p span{color:#9FB4FF}
+.teach-band ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#CBD5E1}
+.teach-band li{display:inline-flex;align-items:center;gap:6px}
+.teach-band li .icon{font-size:18px;color:#7DD3B0}
+.teach-band a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px}
+.teach-band a:hover{background:var(--grey)}
+@media(max-width:639px){.teach-band{width:calc(100% - 16px);padding:20px}.teach-band a{width:100%;justify-content:center}}
+
 /* 2. Topic strip */
 .topics{padding:28px 0 8px;position:relative}
 .marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -142,6 +166,18 @@ button{font-family:inherit}
 .pos-a{left:0;top:20%}.pos-b{right:0;bottom:14%}.pos-c{right:4%;top:6%}.pos-d{left:0;bottom:20%}
 @media(max-width:899px){.step-copy{min-height:190px;text-align:center}.step-text .lead{margin-left:auto;margin-right:auto}.tabs{margin:14px auto 0}.step-visual .phone{height:min(96%,460px)}}
 @media(max-width:639px){.steps-pin{height:380vh}.step-copy{min-height:150px}.step-text .h2{font-size:30px}.step-text .lead{font-size:15px;margin-top:10px}.fcard{padding:10px 12px;border-radius:14px}.fcard b{font-size:13px}.num-list{min-width:170px;gap:8px}.pos-a{top:10%}.pos-b{bottom:6%}.pos-c{right:0;top:2%}.pos-d{bottom:10%}}
+
+/* Teacher steps: browser visual */
+.tsteps-pin{height:420vh}
+.tsteps-pin .pin-inner{background:linear-gradient(180deg,#F3F5F9,#EEF2FA)}
+.step-visual .browser{width:min(100%,720px)}
+.step-visual .browser .shots{position:relative;aspect-ratio:16/10}
+.step-visual .browser .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .45s ease}
+.code-card{font-variant-numeric:tabular-nums}
+.tsteps-pin .pos-c{top:24%;right:-1%}.tsteps-pin .pos-a{top:22%;left:-3%}.tsteps-pin .pos-b{bottom:20%;right:-2%}
+@media(max-width:899px){.tsteps-pin .pos-c{top:12%;right:0}.tsteps-pin .pos-a{top:10%;left:0}.tsteps-pin .pos-b{bottom:8%;right:0}}
+.code-card b.big{font-size:22px;letter-spacing:.12em}
+@media(max-width:639px){.tsteps-pin{height:380vh}}
 
 /* 5. Teachers */
 section.block{padding:96px 0;overflow-x:clip}
@@ -224,7 +260,7 @@ footer{padding:64px 0 40px;text-align:center}
     <a href="../index.html" aria-label="UngEkonom, till startsidan"><img class="hdr-logo" src="../stitch-assets/logo.svg" alt="UngEkonom"/></a>
     <nav aria-label="Huvudmeny">
       <a href="#sa-fungerar-det">Så fungerar det</a>
-      <a href="#larare">För lärare</a>
+      <a href="#larare" style="color:var(--blue-text);font-weight:600">För lärare</a>
       <a href="#fragor">Frågor</a>
       <a href="../var-vision.html">Om oss</a>
     </nav>
@@ -243,13 +279,25 @@ footer{padding:64px 0 40px;text-align:center}
         <div class="halftone" aria-hidden="true"></div>
         <div class="panel-grid">
           <div class="hero-copy">
-            <h1 class="display" id="hero-title">Lär dig pengar på 5 minuter om dagen</h1>
-            <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis och utan reklam.</p>
-            <a class="btn btn-primary" href="../auth.html?mode=register">Börja gratis<span class="icon" aria-hidden="true">arrow_forward</span></a>
-            <p class="hero-note">För dig som är 16–25 år · Utbildning, inte finansiell rådgivning</p>
+            <div class="aud" role="group" aria-label="Visa för">
+              <button type="button" data-aud="elev" aria-pressed="true"><span class="icon" aria-hidden="true">school</span>Jag är elev</button>
+              <button type="button" data-aud="larare" aria-pressed="false"><span class="icon" aria-hidden="true">co_present</span>Jag är lärare</button>
+            </div>
+            <div class="aud-copy" data-aud-copy="elev">
+              <h1 class="display" id="hero-title">Lär dig pengar på 5 minuter om dagen</h1>
+              <p class="lead">Korta lektioner om budget, sparande och aktier, med quiz efter varje. Gratis och utan reklam.</p>
+              <div class="btn-row"><a class="btn btn-primary" href="../auth.html?mode=register">Börja gratis<span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+              <p class="hero-note">För dig som är 16–25 år · Utbildning, inte finansiell rådgivning</p>
+            </div>
+            <div class="aud-copy" data-aud-copy="larare" hidden>
+              <h2 class="display">Lär klassen pengar, utan extra rättning</h2>
+              <p class="lead">Ett färdigt lektionspaket, en klasskod på tio sekunder och hela klassens framsteg på en skärm. Gratis för lärare.</p>
+              <div class="btn-row"><a class="btn btn-primary" href="../larare-konto.html?mode=register">Skapa lärarkonto<span class="icon" aria-hidden="true">arrow_forward</span></a><a class="btn btn-ghost" href="#larare">Se hur det fungerar</a></div>
+              <p class="hero-note">Lärarkonton godkänns av UngEkonom innan klassen kan skapas</p>
+            </div>
           </div>
           <div class="hero-visual">
-            <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" role="img" aria-label="En svart dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad">
+            <div class="laptop" data-laptop data-screen="../stitch-assets/img/v2/app-oversikt.webp" data-screen-alt="../stitch-assets/img/v2/larare-oversikt.webp" role="img" aria-label="En svart dator som visar elevens översikt i UngEkonom: klassen Ek 2b med fem lektioner, tre klara och en påbörjad">
               <div class="laptop-fallback"><img src="../stitch-assets/img/v2/app-oversikt.webp" width="2560" height="1600" alt=""/></div>
             </div>
           </div>
@@ -257,6 +305,17 @@ footer{padding:64px 0 40px;text-align:center}
       </section>
     </div>
   </div>
+
+  <!-- Teacher band: makes it clear from the start that teachers are welcome -->
+  <aside class="teach-band" aria-label="För lärare">
+    <p>Undervisar du? <span>UngEkonom är byggt för klassrummet också</span></p>
+    <ul>
+      <li><span class="icon" aria-hidden="true">check_circle</span>Färdigt lektionspaket</li>
+      <li><span class="icon" aria-hidden="true">check_circle</span>Klasskod på tio sekunder</li>
+      <li><span class="icon" aria-hidden="true">check_circle</span>Framsteg per elev</li>
+    </ul>
+    <a href="#larare">Så fungerar det för lärare<span class="icon" aria-hidden="true">arrow_downward</span></a>
+  </aside>
 
   <!-- 2. Topics strip -->
   <section class="topics" aria-label="Ämnen i UngEkonom">
@@ -317,7 +376,7 @@ footer{padding:64px 0 40px;text-align:center}
   <!-- 4. Steps -->
   <div class="pin steps-pin" data-pin="steps" id="sa-fungerar-det">
     <div class="pin-inner">
-      <div class="wrap steps-grid">
+      <div class="wrap steps-grid" data-steps>
         <div>
           <div class="step-copy">
             <div class="step-text on" data-step-text="0"><h2 class="h2">Pengar, förklarade</h2><p class="lead">Korta lektioner i steg, med exempel från din vardag: lönen, hyran och CSN.</p></div>
@@ -359,27 +418,47 @@ footer{padding:64px 0 40px;text-align:center}
     </div>
   </div>
 
-  <!-- 5. Teachers -->
-  <section class="block" id="larare">
-    <div class="wrap split">
-      <div class="rv">
-        <div class="browser">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>ungekonom.se/larare</span></div>
-          <img src="../stitch-assets/img/v2/app-larare.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: elevlistan för klassen Ek 2b med hur många av fem lektioner varje elev har klarat"/>
+  <!-- 5. Teachers: pinned steps with the real teacher view -->
+  <div class="pin tsteps-pin" data-pin="tsteps" id="larare">
+    <div class="pin-inner">
+      <div class="wrap steps-grid" data-steps>
+        <div>
+          <span class="eyebrow"><span class="icon" aria-hidden="true" style="font-size:18px">co_present</span>För lärare</span>
+          <div class="step-copy" style="margin-top:14px">
+            <div class="step-text on" data-step-text="0"><h2 class="h2">Skapa klassen på en minut</h2><p class="lead">Ge klassen ett namn, välj hur många platser den har och en logga. Koden slumpas, eller så väljer du en egen.</p></div>
+            <div class="step-text" data-step-text="1"><h2 class="h2">Dela koden, klart</h2><p class="lead">Eleverna skapar ett konto och skriver in koden. Lektionspaketet dyker upp direkt på deras översikt.</p></div>
+            <div class="step-text" data-step-text="2"><h2 class="h2">Se hela klassen på en skärm</h2><p class="lead">Vem som är klar, vem som har påbörjat och vem som behöver en knuff. Utan att rätta ett enda prov.</p></div>
+            <div class="step-text" data-step-text="3"><h2 class="h2">Lektionen ligger färdig</h2><p class="lead">Ladda ner lärarhandledningen som PDF och förhandsgranska elevernas fem lektioner innan du kör.</p></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Så fungerar det för lärare">
+            <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="0"><i></i>Skapa</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="1"><i></i>Dela</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="2"><i></i>Följ</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="3"><i></i>Undervisa</button>
+          </div>
+          <a class="link" href="../larare-konto.html?mode=register">Skapa lärarkonto gratis<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="step-visual">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>ungekonom.se/larare</span></div>
+            <div class="shots">
+              <img data-step-img="0" src="../stitch-assets/img/v2/larare-ny-klass.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: formuläret Ny klass med namn, klasskod, antal elever och klassens logga"/>
+              <img data-step-img="1" style="opacity:0" src="../stitch-assets/img/v2/larare-kod.webp" width="2560" height="1600" loading="lazy" alt="Lärarvyn: klasskoden EK2B-7KQ4XM med knappen Kopiera koden, och statistik för klassen"/>
+              <img data-step-img="2" style="opacity:0" src="../stitch-assets/img/v2/app-larare.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: elevlistan för klassen Ek 2b med hur många av fem lektioner varje elev har klarat"/>
+              <img data-step-img="3" style="opacity:0" src="../stitch-assets/img/v2/larare-paket.webp" width="2000" height="1250" loading="lazy" alt="Lärarvyn: lektionspaketet med knappen Ladda ner lektionen och de fem elevlektionerna"/>
+            </div>
+          </div>
+          <div class="fcard pos-b on" data-fcard="0" aria-hidden="true"><div class="row"><span class="badge" style="background:var(--blue-tint);color:var(--blue-text)"><span class="icon">groups</span></span><div><b>30 platser</b><small>Ändra när du vill</small></div></div></div>
+          <div class="fcard pill pos-c on" data-fcard="0" aria-hidden="true"><span class="icon" style="font-size:18px;color:var(--blue-text)">casino</span><b>Slumpa en kod</b></div>
+          <div class="fcard pos-b code-card" data-fcard="1" aria-hidden="true"><small>Klasskod · Ek 2b</small><b class="big">EK2B-7KQ4XM</b><div class="row" style="margin-top:8px;gap:6px"><span class="icon" style="font-size:16px;color:var(--green-text)">check_circle</span><small style="color:var(--green-text)">Kopierad</small></div></div>
+          <div class="fcard pos-a" data-fcard="2" aria-hidden="true" style="min-width:220px"><small>Klassen just nu</small><b>12 elever · 63 % av paketet</b><div class="bar"><i style="width:63%"></i></div></div>
+          <div class="fcard pos-b" data-fcard="2" aria-hidden="true"><div class="row"><span class="badge" style="background:var(--amber-tint);color:var(--amber-text)"><span class="icon">front_hand</span></span><div><b>Behöver en knuff</b><small>1 elev har inte börjat</small></div></div></div>
+          <div class="fcard pos-b" data-fcard="3" aria-hidden="true"><div class="row"><span class="badge" style="background:#FEE2E2;color:#B91C1C"><span class="icon">picture_as_pdf</span></span><div><b>Lärarhandledning</b><small>PDF att ladda ner</small></div></div></div>
+          <div class="fcard pill pos-c" data-fcard="3" aria-hidden="true"><span class="icon" style="font-size:18px;color:var(--blue-text)">menu_book</span><b>5 elevlektioner</b></div>
         </div>
       </div>
-      <div class="rv">
-        <span class="eyebrow"><span class="icon" aria-hidden="true" style="font-size:18px">co_present</span>För lärare</span>
-        <h2 class="h2" style="margin-top:14px">Hela klassen på en skärm</h2>
-        <ul class="feat">
-          <li><span class="plate"><span class="icon" aria-hidden="true">menu_book</span></span><div><strong>Färdigt lektionspaket</strong><p>Fem elevlektioner och en lärarhandledning att ladda ner.</p></div></li>
-          <li><span class="plate"><span class="icon" aria-hidden="true">group_add</span></span><div><strong>Klasskod på tio sekunder</strong><p>Eleverna går med själva. Du väljer hur många platser klassen har.</p></div></li>
-          <li><span class="plate"><span class="icon" aria-hidden="true">insights</span></span><div><strong>Se vem som behöver en knuff</strong><p>Framsteg per elev och lektion, utan att rätta ett enda prov.</p></div></li>
-        </ul>
-        <a class="link" href="../for-larare.html">Läs mer för lärare<span class="icon" aria-hidden="true">arrow_forward</span></a>
-      </div>
     </div>
-  </section>
+  </div>
 
   <!-- 6. Social proof (placeholders until real quotes exist) -->
   <section class="block" style="padding-top:24px">
@@ -550,31 +629,48 @@ footer{padding:64px 0 40px;text-align:center}
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
 
-  // --- Steps --------------------------------------------------------
-  const tabs = [...document.querySelectorAll('[data-tab]')];
-  const texts = [...document.querySelectorAll('[data-step-text]')];
-  const imgs = [...document.querySelectorAll('[data-step-img]')];
-  const cards = [...document.querySelectorAll('[data-fcard]')];
-  let curStep = 0;
-  function setStep(i) {
-    if (i === curStep) return;
-    curStep = i;
-    texts.forEach(t => t.classList.toggle('on', +t.dataset.stepText === i));
-    imgs.forEach(m => { m.style.opacity = +m.dataset.stepImg === i ? 1 : 0; });
-    cards.forEach(c => c.classList.toggle('on', +c.dataset.fcard === i));
-    tabs.forEach(t => { const on = +t.dataset.tab === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  // --- Steps (students and teachers share the same mechanics) -------
+  function makeSteps(pin) {
+    const root = pin.querySelector('[data-steps]');
+    const tabs = [...root.querySelectorAll('[data-tab]')];
+    const texts = [...root.querySelectorAll('[data-step-text]')];
+    const imgs = [...root.querySelectorAll('[data-step-img]')];
+    const cards = [...root.querySelectorAll('[data-fcard]')];
+    let cur = 0;
+    function setStep(i) {
+      if (i === cur) return;
+      cur = i;
+      texts.forEach(t => t.classList.toggle('on', +t.dataset.stepText === i));
+      imgs.forEach(m => { m.style.opacity = +m.dataset.stepImg === i ? 1 : 0; });
+      cards.forEach(c => c.classList.toggle('on', +c.dataset.fcard === i));
+      tabs.forEach(t => { const on = +t.dataset.tab === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const run = pin.offsetHeight - pin.firstElementChild.offsetHeight;
+      const y = pin.getBoundingClientRect().top + scrollY - HDR + run * ((+t.dataset.tab + .5) / tabs.length);
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    return p => {
+      const n = tabs.length, f = p * n;
+      setStep(Math.min(n - 1, Math.floor(f)));
+      tabs.forEach((t, i) => t.style.setProperty('--fill', (clamp(f - i) * 100).toFixed(1) + '%'));
+    };
   }
-  function drawSteps(p) {
-    const n = tabs.length, f = p * n;
-    setStep(Math.min(n - 1, Math.floor(f)));
-    tabs.forEach((t, i) => t.style.setProperty('--fill', (clamp(f - i) * 100).toFixed(1) + '%'));
+  const drawSteps = makeSteps(pins.steps);
+  const drawTeacher = makeSteps(pins.tsteps);
+
+  // --- Audience switch in the hero ----------------------------------
+  const audBtns = [...document.querySelectorAll('[data-aud]')];
+  const audCopy = [...document.querySelectorAll('[data-aud-copy]')];
+  const laptopEl = document.querySelector('[data-laptop]');
+  function setAud(a) {
+    audBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.aud === a));
+    audCopy.forEach(c => { c.hidden = c.dataset.audCopy !== a; });
+    if (window.laptop3d) window.laptop3d.setScreen(a === 'larare' ? laptopEl.dataset.screenAlt : laptopEl.dataset.screen);
   }
-  // Clicking a tab scrolls to that step
-  tabs.forEach(t => t.addEventListener('click', () => {
-    const el = pins.steps, run = el.offsetHeight - el.firstElementChild.offsetHeight;
-    const y = el.getBoundingClientRect().top + scrollY - HDR + run * ((+t.dataset.tab + .5) / tabs.length);
-    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-  }));
+  audBtns.forEach(b => b.addEventListener('click', () => setAud(b.dataset.aud)));
+  const startAud = new URLSearchParams(location.search).get('for') === 'larare' ? 'larare' : 'elev';
+  if (startAud === 'larare') { setAud('larare'); addEventListener('laptop3d-ready', () => setAud('larare')); }
 
   // --- Frame loop on scroll -----------------------------------------
   let ticking = false;
@@ -584,6 +680,7 @@ footer{padding:64px 0 40px;text-align:center}
     sendLaptop(heroP);
     drawNet(progressOf(pins.net));
     drawSteps(progressOf(pins.steps));
+    drawTeacher(progressOf(pins.tsteps));
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });

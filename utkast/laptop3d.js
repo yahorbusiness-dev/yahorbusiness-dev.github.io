@@ -160,13 +160,31 @@ logo.rotation.set(0, Math.PI, Math.PI); // readable while the lid is closed
 hinge.add(logo);
 
 // ---- Screen texture ------------------------------------------------------
-new THREE.TextureLoader().load(SCREEN_SRC, tex => {
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  screenMat.map = tex;
-  screenMat.needsUpdate = true;
-  draw();
-});
+// Textures are cached so switching the screen (elev/lärare) is instant
+const loader = new THREE.TextureLoader();
+const textures = new Map();
+let wanted = SCREEN_SRC;
+function loadScreen(src) {
+  if (textures.has(src)) return textures.get(src);
+  const pr = new Promise(res => loader.load(src, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    res(tex);
+  }));
+  textures.set(src, pr);
+  return pr;
+}
+function setScreen(src) {
+  wanted = src;
+  loadScreen(src).then(tex => {
+    if (wanted !== src) return;
+    screenMat.map = tex;
+    screenMat.needsUpdate = true;
+    draw();
+  });
+}
+setScreen(SCREEN_SRC);
+if (host.dataset.screenAlt) loadScreen(host.dataset.screenAlt);
 
 // ---- Animation state -----------------------------------------------------
 const clamp = v => Math.min(1, Math.max(0, v));
@@ -215,6 +233,6 @@ function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => 
 new ResizeObserver(() => { resize(); schedule(); }).observe(host);
 resize();
 
-window.laptop3d = { set(p) { progress = p; schedule(); } };
+window.laptop3d = { set(p) { progress = p; schedule(); }, setScreen };
 window.dispatchEvent(new Event('laptop3d-ready'));
 draw();
