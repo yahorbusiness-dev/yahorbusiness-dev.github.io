@@ -134,76 +134,60 @@
         }
       };
     },
-    // Prickfält i vitt och ljusblått, silvermärke med glans och 3D-lutning
+    // Prickfält, märke med glans och 3D-lutning, våg vid klick (Obsidian)
     obsidian() {
-      const sheen = $('[data-sheen]'), svg = $('.logo-slot svg');
-      let sx = -300; const waves = [];
-      return {
-        burst(x, y) { waves.push({ x, y, t0: performance.now() / 1000 }); },
-        draw(t) {
-          hctx.clearRect(0, 0, hw, hh);
-          const gap = hw < 640 ? 18 : 22;
-          const cx = ptr.inside ? ptr.x : hw * .62 + Math.cos(t * .4) * hw * .25, cy = ptr.inside ? ptr.y : hh / 2 + Math.sin(t * .55) * hh * .25;
-          for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t0 > 2.2) waves.splice(i, 1);
-          for (let y = gap / 2; y < hh; y += gap) for (let x = gap / 2; x < hw; x += gap) {
-            const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
-            let f = reduce ? 0 : Math.max(0, 1 - d / 230);
-            for (const w of waves) { const k = Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 520; if (k > -50 && k < 50) f = Math.max(f, Math.cos(k / 50 * 1.571) * (1 - (t - w.t0) / 2.2)); }
-            const wave = .5 + .5 * Math.sin(x * .015 + y * .01 - t * 1.2), push = f * f * 10;
-            const blue = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 < .45;
-            const r0 = blue ? 180 : 240, g0 = blue ? 197 : 244;
-            hctx.fillStyle = `rgba(${r0 + (147 - r0) * f * .6 | 0},${g0 + (180 - g0) * f * .6 | 0},255,${.11 + wave * .07 + f * .8})`;
-            hctx.beginPath(); hctx.arc(x + (d ? dx / d * push : 0), y + (d ? dy / d * push : 0), .9 + f * 1.6, 0, 6.283); hctx.fill();
-          }
-          if (!reduce) {
-            const b = box(), nx = ptr.inside ? clamp((ptr.x - b.x) / b.w, -.5, 1.5) : .5 + Math.sin(t * .5) * .3;
-            const target = ptr.inside ? VB.x + nx * VB.w * 1.2 - 240 : -130 + ((t * 180) % 1390);
-            sx += (target - sx) * .12; sheen.setAttribute('x', sx.toFixed(1));
-            const ny = ptr.inside ? clamp((ptr.y - b.y) / b.h, -.5, 1.5) - .5 : 0;
-            svg.style.transform = `perspective(1000px) rotateY(${(nx - .5) * 14}deg) rotateX(${-ny * 10}deg)`;
-          }
+      return sheenField({
+        mix: .45,
+        dot: (blue, f, wv, wave) => {
+          const r0 = blue ? 180 : 240, g0 = blue ? 197 : 244, k = Math.max(f, wv);
+          return `rgba(${r0 + (147 - r0) * k * .6 | 0},${g0 + (180 - g0) * k * .6 | 0},255,${.11 + wave * .07 + k * .8})`;
         }
-      };
+      });
     },
-    // Rastrerat märke i UngEkonom-blått som förstoras kring pekaren och vågar ut i grönt
+    // Samma animation som Obsidian men i UngEkonoms färger: grå och blå prickar,
+    // blått kring pekaren och en grön våg vid klick
     ungekonom() {
-      let pts = []; const waves = [];
-      const build = () => {
-        const cols = hw < 640 ? 46 : 64, step = VB.w / cols; pts = [];
-        for (let y = VB.y + step / 2; y < VB.y + VB.h; y += step) for (let x = VB.x + step / 2; x < VB.x + VB.w; x += step)
-          pts.push({ u: (x - VB.x) / VB.w, v: (y - VB.y) / VB.h, inside: inLogo(x, y), ph: Math.random() * 6.283 });
-        pts.step = step / VB.w;
-      };
-      return {
-        resize: build,
-        burst(x, y) { waves.push({ x, y, t0: performance.now() / 1000 }); },
-        draw(t) {
-          hctx.clearRect(0, 0, hw, hh);
-          // svagt bakgrundsraster
-          const g = 26; hctx.fillStyle = 'rgba(15,23,42,.07)';
-          for (let y = g / 2; y < hh; y += g) for (let x = g / 2; x < hw; x += g) hctx.fillRect(x - .75, y - .75, 1.5, 1.5);
-          const b = box(), cell = pts.step * b.w;
-          for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t0 > 2.4) waves.splice(i, 1);
-          const idle = !ptr.inside && !reduce, cx = idle ? b.x + b.w * (.5 + Math.cos(t * .5) * .45) : ptr.x, cy = idle ? b.y + b.h * (.5 + Math.sin(t * .7) * .4) : ptr.y;
-          for (const p of pts) {
-            const x = b.x + p.u * b.w, y = b.y + p.v * b.h;
-            const d = Math.hypot(x - cx, y - cy); let f = reduce ? 0 : Math.max(0, 1 - d / (b.w * .28)); f *= f;
-            let wv = 0;
-            for (const w of waves) { const k = Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 480; if (k > -40 && k < 40) wv = Math.max(wv, Math.cos(k / 40 * 1.571) * (1 - (t - w.t0) / 2.4)); }
-            if (p.inside) {
-              const r = cell * (.34 + f * .2 + wv * .12) * (.94 + .06 * Math.sin(t * 2 + p.ph));
-              const m = Math.max(f * .8, wv);
-              hctx.fillStyle = `rgb(${lerp(37, 16, m) | 0},${lerp(99, 185, m) | 0},${lerp(235, 129, m) | 0})`;
-              hctx.beginPath(); hctx.arc(x, y, r, 0, 6.283); hctx.fill();
-            } else if (f > .02 || wv > .02) {
-              hctx.fillStyle = `rgba(37,99,235,${Math.max(f, wv) * .35})`;
-              hctx.beginPath(); hctx.arc(x, y, cell * .14 * (1 + f + wv), 0, 6.283); hctx.fill();
-            }
-          }
+      return sheenField({
+        mix: .4,
+        dot: (blue, f, wv, wave) => {
+          const g = wv > f ? 1 : 0, k = Math.max(f, wv);
+          const r0 = blue ? 37 : 148, g0 = blue ? 99 : 163, b0 = blue ? 235 : 184;
+          const r1 = g ? 16 : 37, g1 = g ? 185 : 99, b1 = g ? 129 : 235;
+          return `rgba(${lerp(r0, r1, k) | 0},${lerp(g0, g1, k) | 0},${lerp(b0, b1, k) | 0},${(blue ? .16 : .2) + wave * .08 + k * .72})`;
         }
-      };
+      });
     }
   };
+  function sheenField(pal) {
+    const sheen = $('[data-sheen]'), svg = $('.logo-slot svg');
+    let sx = -300; const waves = [];
+    return {
+      burst(x, y) { waves.push({ x, y, t0: performance.now() / 1000 }); },
+      draw(t) {
+        hctx.clearRect(0, 0, hw, hh);
+        const gap = hw < 640 ? 18 : 22, lb = box();
+        const cx = ptr.inside ? ptr.x : lb.x + lb.w / 2 + Math.cos(t * .4) * lb.w * .55, cy = ptr.inside ? ptr.y : lb.y + lb.h / 2 + Math.sin(t * .55) * lb.h * .6;
+        for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t0 > 2.2) waves.splice(i, 1);
+        for (let y = gap / 2; y < hh; y += gap) for (let x = gap / 2; x < hw; x += gap) {
+          const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+          const f = reduce ? 0 : Math.max(0, 1 - d / 230);
+          let wv = 0;
+          for (const w of waves) { const k = Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 520; if (k > -50 && k < 50) wv = Math.max(wv, Math.cos(k / 50 * 1.571) * (1 - (t - w.t0) / 2.2)); }
+          const m = Math.max(f, wv), wave = .5 + .5 * Math.sin(x * .015 + y * .01 - t * 1.2), push = m * m * 10;
+          const blue = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 < pal.mix;
+          hctx.fillStyle = pal.dot(blue, f, wv, wave);
+          hctx.beginPath(); hctx.arc(x + (d ? dx / d * push : 0), y + (d ? dy / d * push : 0), .9 + m * 1.6, 0, 6.283); hctx.fill();
+        }
+        if (!reduce) {
+          const b = box(), nx = ptr.inside ? clamp((ptr.x - b.x) / b.w, -.5, 1.5) : .5 + Math.sin(t * .5) * .3;
+          const target = ptr.inside ? VB.x + nx * VB.w * 1.2 - 240 : -130 + ((t * 180) % 1390);
+          sx += (target - sx) * .12; sheen.setAttribute('x', sx.toFixed(1));
+          const ny = ptr.inside ? clamp((ptr.y - b.y) / b.h, -.5, 1.5) - .5 : 0;
+          svg.style.transform = `perspective(1000px) rotateY(${(nx - .5) * 14}deg) rotateX(${-ny * 10}deg)`;
+        }
+      }
+    };
+  }
   const renderer = renderers[theme]();
   new ResizeObserver(sizeHero).observe(hero); sizeHero();
   new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
