@@ -8,9 +8,9 @@
 <meta name="description" content="Korta, gratis lektioner i privatekonomi för dig som är 16–25 år, och ett färdigt lektionspaket för lärare."/>
 <link rel="icon" href="../../stitch-assets/logo.svg"/>
 <link rel="stylesheet" href="../../stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="landing.css?v=5"/>
+<link rel="stylesheet" href="landing.css?v=6"/>
 <script src="../../stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="landing.js?v=5"></script>
+<script defer src="landing.js?v=6"></script>
 </head>
 <body data-theme="ungekonom">
 <div class="progress" aria-hidden="true"></div>
@@ -144,7 +144,7 @@
               </div>
               <div class="view" data-view="lb" hidden>
                 <div class="lb-head">
-                  <div><b>Topplistan på din skola</b><small>Den här veckan · Exempeldata</small></div>
+                  <div><b>Topplistan på din skola</b><small>Den här veckan</small></div>
                   <span class="lb-gain" data-lb-gain>+90 XP</span>
                 </div>
                 <ol class="lb" data-lb aria-live="polite"></ol>
@@ -164,15 +164,17 @@
             </ul>
             <span class="time-badge"><span class="icon" aria-hidden="true">timer</span>Ingen rättning – mer tid för undervisningen</span>
           </div>
+          <div class="demo-wrap">
           <div class="demo" data-teacher>
-            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Lärarvy · Ek 2b</span><span class="demo-tag">Testa</span></div>
+            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-tbar-title>Lärarvy · Ek 2b</span><span class="demo-tag">Testa</span></div>
             <div class="demo-body">
+             <div class="views">
+             <div class="view" data-tview="class">
               <div class="t-top">
-                <div class="t-class">Ek 2b<small>Lektionspaket · 5 lektioner · Exempeldata</small></div>
+                <div class="t-class">Ek 2b<small>Lektionspaket · 5 lektioner</small></div>
                 <div class="code"><span data-code>EK2B-4KQ9TZ</span><button type="button" data-newcode><span class="icon" aria-hidden="true">autorenew</span>Ny kod</button></div>
               </div>
               <div class="t-tools">
-                <button type="button" class="tool" data-dl><span class="tool-fill" aria-hidden="true"></span><span class="icon" aria-hidden="true">download</span><span data-dl-label>Ladda ner lektion</span></button>
                 <button type="button" class="tool" data-pushall><span class="icon" aria-hidden="true">notifications_active</span><span data-pushall-label>Pusha 2 som behöver hjälp</span></button>
               </div>
               <div class="t-headrow" aria-hidden="true"><span></span><span>Elev</span><span>Framsteg</span><span></span><span>Betyg</span></div>
@@ -184,8 +186,27 @@
                 <div class="t-row help" data-name="Maja H."><span class="t-av">MH</span><span class="t-name">Maja H.<small class="flag">Behöver hjälp</small></span><span class="t-p"><span class="t-prog"><i data-w="20%"></i></span><span class="t-num">1/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Maja H."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Maja H."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
               </div>
               <p class="t-foot" data-tfoot><span class="icon" aria-hidden="true">insights</span><span>Quizen är redan rättade · <b data-graded>0 av 5</b> betygsatta</span></p>
+             </div>
+             <div class="view" data-tview="lesson" hidden>
+              <article class="ls-card">
+                <div class="ls-img"><img src="filer/forsta-steget-omslag-800.jpg" alt="Illustration: tre trappsteg upp mot en flagga, med mynt och en bock" width="800" height="450" loading="lazy" decoding="async"><span class="ls-badge"><span class="icon" aria-hidden="true">auto_awesome</span>Genererad bild</span></div>
+                <div class="ls-body">
+                  <small>Lektion 1 · Lektionspaket Ek 2b</small>
+                  <h3>Första steg till att ta smarta ekonomiska beslut</h3>
+                  <p>Behov eller önskemål, en enkel budget och pausregeln före köp.</p>
+                  <div class="ls-meta"><span><span class="icon" aria-hidden="true">slideshow</span>8 bilder</span><span><span class="icon" aria-hidden="true">assignment</span>Arbetsblad</span><span><span class="icon" aria-hidden="true">quiz</span>Quiz med facit</span></div>
+                </div>
+              </article>
+              <div class="ls-files">
+                <a class="ls-file" href="filer/forsta-steget-lektion.pptx" download data-file="Presentationen"><span class="tool-fill" aria-hidden="true"></span><span class="ls-ic ppt" aria-hidden="true">P</span><span class="ls-txt"><b>Presentation</b><small>PowerPoint · .pptx</small></span><span class="icon ls-dl" aria-hidden="true">download</span></a>
+                <a class="ls-file" href="filer/forsta-steget-lararhandledning.docx" download data-file="Lärarhandledningen"><span class="tool-fill" aria-hidden="true"></span><span class="ls-ic doc" aria-hidden="true">W</span><span class="ls-txt"><b>Lärarhandledning</b><small>Word · .docx</small></span><span class="icon ls-dl" aria-hidden="true">download</span></a>
+              </div>
+             </div>
+             </div>
               <div class="toast" role="status" aria-live="polite"><span class="icon" aria-hidden="true">check_circle</span><span data-toast></span></div>
             </div>
+          </div>
+          <button type="button" class="demo-next" data-tnext aria-label="Visa färdig lektion att ladda ner"><span class="icon" aria-hidden="true">arrow_forward</span><span class="demo-next-lbl">Färdig lektion</span></button>
           </div>
         </div>
       </div>

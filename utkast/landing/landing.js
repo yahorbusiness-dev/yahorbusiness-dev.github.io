@@ -354,7 +354,7 @@
   const teacher = $('[data-teacher]');
   const rows = $$('.t-row', teacher); let teacherOn = false;
   function startTeacher() {
-    if (teacherOn) return; teacherOn = true;
+    if (teacherOn) return; teacherOn = true; setTimeout(() => { if (!onLesson) tNext.classList.add('hint'); }, reduce ? 0 : 1600);
     rows.forEach((r, i) => setTimeout(() => { r.classList.add('in'); const bar = $('.t-prog i', r); bar.style.width = bar.dataset.w; }, reduce ? 0 : 250 + i * 140));
   }
   const toastEl = $('.toast', teacher), toastTxt = $('[data-toast]', teacher); let toastT = 0;
@@ -371,16 +371,34 @@
     toast('Ny klasskod skapad. Den gamla slutar gälla.');
   });
 
-  // Ladda ner lektion
-  const dl = $('[data-dl]', teacher), dlLbl = $('[data-dl-label]', teacher), dlFill = $('.tool-fill', dl), dlIcon = $('.icon', dl);
-  dl.addEventListener('click', () => {
-    dl.disabled = true; dlLbl.textContent = 'Laddar ner …'; dlFill.style.width = '100%';
-    setTimeout(() => {
-      dl.classList.add('done'); dlIcon.textContent = 'download_done'; dlLbl.textContent = 'Nedladdad';
-      toast('Lektionspaketet är nedladdat: lektioner, quiz och lärarfil.');
-      setTimeout(() => { dlFill.style.transition = 'none'; dlFill.style.width = '0'; void dlFill.offsetWidth; dlFill.style.transition = '';
-        dl.classList.remove('done'); dlIcon.textContent = 'download'; dlLbl.textContent = 'Ladda ner lektion'; dl.disabled = false; }, 5000);
-    }, reduce ? 0 : 1300);
+  // Pilen: växla mellan klassen och den färdiga lektionen
+  const tNext = $('[data-tnext]', teacher.parentElement), tBar = $('[data-tbar-title]', teacher);
+  const vClass = $('[data-tview="class"]', teacher), vLesson = $('[data-tview="lesson"]', teacher);
+  let onLesson = false;
+  tNext.addEventListener('click', () => {
+    onLesson = !onLesson; tNext.classList.remove('hint');
+    swap(onLesson ? vClass : vLesson, onLesson ? vLesson : vClass, () => {
+      tBar.textContent = onLesson ? 'Lektionsmaterial · Ek 2b' : 'Lärarvy · Ek 2b';
+    });
+    tNext.classList.toggle('back', onLesson);
+    $('.icon', tNext).textContent = onLesson ? 'arrow_back' : 'arrow_forward';
+    $('.demo-next-lbl', tNext).textContent = onLesson ? 'Tillbaka till klassen' : 'Färdig lektion';
+    tNext.setAttribute('aria-label', onLesson ? 'Tillbaka till klassen' : 'Visa färdig lektion att ladda ner');
+  });
+
+  // Ladda ner PowerPoint och Word (riktiga filer, med animation)
+  $$('[data-file]', teacher).forEach(a => {
+    const fill = $('.tool-fill', a), ic = $('.ls-dl', a);
+    a.addEventListener('click', () => {
+      if (a.classList.contains('busy')) return;
+      a.classList.add('busy'); fill.style.width = '100%';
+      setTimeout(() => {
+        a.classList.add('done'); ic.textContent = 'download_done';
+        toast(`${a.dataset.file} är nedladdad`);
+        setTimeout(() => { fill.style.transition = 'none'; fill.style.width = '0'; void fill.offsetWidth; fill.style.transition = '';
+          a.classList.remove('done', 'busy'); ic.textContent = 'download'; }, 5000);
+      }, reduce ? 0 : 1100);
+    });
   });
 
   // Push till elever som behöver hjälp

@@ -69,6 +69,6 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `utkast/gammal-startsida.html` | Den allra första startsidan |
 | `utkast/logo-koncept.html` | Tre interaktiva koncept för den nya UE-logotypen (Obsidian, Ember, Tillväxt) med nedladdningsbara SVG:er |
 | `utkast/kopia-nr3-start-point.html` | Kopia nr 3 – start point: startsidan som den var med appbilden och maskoten till höger i heron |
-| `utkast/landing/` | Tre landningssidor för validering: `ember.html`, `obsidian.html`, `ungekonom.html`. Samma innehåll (interaktiv hero, räkneexempel, plattformen för elever och lärare, partnerkort, CTA, sidfot), olika tema. Delad stil och logik i `landing.css` och `landing.js`. Partnernamnen är platshållare |
+| `utkast/landing/` | Tre landningssidor för validering: `ember.html`, `obsidian.html`, `ungekonom.html`. Samma innehåll (interaktiv hero, räkneexempel, plattformen för elever och lärare, partnerkort, CTA, sidfot), olika tema. Delad stil och logik i `landing.css` och `landing.js`. Partnernamnen är platshållare. `filer/` har demolektionen ”Första steg till att ta smarta ekonomiska beslut” (PowerPoint, Word-lärarhandledning, omslagsbild) som lärarvyn laddar ner |
 
 Mer om hur allt hänger ihop finns i `CLAUDE.md`.
