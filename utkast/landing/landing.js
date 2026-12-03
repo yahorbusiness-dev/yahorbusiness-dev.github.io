@@ -91,9 +91,31 @@
   slot.addEventListener('pointerdown', e => { heroPos(e); renderer.burst && renderer.burst(ptr.x, ptr.y); });
   slot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const b = box(); renderer.burst && renderer.burst(b.x + b.w / 2, b.y + b.h / 2); } });
 
+  const EMBER_PAL = {
+    op: 'lighter', size: 1, glow: 'rgba(255,90,20,.11)', glow0: 'rgba(255,90,20,0)',
+    clear() { hctx.fillStyle = '#050302'; hctx.fillRect(0, 0, hw, hh); },
+    fade() { hctx.fillStyle = reduce ? '#050302' : 'rgba(5,3,2,.28)'; hctx.fillRect(0, 0, hw, hh); },
+    color(k, sp, fl) {
+      const gg = Math.max(60, 235 - k * 150 - sp * 60) | 0, bb = Math.max(10, 200 - k * 190) | 0;
+      return `rgba(255,${gg},${bb},${(.55 + sp * .4) * fl})`;
+    }
+  };
+  // Ljus botten: blått från #60A5FA till #1E40AF längs märket, grönt (#10B981) när partiklarna rör sig
+  const UE_PAL = {
+    op: 'source-over', size: 1.25, glow: 'rgba(37,99,235,.10)', glow0: 'rgba(37,99,235,0)',
+    clear() { hctx.fillStyle = '#F9FAFB'; hctx.fillRect(0, 0, hw, hh); },
+    fade() { hctx.fillStyle = reduce ? '#F9FAFB' : 'rgba(249,250,251,.34)'; hctx.fillRect(0, 0, hw, hh); },
+    color(k, sp, fl) {
+      const r = lerp(lerp(96, 30, k), 16, sp), g = lerp(lerp(165, 64, k), 185, sp), b = lerp(lerp(250, 175, k), 129, sp);
+      return `rgba(${r | 0},${g | 0},${b | 0},${(.62 + sp * .35) * (.85 + .15 * fl)})`;
+    }
+  };
   const renderers = {
     // Glödande partiklar som bygger märket
-    ember() {
+    ember() { return particles(EMBER_PAL); },
+    // Samma partikelanimation som Ember, i UngEkonoms färger på ljus botten
+    ungekonom() { return particles(UE_PAL); },
+    _particles(pal) {
       const P = [];
       const build = () => {
         const n = hw < 640 ? 2600 : 5200; P.length = 0;
@@ -107,16 +129,16 @@
         }
       };
       return {
-        resize() { if (!P.length) build(); hctx.fillStyle = '#050302'; hctx.fillRect(0, 0, hw, hh); },
+        resize() { if (!P.length) build(); pal.clear(); },
         burst(x, y) { for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 26 * Math.exp(-d / 260) + 4; p.vx += dx / d * f + (Math.random() - .5) * 6; p.vy += dy / d * f + (Math.random() - .5) * 6; } },
         draw(t) {
           const b = box();
           hctx.globalCompositeOperation = 'source-over';
-          hctx.fillStyle = reduce ? '#050302' : 'rgba(5,3,2,.28)'; hctx.fillRect(0, 0, hw, hh);
+          pal.fade();
           const g = hctx.createRadialGradient(b.x + b.w / 2, b.y + b.h * 1.1, 0, b.x + b.w / 2, b.y + b.h * 1.1, b.w * 1.1);
-          g.addColorStop(0, 'rgba(255,90,20,.11)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+          g.addColorStop(0, pal.glow); g.addColorStop(1, pal.glow0);
           hctx.fillStyle = g; hctx.fillRect(0, 0, hw, hh);
-          hctx.globalCompositeOperation = 'lighter';
+          hctx.globalCompositeOperation = pal.op;
           for (const p of P) {
             const hx = b.x + p.u * b.w, hy = b.y + p.v * b.h;
             if (p.x === null) { p.x = hx; p.y = hy; }
@@ -127,9 +149,8 @@
               p.vx *= .88; p.vy *= .88; p.x += p.vx; p.y += p.vy;
             }
             const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6), fl = .75 + .25 * Math.sin(t * 3 + p.ph);
-            const gg = Math.max(60, 235 - p.k * 150 - sp * 60) | 0, bb = Math.max(10, 200 - p.k * 190) | 0;
-            hctx.fillStyle = `rgba(255,${gg},${bb},${(.55 + sp * .4) * fl})`;
-            hctx.fillRect(p.x, p.y, p.s + sp * 1.2, p.s + sp * 1.2);
+            hctx.fillStyle = pal.color(p.k, sp, fl);
+            hctx.fillRect(p.x, p.y, p.s * pal.size + sp * 1.2, p.s * pal.size + sp * 1.2);
           }
         }
       };
@@ -143,21 +164,9 @@
           return `rgba(${r0 + (147 - r0) * k * .6 | 0},${g0 + (180 - g0) * k * .6 | 0},255,${.11 + wave * .07 + k * .8})`;
         }
       });
-    },
-    // Samma animation som Obsidian men i UngEkonoms färger: grå och blå prickar,
-    // blått kring pekaren och en grön våg vid klick
-    ungekonom() {
-      return sheenField({
-        mix: .4,
-        dot: (blue, f, wv, wave) => {
-          const g = wv > f ? 1 : 0, k = Math.max(f, wv);
-          const r0 = blue ? 37 : 148, g0 = blue ? 99 : 163, b0 = blue ? 235 : 184;
-          const r1 = g ? 16 : 37, g1 = g ? 185 : 99, b1 = g ? 129 : 235;
-          return `rgba(${lerp(r0, r1, k) | 0},${lerp(g0, g1, k) | 0},${lerp(b0, b1, k) | 0},${(blue ? .16 : .2) + wave * .08 + k * .72})`;
-        }
-      });
     }
   };
+  function particles(pal) { return renderers._particles(pal); }
   function sheenField(pal) {
     const sheen = $('[data-sheen]'), svg = $('.logo-slot svg');
     let sx = -300; const waves = [];
