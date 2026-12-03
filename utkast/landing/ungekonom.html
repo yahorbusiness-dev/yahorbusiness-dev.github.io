@@ -8,9 +8,9 @@
 <meta name="description" content="Korta, gratis lektioner i privatekonomi för dig som är 16–25 år, och ett färdigt lektionspaket för lärare."/>
 <link rel="icon" href="../../stitch-assets/logo.svg"/>
 <link rel="stylesheet" href="../../stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="landing.css?v=3"/>
+<link rel="stylesheet" href="landing.css?v=5"/>
 <script src="../../stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="landing.js?v=3"></script>
+<script defer src="landing.js?v=5"></script>
 </head>
 <body data-theme="ungekonom">
 <div class="progress" aria-hidden="true"></div>
@@ -127,23 +127,30 @@
             <ul class="feat" data-stagger>
               <li><span class="ic"><span class="icon" aria-hidden="true">schedule</span></span><div><b>Fem minuter per lektion</b><span>Korta steg som passar bussen hem eller en håltimme</span></div></li>
               <li><span class="ic"><span class="icon" aria-hidden="true">quiz</span></span><div><b>Quiz efter varje lektion</b><span>Du ser direkt vad du har förstått och vad du ska repetera</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">military_tech</span></span><div><b>XP, svit och nivåer</b><span>Små belöningar som gör det lätt att fortsätta nästa dag</span></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">emoji_events</span></span><div><b>XP, topplista och tävlingar</b><span>Varje rätt svar ger XP, och med dem deltar du automatiskt i våra tävlingar</span></div></li>
             </ul>
           </div>
           <div class="demo" data-quiz data-reveal>
-            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Lektion 3 · Ränta på ränta</span><span class="demo-tag">Testa</span></div>
-            <div class="demo-body">
-              <div class="q-step"><span>Fråga 2 av 3</span><span>+45 XP</span></div>
-              <div class="q-bar" aria-hidden="true"><i></i></div>
-              <p class="q-title" id="q-title">Du sparar 1 000 kr i månaden. Vad betyder ränta på ränta?</p>
-              <div class="q-opts" role="group" aria-labelledby="q-title">
-                <button type="button" class="q-opt"><span class="k">A</span>Räntan räknas bara på det du själv har satt in</button>
-                <button type="button" class="q-opt" data-right="1"><span class="k">B</span>Du får ränta även på räntan du redan har fått</button>
-                <button type="button" class="q-opt"><span class="k">C</span>Räntan blir lägre ju längre du sparar</button>
+            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-qbar-title>Lektion 3 · Ränta på ränta</span><span class="demo-tag">Testa</span></div>
+            <div class="demo-body views">
+              <div class="view" data-view="quiz">
+                <div class="q-step"><span data-qstep>Fråga 1 av 2</span><span class="q-score"><span class="icon" aria-hidden="true">bolt</span><span data-qxp>0</span> XP</span></div>
+                <div class="q-bar" aria-hidden="true"><i></i></div>
+                <p class="q-title" id="q-title" data-qtitle></p>
+                <div class="q-opts" role="group" aria-labelledby="q-title" data-qopts></div>
+                <p class="q-fb" data-fb aria-live="polite">Välj ett svar.</p>
+                <button type="button" class="btn btn-primary q-next" data-qnext hidden><span data-qnext-label>Nästa fråga</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
+                <span class="xp" aria-hidden="true">+45 XP</span>
               </div>
-              <p class="q-fb" data-fb aria-live="polite">Välj ett svar.</p>
-              <button type="button" class="q-reset" hidden><span class="icon" aria-hidden="true">replay</span>Försök igen</button>
-              <span class="xp" aria-hidden="true">+45 XP</span>
+              <div class="view" data-view="lb" hidden>
+                <div class="lb-head">
+                  <div><b>Topplistan på din skola</b><small>Den här veckan · Exempeldata</small></div>
+                  <span class="lb-gain" data-lb-gain>+90 XP</span>
+                </div>
+                <ol class="lb" data-lb aria-live="polite"></ol>
+                <p class="lb-note"><span class="icon" aria-hidden="true">emoji_events</span><span>Med varje rätt svar får du XP – och med den deltar du automatiskt i våra tävlingar.</span></p>
+                <button type="button" class="q-reset" data-qrestart><span class="icon" aria-hidden="true">replay</span>Gör om quizet</button>
+              </div>
             </div>
           </div>
         </div>
@@ -151,27 +158,33 @@
         <div class="panel" id="p-larare" role="tabpanel" aria-labelledby="tab-larare" hidden>
           <div>
             <ul class="feat">
-              <li><span class="ic"><span class="icon" aria-hidden="true">qr_code_2</span></span><div><b>Klasskod på tio sekunder</b><span>Eleverna går med själva, utan listor att importera</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">inventory_2</span></span><div><b>Färdigt lektionspaket</b><span>Lektioner, quiz och en lärarfil att ladda ner</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">task_alt</span></span><div><b>Rättas automatiskt</b><span>Quizen rättas direkt och du ser framstegen per elev</span></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">download</span></span><div><b>Färdig lektion att ladda ner</b><span>Lektioner, quiz och lärarfil, klart att använda i morgon</span></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">notifications_active</span></span><div><b>Push till den som halkar efter</b><span>Se vem som behöver hjälp och skicka en påminnelse med ett klick</span></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">grading</span></span><div><b>Betygsätt i samma vy</b><span>Quizen rättas automatiskt, du sätter betyget direkt i listan</span></div></li>
             </ul>
             <span class="time-badge"><span class="icon" aria-hidden="true">timer</span>Ingen rättning – mer tid för undervisningen</span>
           </div>
-          <div class="demo">
-            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Lärarvy · Mina klasser</span><span class="demo-tag">Exempeldata</span></div>
+          <div class="demo" data-teacher>
+            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Lärarvy · Ek 2b</span><span class="demo-tag">Testa</span></div>
             <div class="demo-body">
               <div class="t-top">
-                <div class="t-class">Ek 2b<small>Lektionspaket · 5 lektioner</small></div>
+                <div class="t-class">Ek 2b<small>Lektionspaket · 5 lektioner · Exempeldata</small></div>
                 <div class="code"><span data-code>EK2B-4KQ9TZ</span><button type="button" data-newcode><span class="icon" aria-hidden="true">autorenew</span>Ny kod</button></div>
               </div>
-              <div class="t-rows">
-                <div class="t-row"><span class="t-av">AL</span><span>Alva L.</span><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></div>
-                <div class="t-row"><span class="t-av">NK</span><span>Noah K.</span><span class="t-prog"><i data-w="80%"></i></span><span class="t-num">4/5</span></div>
-                <div class="t-row"><span class="t-av">EM</span><span>Elsa M.</span><span class="t-prog"><i data-w="60%"></i></span><span class="t-num">3/5</span></div>
-                <div class="t-row"><span class="t-av">LS</span><span>Liam S.</span><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></div>
-                <div class="t-row"><span class="t-av">MH</span><span>Maja H.</span><span class="t-prog"><i data-w="40%"></i></span><span class="t-num">2/5</span></div>
+              <div class="t-tools">
+                <button type="button" class="tool" data-dl><span class="tool-fill" aria-hidden="true"></span><span class="icon" aria-hidden="true">download</span><span data-dl-label>Ladda ner lektion</span></button>
+                <button type="button" class="tool" data-pushall><span class="icon" aria-hidden="true">notifications_active</span><span data-pushall-label>Pusha 2 som behöver hjälp</span></button>
               </div>
-              <p class="t-foot"><span class="icon" aria-hidden="true">insights</span>Du ser direkt vem som behöver stöd</p>
+              <div class="t-headrow" aria-hidden="true"><span></span><span>Elev</span><span>Framsteg</span><span></span><span>Betyg</span></div>
+              <div class="t-rows">
+                <div class="t-row" data-name="Alva L."><span class="t-av">AL</span><span class="t-name">Alva L.</span><span class="t-p"><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Alva L."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row" data-name="Noah K."><span class="t-av">NK</span><span class="t-name">Noah K.</span><span class="t-p"><span class="t-prog"><i data-w="80%"></i></span><span class="t-num">4/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Noah K."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row help" data-name="Elsa M."><span class="t-av">EM</span><span class="t-name">Elsa M.<small class="flag">Behöver hjälp</small></span><span class="t-p"><span class="t-prog"><i data-w="40%"></i></span><span class="t-num">2/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Elsa M."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Elsa M."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row" data-name="Liam S."><span class="t-av">LS</span><span class="t-name">Liam S.</span><span class="t-p"><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Liam S."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row help" data-name="Maja H."><span class="t-av">MH</span><span class="t-name">Maja H.<small class="flag">Behöver hjälp</small></span><span class="t-p"><span class="t-prog"><i data-w="20%"></i></span><span class="t-num">1/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Maja H."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Maja H."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+              </div>
+              <p class="t-foot" data-tfoot><span class="icon" aria-hidden="true">insights</span><span>Quizen är redan rättade · <b data-graded>0 av 5</b> betygsatta</span></p>
+              <div class="toast" role="status" aria-live="polite"><span class="icon" aria-hidden="true">check_circle</span><span data-toast></span></div>
             </div>
           </div>
         </div>

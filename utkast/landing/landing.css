@@ -308,3 +308,81 @@ body[data-theme="ungekonom"] .foot .mega{background:linear-gradient(180deg,#DBE1
   [data-reveal]{opacity:1;transform:none;filter:none}
   .split .w>span{transform:none}
 }
+
+/* --- Quiz med två frågor och topplista --- */
+.q-reset[hidden],.q-next[hidden],.view[hidden]{display:none!important}
+.views{display:grid}
+.view{grid-area:1/1;transition:opacity .5s var(--ease),transform .6s var(--ease),filter .5s var(--ease)}
+.view.out{opacity:0;transform:translateX(-24px);filter:blur(6px)}
+.view.enter{opacity:0;transform:translateX(24px);filter:blur(6px)}
+.q-score{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.q-score .icon{font-size:15px;color:var(--accent)}
+body[data-theme="ungekonom"] .q-score .icon{color:#D97706}
+.q-score.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+.q-title{transition:opacity .35s var(--ease)}
+.q-next{margin-top:4px;min-height:46px;padding:0 20px;font-size:14px}
+.lb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.lb-head b{display:block;font-size:18px;letter-spacing:-.015em}
+.lb-head small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lb-gain{flex:none;padding:6px 12px;border-radius:999px;background:var(--grad);color:var(--accent-ink);font-size:13px;font-weight:700}
+body[data-theme="ungekonom"] .lb-gain{background:#FEF3C7;color:#92400E}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative}
+.lb li{display:grid;grid-template-columns:28px 32px 1fr auto;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;background:var(--surface);font-size:14px;will-change:transform}
+body[data-theme="ungekonom"] .lb li{background:#F9FAFB}
+.lb .rank{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.lb .xpv{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-2)}
+.lb li.me{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+body[data-theme="ungekonom"] .lb li.me{background:#EFF6FF;box-shadow:inset 0 0 0 1.5px #2563EB}
+.lb li.me .rank,.lb li.me .xpv{color:var(--accent)}
+body[data-theme="ungekonom"] .lb li.me .rank,body[data-theme="ungekonom"] .lb li.me .xpv{color:#004AC6}
+.lb li.me .up{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--ok);margin-left:8px;opacity:0;transition:opacity .4s}
+.lb li.me .up.show{opacity:1}
+.lb li.me .up .icon{font-size:16px}
+.lb-note{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--ok-soft);color:var(--text-2);font-size:14px;line-height:1.5}
+.lb-note .icon{color:var(--ok);font-size:20px}
+body[data-theme="ungekonom"] .lb-note{background:#FEF3C7;color:#92400E}
+body[data-theme="ungekonom"] .lb-note .icon{color:#B45309}
+
+/* --- Lärarvy: verktyg, push och betyg --- */
+.t-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tool{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:background .25s,transform .3s var(--ease)}
+.tool:hover:not([disabled]){transform:translateY(-1px)}
+.tool>*{position:relative}
+.tool .icon{font-size:18px}
+.tool[disabled]{cursor:default}
+.tool-fill{position:absolute!important;inset:0;width:0;background:var(--accent-soft);transition:width 1.3s var(--ease)}
+.tool.done{color:var(--ok);background:var(--ok-soft);box-shadow:none}
+.t-headrow{display:grid;grid-template-columns:32px 1fr 116px 36px 58px;gap:10px;padding:0 12px 6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.t-row{grid-template-columns:32px 1fr 116px 36px 58px!important;gap:10px!important}
+.t-name{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.flag{font-size:11px;font-weight:600;color:#F59E0B;margin-top:2px}
+body[data-theme="ungekonom"] .flag{color:#B45309}
+.t-row.pushed .flag{color:var(--ok)}
+.t-p{display:flex;align-items:center;gap:8px}
+.t-p .t-prog{flex:1}
+.t-row.help{box-shadow:inset 3px 0 0 #F59E0B}
+.t-row.help.pushed{box-shadow:inset 3px 0 0 var(--ok)}
+.push{width:36px;height:36px;border-radius:10px;border:0;display:grid;place-items:center;cursor:pointer;background:var(--grad);color:var(--accent-ink);transition:transform .3s var(--ease)}
+body[data-theme="ungekonom"] .push{background:#2563EB;color:#fff}
+.push:hover:not([disabled]){transform:scale(1.06)}
+.push .icon{font-size:18px}
+.push.sent{background:var(--ok-soft);color:var(--ok);cursor:default}
+.push.ring .icon{animation:ring .6s var(--ease)}
+@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.t-grade{width:58px;min-height:36px;border-radius:10px;border:0;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:inherit;font-size:14px;font-weight:700;text-align:center;text-align-last:center;cursor:pointer;-webkit-appearance:none;appearance:none}
+.t-grade.set{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+body[data-theme="ungekonom"] .t-grade.set{color:#004AC6}
+.t-grade option{color:#0F172A;background:#fff}
+.toast{position:absolute;left:24px;right:24px;bottom:16px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast .icon{font-size:18px;color:var(--ok)}
+body[data-theme="ungekonom"] .toast .icon{color:#10B981}
+@media(max-width:560px){
+  .t-headrow{display:none}
+  .t-row{grid-template-columns:32px 1fr 36px 52px!important}
+  .t-p{display:none}
+  .t-grade{width:52px}
+}
+[data-teacher] .demo-body{padding-bottom:84px}
+body[data-theme="ungekonom"] .push.sent{background:#ECFDF5;color:#006C4A}

@@ -242,39 +242,179 @@
   if (document.fonts) document.fonts.ready.then(replace);
   $$('[data-tab-go]').forEach(a => a.addEventListener('click', () => select($(`[data-tab="${a.dataset.tabGo}"]`))));
 
-  // Quiz
-  const quiz = $('[data-quiz]');
-  const fb = $('[data-fb]', quiz), xp = $('.xp', quiz), qbar = $('.q-bar i', quiz), opts = $$('.q-opt', quiz);
-  opts.forEach(o => o.addEventListener('click', () => {
-    if (o.dataset.right) {
-      o.classList.add('right'); opts.forEach(x => x.disabled = true);
-      fb.innerHTML = '<b>Rätt.</b> Du får ränta även på tidigare ränta, så pengarna växer snabbare ju längre de ligger.';
-      qbar.style.width = '100%'; xp.classList.remove('show'); void xp.offsetWidth; xp.classList.add('show');
-      $('.q-reset', quiz).hidden = false;
+  $$('.panel').forEach(p => new ResizeObserver(fit).observe(p));
+
+  // Byter vy med en mjuk glidning (används av quizet)
+  const swap = (from, to, mid) => {
+    if (reduce) { mid && mid(); if (from !== to) { from.hidden = true; to.hidden = false; } return; }
+    from.classList.add('out');
+    setTimeout(() => {
+      mid && mid();
+      if (from !== to) { from.hidden = true; to.hidden = false; }
+      from.classList.remove('out'); to.classList.add('enter');
+      requestAnimationFrame(() => requestAnimationFrame(() => to.classList.remove('enter')));
+    }, 320);
+  };
+
+  // ---------- Elev: två quiz, sedan topplistan ----------
+  const QUIZ = [
+    { t: 'Lektion 3 · Ränta på ränta', q: 'Du sparar 1 000 kr i månaden. Vad betyder ränta på ränta?',
+      o: ['Räntan räknas bara på det du själv har satt in', 'Du får ränta även på räntan du redan har fått', 'Räntan blir lägre ju längre du sparar'], r: 1,
+      ok: 'Du får ränta även på tidigare ränta, så pengarna växer snabbare ju längre de ligger.', no: 'Tänk på vad som händer med räntan du redan har fått.' },
+    { t: 'Lektion 1 · Budget', q: 'Vad är en budget?',
+      o: ['Ett sparkonto med extra hög ränta', 'En avgift som banken tar varje månad', 'En plan för dina inkomster och utgifter'], r: 2,
+      ok: 'En budget visar vad som kommer in och vad som går ut, så att du styr pengarna och inte tvärtom.', no: 'Tänk på vad du planerar när du gör en budget.' }
+  ];
+  const XP_PER = 45;
+  const quiz = $('[data-quiz]'), vQuiz = $('[data-view="quiz"]', quiz), vLb = $('[data-view="lb"]', quiz);
+  const qTitle = $('[data-qtitle]', quiz), qOpts = $('[data-qopts]', quiz), fb = $('[data-fb]', quiz), qStep = $('[data-qstep]', quiz);
+  const qXp = $('[data-qxp]', quiz), qScore = $('.q-score', quiz), qBar = $('.q-bar i', quiz), xpFloat = $('.xp', quiz);
+  const qNext = $('[data-qnext]', quiz), qNextLbl = $('[data-qnext-label]', quiz), barTitle = $('[data-qbar-title]', quiz);
+  let qi = 0, xpTotal = 0;
+  const renderQ = () => {
+    const Q = QUIZ[qi];
+    barTitle.textContent = Q.t; qStep.textContent = `Quiz ${qi + 1} av ${QUIZ.length}`;
+    qTitle.textContent = Q.q; fb.textContent = 'Välj ett svar.'; qNext.hidden = true;
+    qBar.style.width = (qi / QUIZ.length * 100 + 6) + '%';
+    qOpts.innerHTML = '';
+    Q.o.forEach((txt, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'q-opt';
+      b.innerHTML = `<span class="k">${'ABC'[i]}</span>`; b.append(txt);
+      b.addEventListener('click', () => answer(b, i));
+      qOpts.append(b);
+    });
+  };
+  const answer = (b, i) => {
+    const Q = QUIZ[qi];
+    if (i === Q.r) {
+      b.classList.add('right'); $$('.q-opt', qOpts).forEach(x => x.disabled = true);
+      fb.innerHTML = `<b>Rätt. +${XP_PER} XP.</b> ${Q.ok}`;
+      xpTotal += XP_PER; qXp.textContent = xpTotal;
+      qScore.classList.remove('bump'); void qScore.offsetWidth; qScore.classList.add('bump');
+      xpFloat.classList.remove('show'); void xpFloat.offsetWidth; xpFloat.classList.add('show');
+      qBar.style.width = ((qi + 1) / QUIZ.length * 100) + '%';
+      qNextLbl.textContent = qi < QUIZ.length - 1 ? 'Nästa quiz' : 'Se din placering';
+      qNext.hidden = false;
     } else {
-      o.classList.remove('wrong'); void o.offsetWidth; o.classList.add('wrong'); o.disabled = true;
-      fb.textContent = 'Inte riktigt. Tänk på vad som händer med räntan du redan har fått.';
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled = true;
+      fb.textContent = 'Inte riktigt. ' + Q.no;
     }
-    fit();
-  }));
-  $('.q-reset', quiz).addEventListener('click', e => {
-    opts.forEach(x => { x.disabled = false; x.classList.remove('right', 'wrong'); });
-    fb.textContent = 'Välj ett svar.'; qbar.style.width = '66%'; e.currentTarget.hidden = true; fit();
+  };
+  qNext.addEventListener('click', () => {
+    if (qi < QUIZ.length - 1) { qi++; swap(vQuiz, vQuiz, renderQ); }
+    else swap(vQuiz, vLb, () => { barTitle.textContent = 'Topplista · Din skola'; renderLb(); });
   });
 
-  // Lärardemo
-  const rows = $$('.t-row'); let teacherOn = false;
+  // Topplistan: du klättrar när dina nya XP räknas in
+  const LB = [['Alva L.', 'AL', 1420], ['Noah K.', 'NK', 1310], ['Elsa M.', 'EM', 1240], ['Liam S.', 'LS', 1200], ['Du', 'DU', 1170, true], ['Maja H.', 'MH', 980]];
+  const lbEl = $('[data-lb]', quiz), lbGain = $('[data-lb-gain]', quiz);
+  const fmt = n => n.toLocaleString('sv-SE');
+  function renderLb() {
+    lbGain.textContent = `+${xpTotal} XP`;
+    lbEl.innerHTML = '';
+    const rows = LB.map(([n, av, x, me]) => ({ n, av, x, me }));
+    rows.forEach((r, i) => {
+      const li = document.createElement('li'); if (r.me) li.className = 'me';
+      li.innerHTML = `<span class="rank">${i + 1}</span><span class="t-av">${r.av}</span><span>${r.n}${r.me ? '<span class="up"><span class="icon" aria-hidden="true">arrow_upward</span><span data-up></span></span>' : ''}</span><span class="xpv"><span data-x>${fmt(r.x)}</span> XP</span>`;
+      li._x = r.x; li._me = r.me; lbEl.append(li);
+    });
+    const me = $('li.me', lbEl), meX = $('[data-x]', me), start = me._x, end = start + xpTotal;
+    setTimeout(() => {
+      const t0 = performance.now(), dur = reduce ? 0 : 900;
+      const step = now => {
+        const p = dur ? clamp((now - t0) / dur) : 1, e = 1 - (1 - p) ** 3;
+        meX.textContent = fmt(Math.round(start + (end - start) * e));
+        if (p < 1) requestAnimationFrame(step); else climb(end);
+      };
+      requestAnimationFrame(step);
+    }, reduce ? 0 : 650);
+  }
+  function climb(end) {
+    const items = [...lbEl.children], me = $('li.me', lbEl);
+    const before = items.indexOf(me);
+    me._x = end;
+    const first = new Map(items.map(li => [li, li.getBoundingClientRect().top]));
+    items.sort((a, b) => b._x - a._x).forEach(li => lbEl.append(li));
+    items.forEach((li, i) => { $('.rank', li).textContent = i + 1; });
+    const after = items.indexOf(me), moved = before - after;
+    if (!reduce) items.forEach(li => {
+      const dy = first.get(li) - li.getBoundingClientRect().top; if (!dy) return;
+      li.style.transition = 'none'; li.style.transform = `translateY(${dy}px)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => { li.style.transition = 'transform .8s cubic-bezier(.2,.7,.2,1)'; li.style.transform = ''; }));
+    });
+    if (moved > 0) { $('[data-up]', me).textContent = `${moved} ${moved === 1 ? 'plats' : 'platser'}`; setTimeout(() => $('.up', me).classList.add('show'), reduce ? 0 : 500); }
+  }
+  $('[data-qrestart]', quiz).addEventListener('click', () => {
+    qi = 0; xpTotal = 0; qXp.textContent = 0;
+    swap(vLb, vQuiz, renderQ);
+  });
+  renderQ();
+
+  // ---------- Lärare: ladda ner, push och betyg ----------
+  const teacher = $('[data-teacher]');
+  const rows = $$('.t-row', teacher); let teacherOn = false;
   function startTeacher() {
     if (teacherOn) return; teacherOn = true;
     rows.forEach((r, i) => setTimeout(() => { r.classList.add('in'); const bar = $('.t-prog i', r); bar.style.width = bar.dataset.w; }, reduce ? 0 : 250 + i * 140));
   }
-  const codeEl = $('[data-code]'); let typing = 0;
-  $('[data-newcode]').addEventListener('click', () => {
+  const toastEl = $('.toast', teacher), toastTxt = $('[data-toast]', teacher); let toastT = 0;
+  const toast = msg => {
+    toastTxt.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  };
+  const codeEl = $('[data-code]', teacher); let typing = 0;
+  $('[data-newcode]', teacher).addEventListener('click', () => {
     const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = 'EK2B-'; for (let i = 0; i < 6; i++) code += abc[Math.random() * abc.length | 0];
     clearInterval(typing); let n = 0; codeEl.innerHTML = '<span class="caret"></span>';
     typing = setInterval(() => { n++; codeEl.innerHTML = code.slice(0, n) + (n < code.length ? '<span class="caret"></span>' : ''); if (n >= code.length) clearInterval(typing); }, reduce ? 0 : 55);
+    toast('Ny klasskod skapad. Den gamla slutar gälla.');
   });
+
+  // Ladda ner lektion
+  const dl = $('[data-dl]', teacher), dlLbl = $('[data-dl-label]', teacher), dlFill = $('.tool-fill', dl), dlIcon = $('.icon', dl);
+  dl.addEventListener('click', () => {
+    dl.disabled = true; dlLbl.textContent = 'Laddar ner …'; dlFill.style.width = '100%';
+    setTimeout(() => {
+      dl.classList.add('done'); dlIcon.textContent = 'download_done'; dlLbl.textContent = 'Nedladdad';
+      toast('Lektionspaketet är nedladdat: lektioner, quiz och lärarfil.');
+      setTimeout(() => { dlFill.style.transition = 'none'; dlFill.style.width = '0'; void dlFill.offsetWidth; dlFill.style.transition = '';
+        dl.classList.remove('done'); dlIcon.textContent = 'download'; dlLbl.textContent = 'Ladda ner lektion'; dl.disabled = false; }, 5000);
+    }, reduce ? 0 : 1300);
+  });
+
+  // Push till elever som behöver hjälp
+  const pushAll = $('[data-pushall]', teacher), pushAllLbl = $('[data-pushall-label]', teacher);
+  const helpRows = rows.filter(r => r.classList.contains('help'));
+  const updatePushAll = () => {
+    const left = helpRows.filter(r => !r.classList.contains('pushed')).length;
+    pushAllLbl.textContent = left ? `Pusha ${left} som behöver hjälp` : 'Alla har fått en push';
+    pushAll.disabled = !left; pushAll.classList.toggle('done', !left);
+  };
+  const pushRow = r => {
+    const b = $('.push', r); if (!b || b.disabled) return null;
+    b.disabled = true; b.classList.add('sent', 'ring'); $('.icon', b).textContent = 'done';
+    r.classList.add('pushed'); $('.flag', r).textContent = 'Påmind just nu';
+    return r.dataset.name;
+  };
+  helpRows.forEach(r => $('.push', r).addEventListener('click', () => {
+    const n = pushRow(r); updatePushAll();
+    if (n) toast(`Push skickad till ${n}: ”Du har lektioner kvar – fem minuter räcker för nästa.”`);
+  }));
+  pushAll.addEventListener('click', () => {
+    const left = helpRows.filter(r => !r.classList.contains('pushed'));
+    left.forEach((r, i) => setTimeout(() => { pushRow(r); updatePushAll(); }, reduce ? 0 : i * 180));
+    toast(`Push skickad till ${left.length} ${left.length === 1 ? 'elev' : 'elever'} som behöver hjälp.`);
+  });
+
+  // Betyg
+  const graded = $('[data-graded]', teacher), grades = $$('.t-grade', teacher);
+  grades.forEach(s => s.addEventListener('change', () => {
+    s.classList.toggle('set', !!s.value);
+    graded.textContent = `${grades.filter(x => x.value).length} av ${grades.length}`;
+    const n = s.closest('.t-row').dataset.name;
+    toast(s.value ? `Betyg ${s.value} sparat för ${n}` : `Betyget för ${n} är borttaget`);
+  }));
 
   // ---------- Partnerkort: ljus som följer pekaren ----------
   $$('.card').forEach(c => c.addEventListener('pointermove', e => {
