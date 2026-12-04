@@ -222,6 +222,33 @@ Deno.serve(async (req) => {
       });
     }
 
+    // ---- Demoförfrågningar från demo.html ----
+    if (action === 'demo_requests') {
+      const { data, error } = await admin.from('demo_requests').select('*').order('created_at', { ascending: false }).limit(500);
+      if (error) throw error;
+      return json({ requests: data || [] });
+    }
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if ((action === 'set_demo_status' || action === 'delete_demo_request') && !UUID.test(body.request_id || '')) {
+      return json({ error: 'Förfrågan finns inte.' }, 404);
+    }
+    if (action === 'set_demo_status') {
+      const st = body.status;
+      if (!['ny', 'kontaktad', 'klar'].includes(st)) return json({ error: 'Ogiltig status.' }, 400);
+      const { data: row, error } = await admin.from('demo_requests').update({ status: st }).eq('id', body.request_id || '').select('email').maybeSingle();
+      if (error) throw error;
+      if (!row) return json({ error: 'Förfrågan finns inte.' }, 404);
+      await log('set_demo_status', { id: body.request_id, email: row.email });
+      return json({ ok: true });
+    }
+    if (action === 'delete_demo_request') {
+      const { data: row, error } = await admin.from('demo_requests').delete().eq('id', body.request_id || '').select('email').maybeSingle();
+      if (error) throw error;
+      if (!row) return json({ error: 'Förfrågan finns inte.' }, 404);
+      await log('delete_demo_request', { id: body.request_id, email: row.email });
+      return json({ ok: true });
+    }
+
     if (action === 'upload_teacher_file' || action === 'remove_teacher_file') {
       const { data: pkg } = await admin.from('lesson_packages').select('id, title').eq('id', body.package_id || '').maybeSingle();
       if (!pkg) return json({ error: 'Lektionspaketet finns inte.' }, 404);
