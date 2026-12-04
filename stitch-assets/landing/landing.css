@@ -433,6 +433,13 @@ body[data-theme="ungekonom"] .ls-meta>span{background:#fff}
 .ls-txt b{font-size:14px}.ls-txt small{font-size:12px;color:var(--muted)}
 .ls-dl{color:var(--accent)}
 .ls-file.done{background:var(--ok-soft);box-shadow:none}.ls-file.done .ls-dl{color:var(--ok)}
+.ls-main{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px;row-gap:2px;margin-top:12px;padding:16px 20px;min-height:60px;border-radius:14px;background:#2563EB;color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 12px 26px -12px rgba(37,99,235,.75);transition:transform .25s var(--ease),background .25s}
+.ls-main>*{position:relative}
+.ls-main .tool-fill{background:#1E40AF}
+.ls-main .ls-dl{color:#fff;font-size:22px}
+.ls-main small{flex-basis:100%;text-align:center;font-size:12px;font-weight:500;color:#DBE6FF}
+.ls-main:hover{background:#1E40AF;transform:translateY(-2px)}
+.ls-main:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
 /* Startsidan: ankare för gamla länkar och nyhetsbrevet som kommer snart */
 .alias{display:block;height:0;scroll-margin-top:calc(var(--hdr) + 8px)}
 #artiklar{scroll-margin-top:calc(var(--hdr) + 24px)}
