@@ -395,20 +395,23 @@
     tNext.setAttribute('aria-label', onLesson ? 'Tillbaka till klassen' : 'Visa färdig lektion att ladda ner');
   });
 
-  // Ladda ner PowerPoint och Word (riktiga filer, med animation)
+  // PowerPoint och Word: läraren skickas till inloggningen för att ladda ner
   $$('[data-file]', teacher).forEach(a => {
     const fill = $('.tool-fill', a), ic = $('.ls-dl', a);
-    a.addEventListener('click', () => {
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
       if (a.classList.contains('busy')) return;
-      a.classList.add('busy'); fill.style.width = '100%';
-      setTimeout(() => {
-        a.classList.add('done'); ic.textContent = 'download_done';
-        toast(`${a.dataset.file} är nedladdad`);
-        setTimeout(() => { fill.style.transition = 'none'; fill.style.width = '0'; void fill.offsetWidth; fill.style.transition = '';
-          a.classList.remove('done', 'busy'); ic.textContent = 'download'; }, 5000);
-      }, reduce ? 0 : 1100);
+      a.classList.add('busy'); fill.style.width = '100%'; ic.textContent = 'login';
+      toast(`Logga in som lärare för att ladda ner ${a.dataset.file}`);
+      setTimeout(() => { location.href = a.href; }, reduce ? 0 : 1100);
     });
   });
+  // Tillbaka från inloggningen (bfcache): återställ knapparna
+  addEventListener('pageshow', () => $$('[data-file]', teacher).forEach(a => {
+    const fill = $('.tool-fill', a); fill.style.transition = 'none'; fill.style.width = '0'; void fill.offsetWidth; fill.style.transition = '';
+    a.classList.remove('busy'); $('.ls-dl', a).textContent = 'download';
+  }));
 
   // Push till elever som behöver hjälp
   const pushAll = $('[data-pushall]', teacher), pushAllLbl = $('[data-pushall-label]', teacher);
