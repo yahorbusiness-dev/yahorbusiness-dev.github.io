@@ -1,123 +1,161 @@
 <!DOCTYPE html>
+<html lang="sv" class="no-js">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>För elever – UngEkonom</title>
+<meta name="description" content="Korta lektioner i privatekonomi som du hinner med på bussen hem. Aktier, fonder, budget, värdering och ränta på ränta. Gratis och utan reklam."/>
+<link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="stitch-assets/fonts.css"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=14"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=2"/>
+<script src="stitch-assets/vendor/lenis.min.js"></script>
+<script defer src="stitch-assets/landing/pages.js?v=2"></script>
+</head>
+<body data-theme="ungekonom">
+<div class="progress" aria-hidden="true"></div>
 
-<html class="h-full bg-bg-root" lang="sv"><head><title>För elever – UngEkonom i skolan</title><link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="Korta, gratis lektioner i privatekonomi för gymnasieelever: budget, sparande, fonder och aktier." name="description"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } } ::-webkit-scrollbar { display: none; }</style><link href="stitch-assets/fonts.css" rel="stylesheet"/><link href="stitch-assets/tailwind.css" rel="stylesheet"/><link href="stitch-assets/site.css" rel="stylesheet"/><link href="stitch-assets/motion.css" rel="stylesheet"/><script src="stitch-assets/motion.js"></script></head><body class="bg-bg-root font-body-regular text-text-primary antialiased min-h-full flex flex-col"><header class="fixed top-0 left-0 w-full z-50 bg-surface-card/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,23,42,0.04)]"><div class="h-20 max-w-[1140px] mx-auto px-margin flex items-center justify-between"><a class="flex items-center gap-space-md" href="index.html"><picture><source media="(max-width: 639px)" srcset="stitch-assets/logo-mark.svg"/><img alt="UngEkonom" class="h-8 w-auto object-contain" src="stitch-assets/logo.svg"/></picture></a><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary-deep font-label-md"><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="amnen-kurser" href="index.html#amnen">Ämnen &amp; Kurser</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="hur-det-fungerar" href="index.html#hur-det-fungerar">Hur det fungerar</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="artiklar" href="index.html#artiklar">Artiklar</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="om-oss" href="var-vision.html">Om oss</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center font-label-md text-label-md text-text-secondary hover:text-on-surface px-space-md py-space-sm transition-colors" data-path="login" href="auth.html">Logga in</a><a class="inline-flex items-center justify-center bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md px-space-lg py-space-sm rounded-xl transition-all shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]" data-path="register" href="auth.html?mode=register">Skapa gratis konto</a></div></div></header><main class="w-full pt-20 bg-bg-root flex-1"><div class="lp">
-<section class="lp-page-hero">
-<div class="lp-wrap">
-<h1 class="lp-h1">Ekonomi som faktiskt fastnar</h1>
-<p class="lp-lead">Ingen lär dig att deklarera, jämföra sparkonton eller läsa ditt första lönebesked i skolan. Inte än i alla fall. Tills dess finns UngEkonom: korta lektioner du hinner med på bussen hem.</p>
-<div class="lp-actions">
-<a class="lp-btn lp-btn-primary press" data-path="register" href="auth.html?mode=register">Skapa gratis konto</a>
-<a class="lp-btn lp-btn-quiet press" href="#amnen">Se vad du lär dig</a>
-</div>
-<ul class="lp-facts">
-<li>3–5 minuter per lektion</li>
-<li>Ett quiz efter varje lektion</li>
-<li>Gratis och utan reklam</li>
-</ul>
-</div>
-</section>
-<section class="lp-section lp-alt">
-<div class="lp-wrap">
-<div class="lp-head">
-<h2 class="lp-h2">Byggt för dig som har fullt upp</h2>
-<p class="lp-body">Du behöver inte avsätta en hel kväll. En lektion tar några minuter, och du fortsätter där du slutade.</p>
-</div>
-<ul class="lp-points">
-<li>
-<h3 class="lp-h3">Korta lektioner</h3>
-<p class="lp-body">Varje lektion handlar om en sak i taget. Inga långa föreläsningar.</p>
-</li>
-<li>
-<h3 class="lp-h3">XP och dagssvit</h3>
-<p class="lp-body">Varje avklarad lektion ger XP och håller din dagssvit vid liv. Quizet visar att du faktiskt har förstått.</p>
-</li>
-<li>
-<h3 class="lp-h3">I din egen takt</h3>
-<p class="lp-body">Börja med grunderna, eller hoppa direkt till aktier och värdering om du redan kan det enklare.</p>
-</li>
-</ul>
-</div>
-</section>
-<section class="lp-section" id="amnen">
-<div class="lp-wrap">
-<div class="lp-head">
-<h2 class="lp-h2">Det här lär du dig</h2>
-<p class="lp-body">Fem ämnen som tar dig från noll till att förstå hur pengar fungerar. Den första lektionen i varje ämne är öppen nu.</p>
-</div>
-<ol class="lp-tracks">
-<li class="lp-track">
-<span class="lp-track-n">1</span>
-<div class="lp-track-body">
-<h3 class="lp-h3">Aktier</h3>
-<p class="lp-body">Från noll till ditt första aktieköp: vad en aktie är och vad som driver kursen.</p>
-</div>
-<div class="lp-track-meta"><span class="lp-status">1 lektion öppen</span><a class="lp-link" href="auth.html?mode=register">Starta spåret</a></div>
-</li>
-<li class="lp-track">
-<span class="lp-track-n">2</span>
-<div class="lp-track-body">
-<h3 class="lp-h3">Fonder och indexfonder</h3>
-<p class="lp-body">Låga avgifter, riskspridning och skillnaden mellan aktiv och passiv förvaltning.</p>
-</div>
-<div class="lp-track-meta"><span class="lp-status">1 lektion öppen</span><a class="lp-link" href="auth.html?mode=register">Starta spåret</a></div>
-</li>
-<li class="lp-track">
-<span class="lp-track-n">3</span>
-<div class="lp-track-body">
-<h3 class="lp-h3">Privatekonomi och budget</h3>
-<p class="lp-body">CSN, en studentbudget med 50/30/20 och en buffert för det oväntade.</p>
-</div>
-<div class="lp-track-meta"><span class="lp-status">1 lektion öppen</span><a class="lp-link" href="auth.html?mode=register">Starta spåret</a></div>
-</li>
-<li class="lp-track">
-<span class="lp-track-n">4</span>
-<div class="lp-track-body">
-<h3 class="lp-h3">Värdering och analys</h3>
-<p class="lp-body">P/E-tal, fritt kassaflöde och hur du avgör om en aktie är billig eller dyr.</p>
-</div>
-<div class="lp-track-meta"><span class="lp-status">1 lektion öppen</span><a class="lp-link" href="auth.html?mode=register">Starta spåret</a></div>
-</li>
-<li class="lp-track">
-<span class="lp-track-n">5</span>
-<div class="lp-track-body">
-<h3 class="lp-h3">Ränta på ränta</h3>
-<p class="lp-body">Räkna själv på hur små summor som sparas tidigt växer över tid.</p>
-</div>
-<div class="lp-track-meta"><span class="lp-status">Interaktiv lektion</span><a class="lp-link" href="index.html#ranta-pa-ranta">Prova kalkylatorn</a></div>
-</li>
-</ol>
-</div>
-</section>
-<section class="lp-section lp-alt">
-<div class="lp-wrap">
-<div class="lp-head">
-<h2 class="lp-h2">Tre steg till din första lektion</h2>
-<p class="lp-body">Från konto till första avklarade lektion på ungefär fem minuter.</p>
-</div>
-<ol class="lp-steps" data-reveal="wave">
-<li class="lp-step" style="--i:0">
-<h3 class="lp-h3">Skapa ett konto</h3>
-<p class="lp-body">Det tar under en minut och kostar ingenting.</p>
-</li>
-<li class="lp-step" style="--i:1">
-<h3 class="lp-h3">Välj ett ämne</h3>
-<p class="lp-body">Börja där du är nyfiken. Du kan byta när du vill.</p>
-</li>
-<li class="lp-step" style="--i:2">
-<h3 class="lp-h3">Klara första lektionen</h3>
-<p class="lp-body">Läs, gör quizet och samla dina första XP.</p>
-</li>
-</ol>
-</div>
-</section>
-<section class="lp-close">
-<div class="lp-wrap">
-<h2 class="lp-h2">Redo att börja?</h2>
-<p class="lp-lead">Skapa ett konto och ta din första lektion i dag. Vill du att hela klassen ska vara med? Tipsa din lärare om <a class="lp-inline-link" href="for-larare.html">UngEkonom för lärare</a>.</p>
-<div class="lp-actions">
-<a class="lp-btn lp-btn-primary press" data-path="register" href="auth.html?mode=register">Skapa gratis konto</a>
-</div>
-</div>
-</section>
-</div></main>
-<footer class="w-full bg-surface-card border-t border-border-subtle mt-auto"><div class="max-w-[1140px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl pb-space-xl border-b border-border-subtle"><div class="flex flex-col items-start gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="UngEkonom Logo" class="h-7 w-auto object-contain" src="stitch-assets/logo.svg"/></div><p class="font-body-regular text-body-regular text-text-secondary max-w-sm">Ekonomi för livet. En modern utbildningsplattform som ger unga vuxna och gymnasieelever självförtroende att bemästra sin privatekonomi.</p></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-space-lg"><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">Om oss</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="om-ungekonom" href="var-vision.html">Om UngEkonom</a></li><li class="hover:text-on-surface transition-colors"><a data-path="fragor-och-svar" href="fragor-och-svar.html">Frågor &amp; svar</a></li><li class="hover:text-on-surface transition-colors"><a data-path="kontakt" href="kontakt.html">Kontakt</a></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">Samarbete</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="samarbete" href="samarbete.html">Bli samarbetspartner</a></li><li class="hover:text-on-surface transition-colors"><a data-path="engagera-dig" href="engagera-dig.html">Engagera dig</a></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-label-md text-label-md text-text-primary uppercase tracking-wider">UngEkonom i skolan</span><ul class="flex flex-col gap-space-xs font-body-regular text-body-regular text-text-secondary"><li class="hover:text-on-surface transition-colors"><a data-path="for-elever" href="for-elever.html">För elever</a></li><li class="hover:text-on-surface transition-colors"><a data-path="for-larare" href="for-larare.html">För lärare</a></li><li class="hover:text-on-surface transition-colors"><a data-path="for-gymnasieskolor" href="for-gymnasieskolor.html">För skolor</a></li></ul></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-caption-micro text-caption-micro text-text-tertiary"><p>Innehållet är utbildning, inte finansiell rådgivning. · <a class="hover:text-on-surface hover:underline" data-path="integritetspolicy" href="integritetspolicy.html">Integritetspolicy</a></p><p>© 2026 UngEkonom · Byggd med ♥ i Sverige</p></div></div></footer></body></html>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="index.html#caset">Problemet</a>
+      <a href="index.html#plattformen">Plattformen</a>
+      <a href="index.html#partners">Vilka står bakom</a>
+      <a href="kurser.html">Lektioner</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="btn btn-ghost hdr-student" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span><span>Skapa konto<span class="hdr-lg"> som elev</span></span></a>
+      <a class="btn btn-primary" href="mailto:hej@ungekonom.se?subject=Demo%20av%20UngEkonom%20f%C3%B6r%20l%C3%A4rare&amp;body=Hej!%20Jag%20vill%20g%C3%A4rna%20se%20en%20demo%20av%20UngEkonom.%0A%0ANamn%3A%20%0ASkola%3A%20%0AKlass%20och%20%C3%A4mne%3A%20"><span class="icon hdr-lg-i" aria-hidden="true">co_present</span><span>Begär demo<span class="hdr-lg"> för lärare</span></span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="page-hero" aria-labelledby="page-title">
+    <svg class="hero-mark" viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBE1FF"/><stop offset=".6" stop-color="#EFF6FF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <a class="crumb" href="index.html"><span class="icon" aria-hidden="true">arrow_back</span>Till startsidan</a>
+        <p class="eyebrow" data-reveal><span class="dot"></span>För elever</p>
+        <h1 class="h1 split" id="page-title">Ekonomi som faktiskt fastnar</h1>
+        <p class="lead" data-reveal>Ingen lär dig att deklarera, jämföra sparkonton eller läsa ditt första lönebesked i skolan. Inte än i alla fall. Tills dess finns UngEkonom: korta lektioner du hinner med på bussen hem.</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa gratis konto<span class="icon" aria-hidden="true">arrow_forward</span></a>
+          <a class="btn btn-ghost" href="#amnen">Se vad du lär dig</a>
+        </div>
+        <ul class="checks" data-reveal><li><span class="icon" aria-hidden="true">check_circle</span>3–5 minuter per lektion</li><li><span class="icon" aria-hidden="true">check_circle</span>Ett quiz efter varje lektion</li><li><span class="icon" aria-hidden="true">check_circle</span>Gratis och utan reklam</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="bygg-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal><span class="dot"></span>Så funkar det</p>
+        <h2 class="h2 split" id="bygg-title">Byggt för dig som har fullt upp</h2>
+        <p class="lead" data-reveal>Du behöver inte avsätta en hel kväll. En lektion tar några minuter, och du fortsätter där du slutade.</p>
+      </div>
+      <div class="cards" data-stagger>
+        <article class="card"><span class="ic "><span class="icon" aria-hidden="true">schedule</span></span><h3>Korta lektioner</h3><p>Varje lektion handlar om en sak i taget. Inga långa föreläsningar.</p></article>
+        <article class="card"><span class="ic amber"><span class="icon" aria-hidden="true">bolt</span></span><h3>XP och dagssvit</h3><p>Varje avklarad lektion ger XP och håller din dagssvit vid liv. Quizet visar att du faktiskt har förstått.</p></article>
+        <article class="card"><span class="ic green"><span class="icon" aria-hidden="true">route</span></span><h3>I din egen takt</h3><p>Börja med grunderna, eller hoppa direkt till aktier och värdering om du redan kan det enklare.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight alt" id="amnen" aria-labelledby="amnen-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal><span class="dot"></span>Ämnen</p>
+        <h2 class="h2 split" id="amnen-title">Det här lär du dig</h2>
+        <p class="lead" data-reveal>Fem ämnen som tar dig från noll till att förstå hur pengar fungerar. Den första lektionen i varje ämne är öppen nu.</p>
+      </div>
+      <div class="cards" data-stagger>
+        <article class="card"><span class="ic "><span class="icon" aria-hidden="true">trending_up</span></span><span class="card-role">1 lektion öppen</span><h3>Aktier</h3><p>Från noll till ditt första aktieköp: vad en aktie är och vad som driver kursen.</p><div class="actions"><a class="tlink" href="auth.html?mode=register">Starta spåret<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>
+        <article class="card"><span class="ic green"><span class="icon" aria-hidden="true">pie_chart</span></span><span class="card-role">1 lektion öppen</span><h3>Fonder och indexfonder</h3><p>Låga avgifter, riskspridning och skillnaden mellan aktiv och passiv förvaltning.</p><div class="actions"><a class="tlink" href="auth.html?mode=register">Starta spåret<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>
+        <article class="card"><span class="ic amber"><span class="icon" aria-hidden="true">account_balance_wallet</span></span><span class="card-role">1 lektion öppen</span><h3>Privatekonomi och budget</h3><p>CSN, en studentbudget med 50/30/20 och en buffert för det oväntade.</p><div class="actions"><a class="tlink" href="auth.html?mode=register">Starta spåret<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>
+        <article class="card"><span class="ic "><span class="icon" aria-hidden="true">query_stats</span></span><span class="card-role">1 lektion öppen</span><h3>Värdering och analys</h3><p>P/E-tal, fritt kassaflöde och hur du avgör om en aktie är billig eller dyr.</p><div class="actions"><a class="tlink" href="auth.html?mode=register">Starta spåret<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>
+        <article class="card"><span class="ic green"><span class="icon" aria-hidden="true">percent</span></span><span class="card-role">Interaktiv lektion</span><h3>Ränta på ränta</h3><p>Räkna själv på hur små summor som sparas tidigt växer över tid.</p><div class="actions"><a class="tlink" href="index.html#ranta-pa-ranta">Prova kalkylatorn<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="steg-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal><span class="dot"></span>Kom igång</p>
+        <h2 class="h2 split" id="steg-title">Tre steg till din första lektion</h2>
+        <p class="lead" data-reveal>Från konto till första avklarade lektion på ungefär fem minuter.</p>
+      </div>
+      <ol class="steps" data-stagger>
+        <li><span class="n">1</span><h3>Skapa ett konto</h3><p>Det tar under en minut och kostar ingenting.</p></li>
+        <li><span class="n">2</span><h3>Välj ett ämne</h3><p>Börja där du är nyfiken. Du kan byta när du vill.</p></li>
+        <li><span class="n">3</span><h3>Klara första lektionen</h3><p>Läs, gör quizet och samla dina första XP.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="cta-title">
+    <div class="cta" data-reveal>
+      <canvas aria-hidden="true"></canvas>
+      <p class="eyebrow"><span class="dot"></span>Redo att börja?</p>
+      <h2 class="h2 split" id="cta-title">Ta din första lektion i dag</h2>
+      <p class="lead">Skapa ett konto och kom igång direkt. Vill du att hela klassen ska vara med? Tipsa din lärare om UngEkonom för lärare.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa gratis konto<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        <a class="btn btn-ghost" href="for-larare.html"><span class="icon" aria-hidden="true">co_present</span>UngEkonom för lärare</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+        <p>Gratis lektioner i privatekonomi för dig som är 16–25 år. Utbildning, inte finansiell rådgivning.</p>
+        <p class="news-soon" id="nyhetsbrev"><span class="icon" aria-hidden="true">mail</span>Nyhetsbrevet startar snart.</p>
+      </div>
+      <nav aria-label="Lektioner"><h4>Lektioner</h4><ul>
+        <li><a href="kurser.html">Alla kurser</a></li>
+        <li><a href="kurser.html">Budget</a></li>
+        <li><a href="kurser.html">Sparande</a></li>
+        <li><a href="kurser.html">Aktier och fonder</a></li>
+        <li><a href="for-larare.html">Lektionspaket för lärare</a></li>
+      </ul></nav>
+      <nav aria-label="Nyheter" id="artiklar"><h4>Nyheter</h4><ul>
+        <li><a href="#" aria-disabled="true">Artiklar <span class="soon">Snart</span></a></li>
+        <li><a href="#nyhetsbrev">Nyhetsbrev</a></li>
+        <li><a href="#" aria-disabled="true">Press <span class="soon">Snart</span></a></li>
+      </ul></nav>
+      <nav aria-label="Sociala medier"><h4>Sociala medier</h4><ul>
+        <li><a href="#" aria-disabled="true"><span class="icon" aria-hidden="true">photo_camera</span>Instagram</a></li>
+        <li><a href="#" aria-disabled="true"><span class="icon" aria-hidden="true">music_note</span>TikTok</a></li>
+        <li><a href="https://www.linkedin.com/company/ungekonom/" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">work</span>LinkedIn</a></li>
+        <li><a href="#" aria-disabled="true"><span class="icon" aria-hidden="true">smart_display</span>YouTube</a></li>
+      </ul></nav>
+      <nav aria-label="UngEkonom i skolan"><h4>I skolan</h4><ul>
+        <li><a href="for-elever.html" aria-current="page">För elever</a></li>
+        <li><a href="for-larare.html">För lärare</a></li>
+        <li><a href="for-gymnasieskolor.html">För skolor</a></li>
+      </ul></nav>
+      <nav aria-label="Om UngEkonom"><h4>Om oss</h4><ul>
+        <li><a href="var-vision.html">Vår vision</a></li>
+        <li><a href="samarbete.html">Samarbete</a></li>
+        <li><a href="engagera-dig.html">Engagera dig</a></li>
+        <li><a href="fragor-och-svar.html">Frågor och svar</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="integritetspolicy.html">Integritetspolicy</a></li>
+      </ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 UngEkonom · Byggd med ♥ i Sverige</span>
+      <span><a href="integritetspolicy.html">Integritetspolicy</a> · <a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a></span>
+    </div>
+    <p class="mega" aria-hidden="true">UngEkonom</p>
+  </div>
+</footer>
+</body>
+</html>

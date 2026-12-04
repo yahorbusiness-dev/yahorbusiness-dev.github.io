@@ -137,3 +137,34 @@
 
 /* Aktiv sida i menyn */
 .nav a[aria-current="page"]{color:var(--text);font-weight:600}
+
+/* Skärmbild i webbläsarram */
+.shot{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 30px 60px -30px rgba(15,23,42,.35)}
+.shot-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#F3F4F6;border-bottom:1px solid var(--line)}
+.shot-bar i{width:10px;height:10px;border-radius:50%;background:#D4DAE3}
+.shot-bar span{margin-left:12px;flex:1;max-width:260px;height:20px;border-radius:6px;background:#fff;font-size:11px;color:var(--muted);display:flex;align-items:center;padding:0 10px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.card .checks{font-size:14px}
+
+/* Integritetspolicy: innehållslista och avsnitt */
+.pol{display:grid;gap:32px}
+@media(min-width:1000px){.pol{grid-template-columns:250px 1fr;gap:48px;align-items:start}}
+.pol-toc{padding:22px;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+@media(min-width:1000px){.pol-toc{position:sticky;top:calc(var(--hdr) + 24px)}}
+.pol-toc ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px;counter-reset:t}
+.pol-toc a{display:flex;gap:10px;align-items:baseline;min-height:36px;padding:7px 10px;border-radius:10px;font-size:14px;color:var(--text-2);transition:background .2s,color .2s}
+.pol-toc a::before{counter-increment:t;content:counter(t);font-size:12px;font-weight:700;color:var(--muted);min-width:14px}
+.pol-toc a:hover{background:#F3F4F6;color:var(--text)}
+.pol-toc a.on{background:#EFF6FF;color:#004AC6;font-weight:600}
+.pol-toc a.on::before{color:#2563EB}
+.pol-body{display:grid;gap:16px;max-width:760px}
+.pol-sec{padding:28px 30px;border-radius:22px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05);scroll-margin-top:calc(var(--hdr) + 20px)}
+.pol-sec h2{margin:0 0 12px;font-size:clamp(21px,2vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:700}
+.pol-sec p,.pol-sec li{font-size:16px;line-height:1.65;color:var(--text-2)}
+.pol-sec p{margin:10px 0 0}
+.pol-sec ul,.pol-sec ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.pol-sec li::marker{color:#2563EB;font-weight:700}
+.pol-sec strong{color:var(--text)}
+.pol-sec a{color:#004AC6;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#kort{background:linear-gradient(160deg,#EFF6FF,#fff 70%);box-shadow:inset 0 0 0 1px #DBE1FF}
+@media(max-width:639px){.pol-sec{padding:22px}}
