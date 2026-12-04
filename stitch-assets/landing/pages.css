@@ -118,12 +118,12 @@
 @media(max-width:639px){.faq .ans>div{padding-right:4px}}
 
 /* Kontakt */
-.mailcard{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:40px;padding:26px 28px;border-radius:24px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 50px -30px rgba(15,23,42,.25);max-width:760px}
+.mailcard{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:40px;padding:26px 28px;border-radius:24px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 50px -30px rgba(15,23,42,.25);max-width:820px}
 .mailcard .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#2563EB;color:#fff;flex:none}
 .mailcard .ic .icon{font-size:28px}
-.mailcard .addr{flex:1;min-width:220px}
+.mailcard .addr{flex:1 1 auto;min-width:0}
 .mailcard .addr small{display:block;font-size:13px;color:var(--muted)}
-.mailcard .addr a{display:inline-block;margin-top:2px;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.025em;color:var(--text)}
+.mailcard .addr a{display:inline-block;margin-top:2px;white-space:nowrap;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.025em;color:var(--text)}
 .mailcard .addr a:hover{color:#004AC6}
 .mailcard .acts{display:flex;flex-wrap:wrap;gap:10px}
 .page-hero.center .mailcard{margin-left:auto;margin-right:auto;text-align:left}
