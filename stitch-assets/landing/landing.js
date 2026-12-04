@@ -328,30 +328,46 @@
       li._x = r.x; li._me = r.me; lbEl.append(li);
     });
     const me = $('li.me', lbEl), meX = $('[data-x]', me), start = me._x, end = start + xpTotal;
+    const startRank = [...lbEl.children].indexOf(me);
     setTimeout(() => {
-      const t0 = performance.now(), dur = reduce ? 0 : 900;
+      // XP counts up slowly; each time it passes the row above, you climb one place
+      const t0 = performance.now(), dur = reduce ? 0 : 3200;
+      if (!reduce) me.classList.add('lift');
       const step = now => {
-        const p = dur ? clamp((now - t0) / dur) : 1, e = 1 - (1 - p) ** 3;
-        meX.textContent = fmt(Math.round(start + (end - start) * e));
-        if (p < 1) requestAnimationFrame(step); else climb(end);
+        const p = dur ? clamp((now - t0) / dur) : 1;
+        const e = 1 - (1 - p) ** 2; // gentle ease-out, so the climbs come one after another
+        const v = Math.round(start + (end - start) * e);
+        meX.textContent = fmt(v);
+        me._x = v;
+        climbStep();
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          me._x = end; climbStep();
+          setTimeout(() => me.classList.remove('lift'), reduce ? 0 : 700);
+          const moved = startRank - [...lbEl.children].indexOf(me);
+          if (moved > 0) { $('[data-up]', me).textContent = `${moved} ${moved === 1 ? 'plats' : 'platser'}`; setTimeout(() => $('.up', me).classList.add('show'), reduce ? 0 : 450); }
+        }
       };
       requestAnimationFrame(step);
-    }, reduce ? 0 : 650);
+    }, reduce ? 0 : 700);
   }
-  function climb(end) {
-    const items = [...lbEl.children], me = $('li.me', lbEl);
-    const before = items.indexOf(me);
-    me._x = end;
-    const first = new Map(items.map(li => [li, li.getBoundingClientRect().top]));
-    items.sort((a, b) => b._x - a._x).forEach(li => lbEl.append(li));
-    items.forEach((li, i) => { $('.rank', li).textContent = i + 1; });
-    const after = items.indexOf(me), moved = before - after;
-    if (!reduce) items.forEach(li => {
-      const dy = first.get(li) - li.getBoundingClientRect().top; if (!dy) return;
-      li.style.transition = 'none'; li.style.transform = `translateY(${dy}px)`;
-      requestAnimationFrame(() => requestAnimationFrame(() => { li.style.transition = 'transform .8s cubic-bezier(.2,.7,.2,1)'; li.style.transform = ''; }));
-    });
-    if (moved > 0) { $('[data-up]', me).textContent = `${moved} ${moved === 1 ? 'plats' : 'platser'}`; setTimeout(() => $('.up', me).classList.add('show'), reduce ? 0 : 500); }
+  // Swap places with the row above while your XP is higher (FLIP, one place at a time)
+  function climbStep() {
+    const me = $('li.me', lbEl);
+    let prev = me.previousElementSibling;
+    while (prev && me._x > prev._x) {
+      const items = [...lbEl.children];
+      const first = new Map(items.map(li => [li, li.getBoundingClientRect().top]));
+      lbEl.insertBefore(me, prev);
+      [...lbEl.children].forEach((li, i) => { $('.rank', li).textContent = i + 1; });
+      if (!reduce) [me, prev].forEach(li => {
+        const dy = first.get(li) - li.getBoundingClientRect().top; if (!dy) return;
+        li.style.transition = 'none'; li.style.transform = `translateY(${dy}px)`;
+        li.getBoundingClientRect();
+        li.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1)'; li.style.transform = '';
+      });
+      prev = me.previousElementSibling;
+    }
   }
   $('[data-qrestart]', quiz).addEventListener('click', () => {
     qi = 0; xpTotal = 0; qXp.textContent = 0;
