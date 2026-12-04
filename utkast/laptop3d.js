@@ -138,18 +138,18 @@ logoTex.anisotropy = 8;
 function drawLogo() {
   const g = lc.getContext('2d');
   g.clearRect(0, 0, lc.width, lc.height);
-  // Symbol: white rounded square, dark rising line, white dot (brand "white" version)
+  // New UE mark in white (same paths as stitch-assets/logo-mark.svg)
+  g.save();
+  g.translate(24, 46); g.scale(.38, .38); g.translate(-187, -297);
   g.fillStyle = '#ffffff';
-  g.beginPath(); g.roundRect(24, 32, 192, 192, 54); g.fill();
-  g.strokeStyle = '#16181d'; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(72, 160); g.lineTo(104, 117); g.lineTo(131, 144); g.lineTo(158, 96); g.stroke();
-  g.fillStyle = '#ffffff'; g.lineWidth = 8;
-  g.beginPath(); g.arc(158, 96, 13, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fill(new Path2D('M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z'));
+  g.fill(new Path2D('M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z'));
+  g.restore();
   // Wordmark
   g.fillStyle = '#ffffff';
   g.font = '700 108px "Plus Jakarta Sans", system-ui, sans-serif';
   g.textBaseline = 'middle';
-  g.fillText('UngEkonom', 262, 132);
+  g.fillText('UngEkonom', 300, 132);
   logoTex.needsUpdate = true;
 }
 drawLogo();
