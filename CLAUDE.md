@@ -99,6 +99,14 @@ admin panel) e-mails a Supabase recovery link to `nytt-losenord.html`, which mus
 be listed under Auth > URL Configuration > Redirect URLs. `index.html` forwards
 recovery links that land on the site root.
 
+## Logotyp
+
+The logo is the UE mark (two white/blue shapes, paths in `stitch-assets/logo-mark.svg`). Files in `stitch-assets/`:
+`logo.svg` (blue mark + "UngEkonom" wordmark as paths, used in every header/footer), `logo-mark.svg` (mark only;
+headers switch to it under 640 px via `<picture>`), `logo-white.svg` (all white, for dark/blue backgrounds) and
+`app-icon.svg` (white mark on a blue rounded square, the favicon on every page). The old symbol (blue square with a
+rising line) is gone; don't reintroduce it. The 3D laptop lid in `utkast/laptop3d.js` draws the same mark.
+
 ## Styles
 
 `stitch-assets/tailwind.css` is a prebuilt Tailwind v3 file. After adding new
