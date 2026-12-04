@@ -35,6 +35,12 @@ Skicka button is disabled until an e-mail service (Resend/Brevo, key stored only
 up. Students in school classes get them too (the user's choice), so when sending goes live: add
 reminders to `integritetspolicy.html` and the PUB, add an opt-out, and send at most one per week.
 
+Admin panel → Demoförfrågningar (`initDemoRequests`): requests from `demo.html` ("Begär demo" buttons everywhere point
+there). The form calls RPC `request_demo(name, school, email, phone?, role?, message?)` (validation, max 3 per e-mail per
+day, 20 per hour in total); table `demo_requests` has RLS and no grants, admins read/update/delete through the `admin`
+function (`demo_requests`, `set_demo_status`, `delete_demo_request`). Daily pg_cron job `purge-demo-requests` deletes rows
+older than 12 months (stated in `integritetspolicy.html#demo`). No e-mail is sent yet (no SMTP).
+
 ## Roles
 
 - Students log in on `auth.html`, teachers on `larare-konto.html`. Each page

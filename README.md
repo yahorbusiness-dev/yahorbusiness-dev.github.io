@@ -19,6 +19,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `engagera-dig.html` | Engagera dig |
 | `fragor-och-svar.html` | Frågor och svar |
 | `kontakt.html` | Kontakt |
+| `demo.html` | Begär demo: formulär för lärare (namn, skola, kontaktuppgifter) |
 | `integritetspolicy.html` | Integritetspolicy |
 
 ### Inloggning

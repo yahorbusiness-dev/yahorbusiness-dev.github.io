@@ -23,6 +23,7 @@ const LOG_LABEL = {
   set_teacher_school: 'Kopplade till skola:', remove_teacher_school: 'Kopplade bort från skola:',
   approve_teacher: 'Godkände läraren', reject_teacher: 'Nekade läraren', revoke_teacher: 'Tog bort lärarbehörighet för',
   upload_teacher_file: 'Laddade upp lärarfil för', remove_teacher_file: 'Tog bort lärarfilen för',
+  set_demo_status: 'Ändrade status på demoförfrågan från', delete_demo_request: 'Tog bort demoförfrågan från',
 };
 const TEACHERISH = new Set(['teacher', 'pending', 'rejected']);
 
@@ -427,6 +428,7 @@ function initShell(me) {
     { key: 'skolor', label: 'Skolor', icon: 'domain' },
     { key: 'paket', label: 'Lektionspaket', icon: 'menu_book' },
     { key: 'mejl', label: 'Mejl', icon: 'mail' },
+    { key: 'demo', label: 'Demoförfrågningar', icon: 'co_present' },
   ];
   let current = tabs.some(t => '#' + t.key === location.hash) ? location.hash.slice(1) : 'konton';
   root.innerHTML = `
@@ -452,6 +454,7 @@ function initShell(me) {
     if (key === 'skolor') initSchools(view);
     else if (key === 'paket') initPackages(view);
     else if (key === 'mejl') initMail(view);
+    else if (key === 'demo') initDemoRequests(view);
     else initAccounts(me, view);
   }
   show(current);
@@ -698,6 +701,75 @@ function initSchools(root) {
 // on larare.html. Without an upload the teacher-file function serves a
 // generated placeholder PDF.
 // ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+// Demoförfrågningar: från formuläret på demo.html (RPC request_demo). Admins
+// ser dem här, markerar dem som kontaktade/klara och kan ta bort dem.
+// ---------------------------------------------------------------------
+function initDemoRequests(root) {
+  const card = 'bg-surface-card rounded-2xl shadow-sm';
+  const STATUS = { ny: ['Ny', 'bg-[#FEF3C7] text-[#92400E]'], kontaktad: ['Kontaktad', 'bg-primary-tint text-primary-deep'], klar: ['Klar', 'bg-positive-wash text-secondary'] };
+  const state = { rows: null, error: null, filter: 'alla' };
+
+  async function load() {
+    try { state.rows = (await schoolApi('demo_requests')).requests || []; state.error = null; }
+    catch (err) { state.error = err.message; }
+    render();
+  }
+
+  function render() {
+    if (state.error) { root.innerHTML = `<div class="${card} p-space-xl"><p class="font-body-regular text-body-regular text-critical-danger">${esc(state.error)}</p></div>`; return; }
+    if (!state.rows) { root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Hämtar demoförfrågningar…</p>'; return; }
+    const rows = state.rows.filter(r => state.filter === 'alla' || r.status === state.filter);
+    const n = k => state.rows.filter(r => k === 'alla' || r.status === k).length;
+    const chip = (k, label) => `<button type="button" data-f="${k}" class="px-3 py-1.5 rounded-full font-label-md text-[12px] transition-colors ${state.filter === k ? 'bg-text-primary text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-60">${n(k)}</span></button>`;
+    root.innerHTML = `
+      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Lärare som har fyllt i formuläret på <a class="text-primary-container font-semibold hover:underline" href="demo.html" target="_blank" rel="noopener">Begär demo</a>. Förfrågningarna tas bort automatiskt efter 12 månader.</p>
+      <div class="flex flex-wrap gap-2 mb-space-lg">${chip('alla', 'Alla')}${chip('ny', 'Nya')}${chip('kontaktad', 'Kontaktade')}${chip('klar', 'Klara')}</div>
+      ${rows.length ? `<div class="flex flex-col gap-3">${rows.map(r => {
+        const [sl, sc] = STATUS[r.status] || STATUS.ny;
+        const subject = encodeURIComponent('Demo av UngEkonom');
+        const bodyTxt = encodeURIComponent(`Hej ${(r.name || '').split(' ')[0]}!\n\nTack för att du vill se en demo av UngEkonom. `);
+        return `<article class="${card} p-space-lg flex flex-col gap-3" data-id="${esc(r.id)}">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-headline-3 text-headline-3 text-text-primary">${esc(r.name)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold ${sc}">${sl}</span>
+              </div>
+              <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.role ? ` · ${esc(r.role)}` : ''}</p>
+              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold hover:underline" href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? ` · <a class="text-text-primary hover:underline" href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
+            </div>
+            <p class="font-caption-micro text-caption-micro text-text-tertiary shrink-0">${fmtDateTime(r.created_at)}</p>
+          </div>
+          ${r.message ? `<p class="font-body-regular text-[14px] text-text-primary bg-bg-root rounded-xl px-space-md py-3" style="white-space:pre-wrap">${esc(r.message)}</p>` : ''}
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="font-label-md text-[13px] text-text-secondary" for="st-${esc(r.id)}">Status</label>
+            <select id="st-${esc(r.id)}" data-status class="px-3 py-2 rounded-xl border border-border-subtle bg-surface-card font-body-regular text-[14px]">
+              ${Object.entries(STATUS).map(([k, [l]]) => `<option value="${k}" ${r.status === k ? 'selected' : ''}>${l}</option>`).join('')}
+            </select>
+            <button type="button" data-del style="margin-left:auto" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-border-subtle hover:bg-surface-subdued text-text-secondary font-label-md text-[13px]"><span class="material-symbols-outlined text-[18px]">delete</span>Ta bort</button>
+          </div>
+        </article>`;
+      }).join('')}</div>` : `<div class="${card} p-space-xl text-center"><p class="font-body-regular text-body-regular text-text-secondary">${state.rows.length ? 'Inga förfrågningar med den statusen.' : 'Inga demoförfrågningar än.'}</p></div>`}`;
+    root.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.f; render(); }));
+    root.querySelectorAll('[data-status]').forEach(sel => sel.addEventListener('change', async () => {
+      const id = sel.closest('[data-id]').dataset.id;
+      try { await schoolApi('set_demo_status', { request_id: id, status: sel.value }); const r = state.rows.find(x => x.id === id); if (r) r.status = sel.value; toast('Statusen är ändrad.'); render(); }
+      catch (err) { toast(err.message, 'error'); render(); }
+    }));
+    root.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+      const id = b.closest('[data-id]').dataset.id, r = state.rows.find(x => x.id === id);
+      const ok = await confirmDialog({ title: 'Ta bort förfrågan?', text: `Förfrågan från ${esc(r?.name || '')} tas bort för gott.`, confirmLabel: 'Ta bort', danger: true });
+      if (!ok) return;
+      try { await schoolApi('delete_demo_request', { request_id: id }); state.rows = state.rows.filter(x => x.id !== id); toast('Förfrågan är borttagen.'); render(); }
+      catch (err) { toast(err.message, 'error'); }
+    }));
+  }
+
+  render();
+  load();
+}
+
 function initPackages(root) {
   const card = 'bg-surface-card rounded-2xl shadow-sm';
   const btnPrimary = 'inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-colors cursor-pointer';
