@@ -436,3 +436,13 @@ body[data-theme="ungekonom"] .ls-meta>span{background:#fff}
 #artiklar{scroll-margin-top:calc(var(--hdr) + 24px)}
 .news-soon{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--text)}
 .news-soon .icon{font-size:18px;color:var(--accent)}
+/* Menyns knappar: Skapa konto som elev + Begär demo för lärare */
+.hdr-right{gap:8px}
+.hdr .btn .icon{font-size:18px}
+.hdr-student{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.hdr-lg{display:none}
+@media(min-width:1120px){.hdr-lg{display:inline}}
+@media(max-width:559px){.hdr .btn{padding:0 12px;font-size:13px;min-height:38px}.hdr .btn .icon,.hdr-lg-i{display:none}}
+@media(max-width:359px){.hdr-student{display:none}}
+@media(max-width:559px){.hdr .brand>span{display:none}.hdr .wrap{gap:10px}}
+@media(max-width:359px){.hdr-student{display:inline-flex}.hdr .btn{padding:0 10px;font-size:12.5px}}
