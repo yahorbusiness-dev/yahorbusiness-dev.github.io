@@ -222,30 +222,34 @@ Deno.serve(async (req) => {
       });
     }
 
-    // ---- Demoförfrågningar från demo.html ----
-    if (action === 'demo_requests') {
-      const { data, error } = await admin.from('demo_requests').select('*').order('created_at', { ascending: false }).limit(500);
+    // ---- Formulär: demoförfrågningar (demo.html) och intresseanmälningar (engagera-dig.html) ----
+    const FORMS: Record<string, { table: string; logStatus: string; logDelete: string }> = {
+      demo: { table: 'demo_requests', logStatus: 'set_demo_status', logDelete: 'delete_demo_request' },
+      volunteer: { table: 'volunteer_applications', logStatus: 'set_volunteer_status', logDelete: 'delete_volunteer_application' },
+    };
+    const formOf = (a: string) => a === 'demo_requests' || a === 'set_demo_status' || a === 'delete_demo_request' ? FORMS.demo
+      : a === 'volunteer_applications' || a === 'set_volunteer_status' || a === 'delete_volunteer_application' ? FORMS.volunteer : null;
+    const form = formOf(action);
+    if (form) {
+      if (action === 'demo_requests' || action === 'volunteer_applications') {
+        const { data, error } = await admin.from(form.table).select('*').order('created_at', { ascending: false }).limit(500);
+        if (error) throw error;
+        return json({ requests: data || [] });
+      }
+      const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!UUID.test(body.request_id || '')) return json({ error: 'Posten finns inte.' }, 404);
+      if (action === form.logStatus) {
+        if (!['ny', 'kontaktad', 'klar'].includes(body.status)) return json({ error: 'Ogiltig status.' }, 400);
+        const { data: row, error } = await admin.from(form.table).update({ status: body.status }).eq('id', body.request_id).select('email').maybeSingle();
+        if (error) throw error;
+        if (!row) return json({ error: 'Posten finns inte.' }, 404);
+        await log(form.logStatus, { id: body.request_id, email: row.email });
+        return json({ ok: true });
+      }
+      const { data: row, error } = await admin.from(form.table).delete().eq('id', body.request_id).select('email').maybeSingle();
       if (error) throw error;
-      return json({ requests: data || [] });
-    }
-    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if ((action === 'set_demo_status' || action === 'delete_demo_request') && !UUID.test(body.request_id || '')) {
-      return json({ error: 'Förfrågan finns inte.' }, 404);
-    }
-    if (action === 'set_demo_status') {
-      const st = body.status;
-      if (!['ny', 'kontaktad', 'klar'].includes(st)) return json({ error: 'Ogiltig status.' }, 400);
-      const { data: row, error } = await admin.from('demo_requests').update({ status: st }).eq('id', body.request_id || '').select('email').maybeSingle();
-      if (error) throw error;
-      if (!row) return json({ error: 'Förfrågan finns inte.' }, 404);
-      await log('set_demo_status', { id: body.request_id, email: row.email });
-      return json({ ok: true });
-    }
-    if (action === 'delete_demo_request') {
-      const { data: row, error } = await admin.from('demo_requests').delete().eq('id', body.request_id || '').select('email').maybeSingle();
-      if (error) throw error;
-      if (!row) return json({ error: 'Förfrågan finns inte.' }, 404);
-      await log('delete_demo_request', { id: body.request_id, email: row.email });
+      if (!row) return json({ error: 'Posten finns inte.' }, 404);
+      await log(form.logDelete, { id: body.request_id, email: row.email });
       return json({ ok: true });
     }
 

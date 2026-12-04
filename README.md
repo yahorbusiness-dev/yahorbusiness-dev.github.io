@@ -16,7 +16,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `for-larare.html` | För lärare |
 | `for-gymnasieskolor.html` | För skolor |
 | `samarbete.html` | Bli samarbetspartner |
-| `engagera-dig.html` | Engagera dig |
+| `engagera-dig.html` | Engagera dig, med intresseanmälan (sparas i Supabase, syns i adminpanelen) |
 | `fragor-och-svar.html` | Frågor och svar |
 | `kontakt.html` | Kontakt |
 | `demo.html` | Begär demo: formulär för lärare (namn, skola, kontaktuppgifter) |

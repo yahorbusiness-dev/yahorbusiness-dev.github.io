@@ -41,6 +41,13 @@ day, 20 per hour in total); table `demo_requests` has RLS and no grants, admins 
 function (`demo_requests`, `set_demo_status`, `delete_demo_request`). Daily pg_cron job `purge-demo-requests` deletes rows
 older than 12 months (stated in `integritetspolicy.html#demo`). No e-mail is sent yet (no SMTP).
 
+Admin panel → Intresseanmälningar (`initVolunteerApplications`): the form on `engagera-dig.html#anmalan` (replaced the Google
+Form; `stitch-assets/landing/volunteer.js`) calls RPC `apply_volunteer(areas[], time, events, name, age, email, experience?, message?)`
+(areas filtered against a fixed list, age 13–99, max 3 per e-mail per day, 30 per hour in total). Table `volunteer_applications` has RLS
+and no grants; admins read/update/delete through the `admin` function (`volunteer_applications`, `set_volunteer_status`,
+`delete_volunteer_application`, sharing the FORMS block with the demo actions). Daily pg_cron job `purge-volunteer-applications`
+deletes rows older than 12 months (`integritetspolicy.html#engagera`).
+
 ## Roles
 
 - Students log in on `auth.html`, teachers on `larare-konto.html`. Each page
