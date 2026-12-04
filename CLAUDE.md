@@ -115,12 +115,14 @@ classes, rebuild it (content: `*.html`, `utkast/**/*.html`, `utkast/**/*.js`, `_
 
 ## Undersidor i startsidans design
 
-`var-vision.html`, `samarbete.html`, `fragor-och-svar.html` and `kontakt.html` use the landing design: the same header
+All public pages before login (`var-vision`, `samarbete`, `fragor-och-svar`, `kontakt`, `for-elever`, `for-larare`,
+`for-gymnasieskolor`, `engagera-dig`, `integritetspolicy`) use the landing design: the same header
 and footer as `index.html` (copied verbatim, anchors pointed at `index.html#...`), `stitch-assets/landing/landing.css`
 plus `pages.css` (page hero, timeline, steps, FAQ, contact card) and `pages.js` (Lenis, header, reveal, counters, CTA
-canvas, smooth FAQ, copy e-mail). They don't load `landing.js`, which needs the start page's hero and demos. When the
-start page's header or footer changes, update these four pages too. The other public pages (för elever/lärare/skolor,
-engagera dig, integritetspolicy) still use the old design.
+canvas, smooth FAQ, copy e-mail). They don't load `landing.js`, which needs the start page's hero and demos. They are
+generated from one script (header/footer copied from `index.html`), so when the start page's header or footer changes,
+update all of them. The footer has columns Lektioner, Nyheter, Sociala medier, I skolan and Om oss; Artiklar, Press and
+the social links stay disabled until the user says otherwise.
 
 ## Filer
 

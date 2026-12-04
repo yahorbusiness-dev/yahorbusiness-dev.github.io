@@ -130,3 +130,18 @@
 
   onScroll();
 })();
+
+// Integritetspolicy: markera avsnittet du läser i innehållslistan
+(() => {
+  const links = [...document.querySelectorAll('.pol-toc a')];
+  if (!links.length) return;
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const mark = () => {
+    const line = innerHeight * .3;
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= line) cur = s;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
