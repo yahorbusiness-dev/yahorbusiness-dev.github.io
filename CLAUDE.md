@@ -113,6 +113,15 @@ rising line) is gone; don't reintroduce it. The 3D laptop lid in `utkast/laptop3
 classes, rebuild it (content: `*.html`, `utkast/**/*.html`, `utkast/**/*.js`, `_admin/*`,
 `stitch-assets/app.js`).
 
+## Undersidor i startsidans design
+
+`var-vision.html`, `samarbete.html`, `fragor-och-svar.html` and `kontakt.html` use the landing design: the same header
+and footer as `index.html` (copied verbatim, anchors pointed at `index.html#...`), `stitch-assets/landing/landing.css`
+plus `pages.css` (page hero, timeline, steps, FAQ, contact card) and `pages.js` (Lenis, header, reveal, counters, CTA
+canvas, smooth FAQ, copy e-mail). They don't load `landing.js`, which needs the start page's hero and demos. When the
+start page's header or footer changes, update these four pages too. The other public pages (för elever/lärare/skolor,
+engagera dig, integritetspolicy) still use the old design.
+
 ## Filer
 
 `README.md` has a map of every page. Live pages stay in the repo root under their current

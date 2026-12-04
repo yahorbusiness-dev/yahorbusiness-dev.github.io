@@ -1,0 +1,132 @@
+// Undersidor i startsidans design: mjuk scroll, sidhuvud, förloppslinje,
+// rubriker som glider upp, inglidning, uppräknade siffror, CTA-bakgrund,
+// mjuka frågor och svar och kopiera e-post. Inga beroenden utöver Lenis.
+(() => {
+  document.documentElement.classList.remove('no-js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  if (!reduce && typeof window.Lenis === 'function') {
+    window.lenis = new window.Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: true, anchors: { offset: -84 } });
+  }
+
+  // Sidhuvud och förloppslinje
+  const hdr = $('.hdr'), bar = $('.progress');
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle('scrolled', y > 20);
+    hdr.classList.toggle('hide', y > lastY && y > innerHeight * .9);
+    lastY = y;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Rubriker ord för ord
+  $$('.split').forEach(el => {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = part; w.append(s); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+    $$('.w > span', el).forEach((s, i) => s.style.setProperty('--i', i));
+  });
+
+  // Inglidning
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+    en.target.dispatchEvent(new CustomEvent('reveal'));
+  }), { rootMargin: '0px 0px -10% 0px', threshold: .1 });
+  $$('[data-reveal], .split').forEach(el => io.observe(el));
+  $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--i', i); io.observe(c); }));
+
+  // Kort: ljus som följer pekaren
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Siffror som räknas upp
+  $$('[data-count]').forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '';
+    el.textContent = (reduce ? end : 0) + suf;
+    io.observe(el);
+    el.addEventListener('reveal', () => {
+      if (reduce) return; const t0 = performance.now(), dur = 1400;
+      const step = now => { const p = clamp((now - t0) / dur), e = 1 - (1 - p) ** 4; el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  });
+
+  // CTA-bakgrund: mjuka ljusfläckar
+  const ctaCv = $('.cta canvas');
+  if (ctaCv) {
+    const c = ctaCv.getContext('2d'), cta = ctaCv.parentElement; let w = 0, h = 0, on = false; const sp = [];
+    const size = () => { const r = cta.getBoundingClientRect(); w = r.width; h = r.height; ctaCv.width = w * DPR; ctaCv.height = h * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    new ResizeObserver(size).observe(cta); size();
+    new IntersectionObserver(([en]) => { on = en.isIntersecting; }).observe(cta);
+    for (let i = 0; i < 6; i++) sp.push({ x: Math.random(), y: Math.random(), s: .3 + Math.random() * .9, r: .6 + Math.random() * 1.6, ph: Math.random() * 6.283 });
+    const draw = now => {
+      const t = now / 1000; c.clearRect(0, 0, w, h);
+      for (const p of sp) {
+        const x = (p.x + Math.sin(t * .2 * p.s + p.ph) * .06) * w, y = (p.y + Math.cos(t * .17 * p.s + p.ph) * .06) * h, r = 80 + p.s * 120;
+        const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, p.r > 1.4 ? 'rgba(16,185,129,.22)' : 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+    };
+    const loop = now => { if (on && !document.hidden) draw(now); if (!reduce) requestAnimationFrame(loop); };
+    reduce ? draw(0) : requestAnimationFrame(loop);
+  }
+
+  // Frågor och svar: mjuk öppning och stängning
+  $$('.faq details').forEach(d => {
+    const sum = $('summary', d), ans = $('.ans', d);
+    sum.addEventListener('click', e => {
+      if (reduce) return;
+      e.preventDefault();
+      if (d.dataset.busy) return;
+      d.dataset.busy = '1';
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const full = ans.scrollHeight;
+      const anim = ans.animate(opening
+        ? [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }]
+        : [{ height: full + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: opening ? 520 : 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      anim.onfinish = () => { if (!opening) d.open = false; delete d.dataset.busy; };
+    });
+  });
+  // Öppna frågan som länken pekar på (#fraga-...)
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; }
+
+  // Toast och kopiera e-post
+  let toastEl = null, toastT = 0;
+  const toast = msg => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'page-toast'; toastEl.setAttribute('role', 'status'); toastEl.innerHTML = '<span class="icon" aria-hidden="true">check_circle</span><span></span>'; document.body.append(toastEl); }
+    toastEl.lastChild.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  };
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const v = b.dataset.copy, lbl = $('[data-copy-label]', b), ic = $('.icon', b);
+    try { await navigator.clipboard.writeText(v); } catch (e) {
+      const t = document.createElement('textarea'); t.value = v; document.body.append(t); t.select();
+      try { document.execCommand('copy'); } catch (e2) { /* inget urklipp */ } t.remove();
+    }
+    b.classList.add('done'); if (lbl) lbl.textContent = 'Kopierad'; if (ic) ic.textContent = 'check';
+    toast(`${v} är kopierad`);
+    setTimeout(() => { b.classList.remove('done'); if (lbl) lbl.textContent = 'Kopiera adress'; if (ic) ic.textContent = 'content_copy'; }, 2400);
+  }));
+
+  onScroll();
+})();
