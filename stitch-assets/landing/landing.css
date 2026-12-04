@@ -431,3 +431,8 @@ body[data-theme="ungekonom"] .ls-meta>span{background:#fff}
 .ls-txt b{font-size:14px}.ls-txt small{font-size:12px;color:var(--muted)}
 .ls-dl{color:var(--accent)}
 .ls-file.done{background:var(--ok-soft);box-shadow:none}.ls-file.done .ls-dl{color:var(--ok)}
+/* Startsidan: ankare för gamla länkar och nyhetsbrevet som kommer snart */
+.alias{display:block;height:0;scroll-margin-top:calc(var(--hdr) + 8px)}
+#artiklar{scroll-margin-top:calc(var(--hdr) + 24px)}
+.news-soon{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--text)}
+.news-soon .icon{font-size:18px;color:var(--accent)}

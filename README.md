@@ -10,7 +10,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 
 | Fil | Sida |
 |---|---|
-| `index.html` | Startsidan |
+| `index.html` | Startsidan (UngEkonom-landningen sedan dec 2026: partikelhero, räkneexempel, plattformen för elever och lärare, partnerkort, CTA). Genereras med `python3 _tools/landing-build.py`; stil, skript och lektionsfiler i `stitch-assets/landing/` |
 | `var-vision.html` | Om oss |
 | `for-elever.html` | För elever |
 | `for-larare.html` | För lärare |
@@ -68,7 +68,8 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `utkast/startsida-utkast.html` | Tidigare utkast till startsidan |
 | `utkast/gammal-startsida.html` | Den allra första startsidan |
 | `utkast/logo-koncept.html` | Tre interaktiva koncept för den nya UE-logotypen (Obsidian, Ember, Tillväxt) med nedladdningsbara SVG:er |
+| `utkast/startsida-arkiv-2026-12.html` | Startsidan som den var före bytet i dec 2026 (appbilden i heron, ämnen, artiklar) |
 | `utkast/kopia-nr3-start-point.html` | Kopia nr 3 – start point: startsidan som den var med appbilden och maskoten till höger i heron |
-| `utkast/landing/` | Tre landningssidor för validering: `ember.html`, `obsidian.html`, `ungekonom.html`. Samma innehåll (interaktiv hero, räkneexempel, plattformen för elever och lärare, partnerkort, CTA, sidfot), olika tema (UngEkonom har Embers partikelanimation i UngEkonoms färger). Delad stil och logik i `landing.css` och `landing.js`. Partnernamnen är platshållare. `filer/` har demolektionen ”Första steg till att ta smarta ekonomiska beslut” (PowerPoint, Word-lärarhandledning, omslagsbild) som lärarvyn laddar ner |
+| `utkast/landing/` | Tre landningssidor för validering: `ember.html`, `obsidian.html`, `ungekonom.html`. Samma innehåll (interaktiv hero, räkneexempel, plattformen för elever och lärare, partnerkort, CTA, sidfot), olika tema (UngEkonom har Embers partikelanimation i UngEkonoms färger). Byggs med `_tools/landing-build.py` (samma mall som startsidan). Delad stil och logik i `stitch-assets/landing/landing.css` och `landing.js`. Partnernamnen är platshållare. `stitch-assets/landing/filer/` har demolektionen ”Första steg till att ta smarta ekonomiska beslut” (PowerPoint, Word-lärarhandledning, omslagsbild) som lärarvyn visar (nedladdning kräver lärarinloggning) |
 
 Mer om hur allt hänger ihop finns i `CLAUDE.md`.
