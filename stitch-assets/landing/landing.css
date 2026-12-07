@@ -458,3 +458,10 @@ body[data-theme="ungekonom"] .ls-meta>span{background:#fff}
 @media(max-width:359px){.hdr-student{display:none}}
 @media(max-width:559px){.hdr .brand>span{display:none}.hdr .wrap{gap:10px}}
 @media(max-width:359px){.hdr-student{display:inline-flex}.hdr .btn{padding:0 10px;font-size:12.5px}}
+
+/* "Bli först"-länk på tomma partnerkort */
+.card-cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:14px;font-weight:600;color:var(--accent)}
+body[data-theme="ungekonom"] .card-cta{color:#004AC6}
+.card-cta .icon{font-size:18px;transition:transform .35s var(--ease)}
+.card-cta:hover .icon{transform:translateX(3px)}
+.card-cta:focus-visible{outline:2px solid #2563EB;outline-offset:3px;border-radius:6px}
