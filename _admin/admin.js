@@ -711,7 +711,8 @@ function initSchools(root) {
 function initDemoRequests(root) {
   const card = 'bg-surface-card rounded-2xl shadow-sm';
   const STATUS = { ny: ['Ny', 'bg-[#FEF3C7] text-[#92400E]'], kontaktad: ['Kontaktad', 'bg-primary-tint text-primary-deep'], klar: ['Klar', 'bg-positive-wash text-secondary'] };
-  const state = { rows: null, error: null, filter: 'alla' };
+  const state = { rows: null, error: null, filter: 'alla', kind: 'alla' };
+  const KIND = { larare: ['Lärare', 'person'], skola: ['Gymnasiet', 'domain'] };
 
   async function load() {
     try { state.rows = (await schoolApi('demo_requests')).requests || []; state.error = null; }
@@ -722,11 +723,16 @@ function initDemoRequests(root) {
   function render() {
     if (state.error) { root.innerHTML = `<div class="${card} p-space-xl"><p class="font-body-regular text-body-regular text-critical-danger">${esc(state.error)}</p></div>`; return; }
     if (!state.rows) { root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Hämtar demoförfrågningar…</p>'; return; }
-    const rows = state.rows.filter(r => state.filter === 'alla' || r.status === state.filter);
-    const n = k => state.rows.filter(r => k === 'alla' || r.status === k).length;
+    const kindOf = r => r.kind || 'larare';
+    const byKind = state.rows.filter(r => state.kind === 'alla' || kindOf(r) === state.kind);
+    const rows = byKind.filter(r => state.filter === 'alla' || r.status === state.filter);
+    const n = k => byKind.filter(r => k === 'alla' || r.status === k).length;
+    const nk = k => state.rows.filter(r => k === 'alla' || kindOf(r) === k).length;
+    const kchip = (k, label) => `<button type="button" data-k="${k}" class="px-3 py-1.5 rounded-xl font-label-md text-[12px] transition-colors ${state.kind === k ? 'bg-primary-container text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-70">${nk(k)}</span></button>`;
     const chip = (k, label) => `<button type="button" data-f="${k}" class="px-3 py-1.5 rounded-full font-label-md text-[12px] transition-colors ${state.filter === k ? 'bg-text-primary text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-60">${n(k)}</span></button>`;
     root.innerHTML = `
-      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Lärare som har fyllt i formuläret på <a class="text-primary-container font-semibold hover:underline" href="demo.html" target="_blank" rel="noopener">Begär demo</a>. Förfrågningarna tas bort automatiskt efter 12 månader.</p>
+      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Lärare som har fyllt i formuläret på <a class="text-primary-container font-semibold hover:underline" href="demo.html" target="_blank" rel="noopener">Begär demo</a> och skolor som har fyllt i <a class="text-primary-container font-semibold hover:underline" href="demo-gymnasiet.html" target="_blank" rel="noopener">Demo för gymnasiet</a>. Förfrågningarna tas bort automatiskt efter 12 månader.</p>
+      <div class="flex flex-wrap gap-2 mb-3">${kchip('alla', 'Alla')}${kchip('larare', 'Lärare')}${kchip('skola', 'Gymnasiet')}</div>
       <div class="flex flex-wrap gap-2 mb-space-lg">${chip('alla', 'Alla')}${chip('ny', 'Nya')}${chip('kontaktad', 'Kontaktade')}${chip('klar', 'Klara')}</div>
       ${rows.length ? `<div class="flex flex-col gap-3">${rows.map(r => {
         const [sl, sc] = STATUS[r.status] || STATUS.ny;
@@ -738,12 +744,14 @@ function initDemoRequests(root) {
               <div class="flex flex-wrap items-center gap-2">
                 <h3 class="font-headline-3 text-headline-3 text-text-primary">${esc(r.name)}</h3>
                 <span class="px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold ${sc}">${sl}</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold bg-bg-root text-text-secondary border border-border-subtle"><span class="material-symbols-outlined text-[14px]">${KIND[kindOf(r)][1]}</span>${KIND[kindOf(r)][0]}</span>
               </div>
-              <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.role ? ` · ${esc(r.role)}` : ''}</p>
+              <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.city ? `, ${esc(r.city)}` : ''}${r.role ? ` · ${esc(r.role)}` : ''}</p>
               <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold hover:underline" href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? ` · <a class="text-text-primary hover:underline" href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
             </div>
             <p class="font-caption-micro text-caption-micro text-text-tertiary shrink-0">${fmtDateTime(r.created_at)}</p>
           </div>
+          ${kindOf(r) === 'skola' ? `<div class="grid sm:grid-cols-3 gap-3">${[['groups', 'Lärare', r.teacher_count], ['location_on', 'Upplägg', r.format], ['calendar_month', 'När', r.timing]].filter(x => x[2]).map(([ic, l, v]) => `<div class="flex items-start gap-2 min-w-0"><span class="material-symbols-outlined text-[18px] text-text-tertiary" style="margin-top:1px">${ic}</span><div class="min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary">${l}</p><p class="font-body-regular text-[14px] text-text-primary">${esc(v)}</p></div></div>`).join('')}</div>` : ''}
           ${r.message ? `<p class="font-body-regular text-[14px] text-text-primary bg-bg-root rounded-xl px-space-md py-3" style="white-space:pre-wrap">${esc(r.message)}</p>` : ''}
           <div class="flex flex-wrap items-center gap-2">
             <label class="font-label-md text-[13px] text-text-secondary" for="st-${esc(r.id)}">Status</label>
@@ -755,6 +763,7 @@ function initDemoRequests(root) {
         </article>`;
       }).join('')}</div>` : `<div class="${card} p-space-xl text-center"><p class="font-body-regular text-body-regular text-text-secondary">${state.rows.length ? 'Inga förfrågningar med den statusen.' : 'Inga demoförfrågningar än.'}</p></div>`}`;
     root.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.f; render(); }));
+    root.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { state.kind = b.dataset.k; render(); }));
     root.querySelectorAll('[data-status]').forEach(sel => sel.addEventListener('change', async () => {
       const id = sel.closest('[data-id]').dataset.id;
       try { await schoolApi('set_demo_status', { request_id: id, status: sel.value }); const r = state.rows.find(x => x.id === id); if (r) r.status = sel.value; toast('Statusen är ändrad.'); render(); }

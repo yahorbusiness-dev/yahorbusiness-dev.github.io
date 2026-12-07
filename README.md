@@ -20,6 +20,7 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 | `fragor-och-svar.html` | Frågor och svar |
 | `kontakt.html` | Kontakt |
 | `demo.html` | Begär demo: formulär för lärare (namn, skola, kontaktuppgifter) |
+| `demo-gymnasiet.html` | Demo för gymnasiet: skolor bokar en demo för sina lärare (sparas i Supabase, syns i adminpanelen) |
 | `integritetspolicy.html` | Integritetspolicy |
 
 ### Inloggning

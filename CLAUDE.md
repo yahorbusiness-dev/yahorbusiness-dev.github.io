@@ -40,6 +40,10 @@ there). The form calls RPC `request_demo(name, school, email, phone?, role?, mes
 day, 20 per hour in total); table `demo_requests` has RLS and no grants, admins read/update/delete through the `admin`
 function (`demo_requests`, `set_demo_status`, `delete_demo_request`). Daily pg_cron job `purge-demo-requests` deletes rows
 older than 12 months (stated in `integritetspolicy.html#demo`). No e-mail is sent yet (no SMTP).
+Schools book a demo for their teachers on `demo-gymnasiet.html` ("Demo för gymnasiet", linked from `for-gymnasieskolor.html` and
+`demo.html`; `stitch-assets/landing/school-demo.js`): RPC `request_school_demo(name, role, school, email, teachers, format, city?,
+phone?, timing?, message?)` saves into the same `demo_requests` table with `kind = 'skola'` (columns `city`, `teacher_count`,
+`format`, `timing`; shared rate limits). On-site demos only in Stockholm, otherwise digital. The admin tab filters Lärare/Gymnasiet.
 
 Admin panel → Intresseanmälningar (`initVolunteerApplications`): the form on `engagera-dig.html#anmalan` (replaced the Google
 Form; `stitch-assets/landing/volunteer.js`) calls RPC `apply_volunteer(areas[], time, events, name, age, email, experience?, message?)`
