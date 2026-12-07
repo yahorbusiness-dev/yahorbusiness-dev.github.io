@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 400 700;
+  src: url('../../stitch-assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 100 700;
+  src: url('../../stitch-assets/fonts/material-symbols-outlined.woff2') format('woff2');
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0F172A; }
+.ic { font-family: 'Material Symbols Outlined'; font-weight: 400; font-style: normal; line-height: 1; display: inline-block; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; }
+strong { font-weight: 700; }
+.eyebrow { text-transform: uppercase; letter-spacing: .05em; font-weight: 600; color: #004AC6; }

@@ -19,7 +19,7 @@ const OPEN_LESSONS_PER_CATEGORY = 1;
 // Minimum quiz score (%) to complete a lesson and earn XP. 0 = always pass.
 const PASS_THRESHOLD = 90;
 
-// Lesson packages (first one: "Test lektion"). Lessons with a package_id are
+// Lesson packages (first one: "Kom igång med privatekonomi", id test-lektion). Lessons with a package_id are
 // open only to students in a class that has the package, and to teachers
 // (as a preview). They never show up in Kurser or the subject lists.
 let CLASS_PACKAGES = new Set();
@@ -37,6 +37,10 @@ const classLogo = key => CLASS_LOGOS.find(l => l.key === key) || CLASS_LOGOS[0];
 const classLogoSvg = (key, size = 44, extra = '') => `<svg viewBox="0 0 36 36" width="${size}" height="${size}" class="shrink-0 ${extra}" role="img" aria-label="Klasslogga: ${classLogo(key).label}">${classLogo(key).svg}</svg>`;
 
 const PACKAGE_META = { label: 'Klasslektion', icon: 'groups', iconBg: 'bg-primary-tint', iconColor: 'text-primary-deep' };
+// Tracks in a package that are shown but locked: no lesson row, the student is
+// told to ask their teacher (who contacts UngEkonom) to unlock the rest.
+const PACKAGE_LOCKED = { 'test-lektion': [{ title: 'Aktier', icon: 'show_chart' }] };
+const PACKAGE_LOCKED_TEXT = 'Kontakta din lärare för att låsa upp resten av plattformen.';
 const metaOf = l => CATEGORY_META[l?.category] || (l?.package_id ? PACKAGE_META : CATEGORY_META.aktier);
 
 // Prototype test round: feedback button (Google Form) and a one-time welcome
@@ -607,13 +611,21 @@ function classSectionHtml(data, statusOf) {
         <a href="lektion.html?id=${encodeURIComponent(l.id)}" class="flex items-center gap-space-md px-space-md py-3 rounded-xl hover:bg-surface-subdued transition-colors group">
           <span class="material-symbols-outlined text-[22px] ${color}">${icon}</span>
           <span class="flex-1 min-w-0">
-            <span class="block font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Lektion ${i + 1}</span>
+            <span class="block font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Spår ${i + 1}</span>
             <span class="block font-label-md text-[14px] text-text-primary truncate group-hover:text-primary-deep">${escapeHtml(l.title)}</span>
           </span>
           <span class="font-caption-micro text-caption-micro text-text-tertiary whitespace-nowrap">${st === 'completed' ? 'Klar' : st === 'in_progress' ? 'Påbörjad' : `~${l.estimated_minutes} min`}</span>
           <span class="material-symbols-outlined text-[18px] text-text-tertiary">chevron_right</span>
         </a>`;
-    }).join('');
+    }).join('') + (pl.length ? (PACKAGE_LOCKED[c.package_id] || []).map((t, k) => `
+        <div class="flex items-center gap-space-md px-space-md py-3 rounded-xl" aria-label="${escapeHtml(t.title)} är låst. ${PACKAGE_LOCKED_TEXT}">
+          <span class="material-symbols-outlined text-[22px] text-text-tertiary">lock</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Spår ${pl.length + k + 1} · Låst</span>
+            <span class="block font-label-md text-[14px] text-text-secondary">${escapeHtml(t.title)}</span>
+            <span class="block font-body-regular text-[13px] text-text-secondary mt-0.5">${PACKAGE_LOCKED_TEXT}</span>
+          </span>
+        </div>`).join('') : '');
     const pct = pl.length ? Math.round(done / pl.length * 100) : 0;
     return `
       <div class="bg-surface-card rounded-3xl p-space-lg md:p-space-xl shadow-sm">
@@ -1818,6 +1830,7 @@ function buildDemoClass(cls, lessons) {
 // approved teachers by the teacher-file Edge Function) + the students' lessons.
 function packageCardHtml(ctx) {
   const pl = (ctx.packageLessons || []).filter(l => l.package_id === 'test-lektion').sort((a, b) => a.order_index - b.order_index);
+  const locked = PACKAGE_LOCKED['test-lektion'] || [];
   return `
     <div class="bg-surface-card rounded-3xl shadow-sm p-space-lg md:p-space-xl mb-space-xl">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
@@ -1825,17 +1838,17 @@ function packageCardHtml(ctx) {
           <div class="w-12 h-12 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[26px]">menu_book</span></div>
           <div class="min-w-0">
             <p class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Ditt lektionspaket</p>
-            <h2 class="font-headline-2 text-headline-2 text-text-primary">Test lektion</h2>
-            <p class="font-body-regular text-[14px] text-text-secondary mt-1">En lektion för dig att hålla (PDF) och ${pl.length || 5} lektioner för eleverna, som de hittar på sin översikt när de gått med i klassen.</p>
+            <h2 class="font-headline-2 text-headline-2 text-text-primary">Kom igång med privatekonomi</h2>
+            <p class="font-body-regular text-[14px] text-text-secondary mt-1">En lektion på 50 minuter som du håller själv (PDF med bildspel, handledning och elevblad) och ${pl.length || 3} quizspår för eleverna, som de hittar på sin översikt när de gått med i klassen.</p>
           </div>
         </div>
         <button type="button" data-teacher-file="test-lektion" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm disabled:opacity-60"><span class="material-symbols-outlined text-[20px]">download</span><span>Ladda ner lektionen</span></button>
       </div>
       ${pl.length ? `
       <div class="mt-space-lg pt-space-md border-t border-border-subtle">
-        <p class="font-label-md text-[13px] text-text-secondary mb-2">Elevernas lektioner <span class="text-text-tertiary font-normal">· klicka för att förhandsgranska</span></p>
+        <p class="font-label-md text-[13px] text-text-secondary mb-2">Elevernas spår <span class="text-text-tertiary font-normal">· klicka för att förhandsgranska</span></p>
         <div class="flex flex-wrap gap-2">
-          ${pl.map((l, i) => `<a href="lektion.html?id=${encodeURIComponent(l.id)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-subdued hover:bg-primary-tint text-text-primary hover:text-primary-deep font-label-md text-[12px] transition-colors" title="${escapeHtml(l.title)}"><span class="material-symbols-outlined text-[16px]">visibility</span>Lektion ${i + 1}</a>`).join('')}
+          ${pl.map((l, i) => `<a href="lektion.html?id=${encodeURIComponent(l.id)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-subdued hover:bg-primary-tint text-text-primary hover:text-primary-deep font-label-md text-[12px] transition-colors" title="${escapeHtml(l.title)}"><span class="material-symbols-outlined text-[16px]">visibility</span>${escapeHtml(l.title)}</a>`).join('')}${locked.map(t => `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-subdued text-text-secondary font-label-md text-[12px]" title="Låst för eleverna: ${escapeHtml(PACKAGE_LOCKED_TEXT)}"><span class="material-symbols-outlined text-[16px]">lock</span>${escapeHtml(t.title)} (låst)</span>`).join('')}
         </div>
       </div>` : ''}
       <p data-teacher-file-msg class="font-body-regular text-[14px] text-critical-danger mt-3 hidden" role="status"></p>

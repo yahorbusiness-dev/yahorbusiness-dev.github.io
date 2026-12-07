@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Planera din vardagsekonomi – bildspel</title>
+<link rel="stylesheet" href="base.css">
+<style>
+@page { size: 1280px 720px; margin: 0; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #F9FAFB; padding: 64px 77px 0; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.slide .eyebrow { font-size: 16px; margin-bottom: 12px; }
+.slide h2 { font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; max-width: 1000px; }
+.slide .lead { font-size: 22px; line-height: 1.5; color: #475569; margin-top: 16px; max-width: 1040px; }
+.foot { position: absolute; left: 77px; right: 77px; bottom: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #64748B; font-weight: 500; }
+.foot img { height: 26px; }
+.cards { display: grid; gap: 24px; margin-top: 40px; }
+.c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; }
+.card h3 { font-size: 24px; font-weight: 600; letter-spacing: -.015em; margin-top: 16px; }
+.card p { font-size: 19px; line-height: 1.5; color: #475569; margin-top: 8px; }
+.plate { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.blue { background: #EFF6FF; color: #004AC6; } .green { background: #ECFDF5; color: #006C4A; } .amber { background: #FEF3C7; color: #B45309; } .grey { background: #F3F4F6; color: #475569; }
+.num { font-size: 20px; font-weight: 700; }
+.big { font-size: 64px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.callout { background: #EFF6FF; border-radius: 12px; padding: 20px 24px; font-size: 21px; font-weight: 500; color: #1E40AF; margin-top: 32px; max-width: 1000px; }
+.cover { background: linear-gradient(135deg, #1E40AF 0%, #004AC6 50%, #2563EB 100%); color: #fff; padding: 0; }
+.cover .logo { position: absolute; top: 56px; left: 77px; height: 44px; }
+.cover .txt { position: absolute; left: 77px; bottom: 96px; right: 77px; }
+.cover .eyebrow { color: #B4C5FF; font-size: 16px; }
+.cover h1 { font-size: 64px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-top: 12px; }
+.cover p { font-size: 24px; color: #fff; opacity: .9; margin-top: 16px; }
+.cover .blob { position: absolute; border-radius: 50%; filter: blur(60px); }
+table.t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 19px; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; }
+table.t td { padding: 11px 20px; border-top: 1px solid #E2E8F0; }
+table.t tr:first-child td { border-top: 0; }
+table.t td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+table.t tr.sum td { background: #ECFDF5; color: #006C4A; font-weight: 700; }
+table.t tr.in td { background: #EFF6FF; color: #1E40AF; font-weight: 700; }
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; margin-top: 32px; }
+.agenda { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; max-width: 900px; }
+.agenda .row { display: flex; align-items: center; gap: 24px; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px 28px; }
+.agenda .min { width: 110px; font-size: 28px; font-weight: 700; }
+.agenda .row h3 { font-size: 23px; font-weight: 600; }
+.agenda .row p { font-size: 18px; color: #475569; margin-top: 4px; }
+.steps { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+.steps .s { display: flex; gap: 18px; align-items: flex-start; font-size: 21px; line-height: 1.45; }
+.steps .n { flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; }
+.track { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px 22px; font-size: 21px; font-weight: 600; }
+.track small { display: block; font-size: 15px; font-weight: 500; color: #64748B; margin-top: 2px; }
+.track.locked { background: #F3F4F6; border: 1px dashed #B4C5FF; color: #475569; }
+.codebox { margin-top: 28px; background: #fff; border: 2px dashed #B4C5FF; border-radius: 16px; padding: 22px 28px; font-size: 20px; color: #475569; }
+.codebox b { display: block; font-size: 40px; color: #0F172A; letter-spacing: .06em; margin-top: 6px; font-weight: 700; }
+.q { font-size: 28px; font-weight: 600; line-height: 1.35; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px 28px; margin-top: 20px; max-width: 1000px; display: flex; gap: 20px; align-items: center; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="blob" style="width:420px;height:420px;right:-80px;top:-120px;background:rgba(255,255,255,.16)"></div>
+  <div class="blob" style="width:300px;height:300px;right:180px;bottom:-160px;background:rgba(16,185,129,.28)"></div>
+  <img class="logo" src="../../stitch-assets/logo-white.svg" alt="UngEkonom">
+  <div class="txt">
+    <div class="eyebrow">Kom igång med privatekonomi</div>
+    <h1>Planera din vardagsekonomi</h1>
+    <p>Om pengar in, pengar ut och en budget som håller</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="eyebrow">Dagens lektion</div>
+  <h2>Det här gör vi i dag</h2>
+  <div class="agenda">
+    <div class="row"><div class="min" style="color:#004AC6">25 min</div><div><h3>Genomgång</h3><p>UngEkonom, lön och skatt, utgifter, budget och buffert</p></div></div>
+    <div class="row"><div class="min" style="color:#006C4A">15 min</div><div><h3>Uppgift</h3><p>Ni gör en månadsbudget för Nora, 19 år</p></div></div>
+    <div class="row"><div class="min" style="color:#B45309">10 min</div><div><h3>Avslutning</h3><p>Vi jämför lösningar och ni går med i klassen på UngEkonom</p></div></div>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="eyebrow">Om UngEkonom</div>
+  <h2>Lär dig privatekonomi i din egen takt</h2>
+  <p class="lead">UngEkonom är en gratis plattform med korta lektioner om pengar för dig som är 16–25 år.</p>
+  <div class="cards c3">
+    <div class="card"><div class="plate blue"><span class="ic">schedule</span></div><h3>Korta lektioner</h3><p>Några minuter per lektion. Gör dem i mobilen eller på datorn.</p></div>
+    <div class="card"><div class="plate green"><span class="ic">check_circle</span></div><h3>Quiz efter varje lektion</h3><p>Testa vad du kan. Klarar du quizet får du XP.</p></div>
+    <div class="card"><div class="plate amber"><span class="ic">trending_up</span></div><h3>Se dina framsteg</h3><p>Samla XP, håll igång en svit och se hur långt du har kommit.</p></div>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="eyebrow">Efter lektionen</div>
+  <h2>Tre spår väntar på dig</h2>
+  <div class="split">
+    <div>
+      <p class="lead" style="margin-top:0">När du går med i klassen får du tre quizspår som bygger vidare på dagens lektion.</p>
+      <div class="callout">Klarar du alla tre spåren har du koll på grunderna i privatekonomi.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="track"><div class="plate blue"><span class="ic">account_balance_wallet</span></div><div>Vardagsekonomi<small>Lön, utgifter, budget och buffert</small></div></div>
+      <div class="track"><div class="plate amber"><span class="ic">credit_card</span></div><div>Lån och krediter<small>Ränta, köp nu – betala sen och skulder</small></div></div>
+      <div class="track"><div class="plate green"><span class="ic">pie_chart</span></div><div>Fonder och sparande<small>Ränta på ränta, avgifter och risk</small></div></div>
+      <div class="track locked"><div class="plate grey"><span class="ic">lock</span></div><div>Aktier<small>Låses upp senare</small></div></div>
+    </div>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="eyebrow">Uppvärmning</div>
+  <h2>Prata med den som sitter bredvid</h2>
+  <div class="q"><div class="plate blue"><span class="ic">forum</span></div>Vad lägger du mest pengar på under en vanlig månad?</div>
+  <div class="q"><div class="plate green"><span class="ic">savings</span></div>Har du någon gång haft slut på pengar innan månaden var slut? Vad hände?</div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="eyebrow">Pengar in</div>
+  <h2>Bruttolön och nettolön</h2>
+  <div class="cards c2">
+    <div class="card"><div class="plate grey"><span class="ic">payments</span></div><h3>Bruttolön</h3><p>Lönen innan skatt. Det är den ni pratar om när du får jobbet.</p></div>
+    <div class="card"><div class="plate blue"><span class="ic">account_balance_wallet</span></div><h3>Nettolön</h3><p>Det som är kvar efter skatt och kommer in på kontot.</p></div>
+  </div>
+  <div class="callout">Planera alltid med nettolönen. Det är bara den du kan använda.</div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="eyebrow">Pengar ut</div>
+  <h2>Fasta och rörliga utgifter</h2>
+  <div class="cards c2">
+    <div class="card"><div class="plate blue"><span class="ic">event_repeat</span></div><h3>Fasta utgifter</h3><p>Ungefär lika stora varje månad: hyra, mobilabonnemang, busskort, försäkring, streaming.</p></div>
+    <div class="card"><div class="plate amber"><span class="ic">shopping_bag</span></div><h3>Rörliga utgifter</h3><p>Ändras från månad till månad: mat, kläder, nöjen, fika och take away.</p></div>
+  </div>
+  <div class="callout">De rörliga utgifterna är oftast lättast att dra ner på.</div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="eyebrow">Små köp blir stora</div>
+  <h2>Vad kostar en energidryck om dagen?</h2>
+  <div class="cards c3" style="margin-top:48px">
+    <div class="card"><p style="margin:0">En dryck</p><div class="big" style="margin-top:12px">25 kr</div></div>
+    <div class="card"><p style="margin:0">Fem dagar i veckan</p><div class="big" style="margin-top:12px">125 kr</div></div>
+    <div class="card" style="background:#ECFDF5;border-color:#ECFDF5"><p style="margin:0;color:#006C4A">Ett år</p><div class="big" style="margin-top:12px;color:#006C4A">6 500 kr</div></div>
+  </div>
+  <p class="lead" style="margin-top:32px">Fråga klassen: vad mer kostar lite varje gång men mycket på ett år?</p>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="eyebrow">Välj först</div>
+  <h2>Behov eller önskemål?</h2>
+  <div class="cards c2">
+    <div class="card"><div class="plate green"><span class="ic">home</span></div><h3>Behov</h3><p>Det du måste ha för att klara vardagen: mat, ett ställe att bo, kläder efter väder, resor till skolan eller jobbet.</p></div>
+    <div class="card"><div class="plate amber"><span class="ic">star</span></div><h3>Önskemål</h3><p>Det som är kul att ha men som du klarar dig utan: nya sneakers fast de gamla funkar, ännu en streamingtjänst.</p></div>
+  </div>
+  <div class="callout">Önskemål är inte fel. Poängen är att behoven betalas först.</div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="eyebrow">Budget</div>
+  <h2>En plan för pengarna</h2>
+  <div class="split" style="margin-top:28px">
+    <div>
+      <p class="lead" style="margin-top:0">Skriv upp allt som kommer in och allt som går ut under en månad.</p>
+      <div class="callout">Inkomster minus utgifter ska bli noll eller mer. Blir det minus behöver du ändra något.</div>
+    </div>
+    <table class="t">
+      <tr class="in"><td>Elias, 17 år: in per månad</td><td>3 250 kr</td></tr>
+      <tr><td>Mobil</td><td>200 kr</td></tr>
+      <tr><td>Gym</td><td>300 kr</td></tr>
+      <tr><td>Mat och fika</td><td>1 200 kr</td></tr>
+      <tr><td>Kläder</td><td>600 kr</td></tr>
+      <tr><td>Nöjen</td><td>450 kr</td></tr>
+      <tr class="sum"><td>Kvar att spara</td><td>500 kr</td></tr>
+    </table>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="eyebrow">Buffert</div>
+  <h2>Pengar för det oväntade</h2>
+  <p class="lead">Mobilen går sönder, cykeln blir stulen eller det kommer en räkning du glömt. En buffert är pengar som ligger undan för just sånt.</p>
+  <div class="cards c3">
+    <div class="card"><div class="plate blue"><span class="ic">savings</span></div><h3>Eget sparkonto</h3><p>Då råkar du inte använda bufferten till vardagen.</p></div>
+    <div class="card"><div class="plate green"><span class="ic">trending_up</span></div><h3>Börja smått</h3><p>100 kr i månaden blir 1 200 kr på ett år.</p></div>
+    <div class="card"><div class="plate amber"><span class="ic">credit_card_off</span></div><h3>Slipp låna</h3><p>Med en buffert behöver du inte låna när något händer.</p></div>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="eyebrow">Uppgift · 15 min</div>
+  <h2>Hjälp Nora att få pengarna att räcka</h2>
+  <p class="lead">Nora är 19 år och har just flyttat till sin första lägenhet. Arbeta två och två med elevbladet.</p>
+  <div class="steps">
+    <div class="s"><span class="n blue">1</span>Räkna ut vad Nora har kvar i slutet av månaden.</div>
+    <div class="s"><span class="n green">2</span>Märk varje utgift: fast eller rörlig, behov eller önskemål.</div>
+    <div class="s"><span class="n amber">3</span>Gör om budgeten så att Nora sparar minst 1 000 kr i månaden.</div>
+    <div class="s"><span class="n grey">4</span>Klar tidigt? Mobilen går sönder och en ny kostar 3 000 kr. Vad gör Nora?</div>
+  </div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="eyebrow">Avslutning</div>
+  <h2>Det här tar vi med oss</h2>
+  <div class="cards c3">
+    <div class="card"><div class="plate blue"><span class="num">1</span></div><h3>Planera med nettolönen</h3><p>Det är bara den du har att använda.</p></div>
+    <div class="card"><div class="plate green"><span class="num">2</span></div><h3>Behoven först</h3><p>Gör en budget och se var de rörliga utgifterna tar vägen.</p></div>
+    <div class="card"><div class="plate amber"><span class="num">3</span></div><h3>Bygg en buffert</h3><p>Då klarar du det oväntade utan att låna.</p></div>
+  </div>
+  <div class="q" style="font-size:24px"><div class="plate grey"><span class="ic">edit_note</span></div>Skriv ner en sak du ska göra annorlunda med dina pengar den här månaden.</div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>13</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="eyebrow">Fortsätt på UngEkonom</div>
+  <h2>Gå med i klassen nu</h2>
+  <div class="steps" style="margin-top:32px">
+    <div class="s"><span class="n blue">1</span>Gå till ungekonom.se och skapa ett gratis konto.</div>
+    <div class="s"><span class="n green">2</span>Skriv in klasskoden under ”Gå med i din klass” på din översikt.</div>
+    <div class="s"><span class="n amber">3</span>Börja med spåret Vardagsekonomi. Det bygger på dagens lektion.</div>
+  </div>
+  <div class="codebox">Klasskod<b>Skriv er klasskod här</b></div>
+  <div class="foot"><img src="../../stitch-assets/logo-mark.svg" alt=""><span>14</span></div>
+</section>
+
+</body>
+</html>

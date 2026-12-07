@@ -1,4 +1,4 @@
-// Teacher file for a lesson package (e.g. "Test lektion"). Only approved
+// Teacher file for a lesson package (e.g. "Kom igång med privatekonomi"). Only approved
 // teachers (app_metadata.role = 'teacher') get it. If the package's file has been
 // uploaded to the private Storage bucket "teacher-files" it is served from there;
 // until then a placeholder PDF is generated here.
@@ -60,7 +60,7 @@ export function placeholderPdf(title: string, studentLessons: string[]): Uint8Ar
   let y = 520;
   text('F2', 13, dark, 56, y, 'Det här hör till paketet');
   y -= 24;
-  for (const line of wrap('Eleverna har fem lektioner som hör ihop med den här lektionen. De hittar dem på sin översikt i UngEkonom när de har gått med i er klass med klasskoden.', 88)) {
+  for (const line of wrap('Eleverna har quizspår som hör ihop med den här lektionen. De hittar dem på sin översikt i UngEkonom när de har gått med i er klass med klasskoden.', 88)) {
     text('F1', 11, grey, 56, y, line); y -= 16;
   }
   y -= 8;
