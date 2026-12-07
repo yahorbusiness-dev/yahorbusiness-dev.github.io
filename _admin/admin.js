@@ -860,7 +860,7 @@ const MAIL_TEMPLATES = {
     button: 'Fortsätt där du slutade',
     link: 'oversikt.html',
     after: 'Vi hörs!\nUngEkonom',
-    footer: 'Utbildning, inte finansiell rådgivning.\nDu får det här mejlet för att du har ett konto på UngEkonom. Vill du inte få påminnelser? Svara på mejlet så slutar vi skicka dem.',
+    footer: 'Du får det här mejlet för att du har ett konto på UngEkonom. Vill du inte få påminnelser? Svara på mejlet så slutar vi skicka dem.',
   },
   teacher: {
     label: 'Lärare',
