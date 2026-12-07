@@ -222,3 +222,11 @@
 .qset[aria-invalid="true"] .opt-box>span{box-shadow:inset 0 0 0 1px #FCA5A5}
 .row3{display:grid;gap:0 16px}
 @media(min-width:640px){.row3{grid-template-columns:2fr 1fr}}
+
+/* Demo för gymnasiet */
+.field select{width:100%;min-height:48px;padding:12px 40px 12px 14px;border-radius:12px;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%2364748B'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:15px;color:var(--text);appearance:none;-webkit-appearance:none;cursor:pointer}
+.field select:focus{outline:0;box-shadow:inset 0 0 0 2px #2563EB}
+.qhint{margin:-4px 0 10px;color:var(--muted)}
+.demo-alt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:22px;color:var(--text-2)}
+.demo-alt .icon{font-size:18px;color:#004AC6}
+.demo-alt a{color:#004AC6;font-weight:600;text-decoration:underline}
