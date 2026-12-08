@@ -254,19 +254,31 @@ def page(t):
         <h2 class="h2 split" id="part-title">Byggt tillsammans med skolor och partners</h2>
         <p class="lead" data-reveal>UngEkonom är oberoende. Samarbeten påverkar aldrig innehållet.</p>
       </div>
-      <div class="cards" data-stagger>
-        <article class="card"><span class="card-role"><span class="icon" aria-hidden="true">school</span>Pilotskola</span><h3><span class="ph">[Fyll i: pilotskolans namn]</span></h3><p>Vår första gymnasieskola testar lektionspaketet med sina elever.</p></article>
-        <article class="card"><span class="card-role"><span class="icon" aria-hidden="true">handshake</span>Samarbetspartner</span><h3><span class="ph">[Fyll i: partner]</span></h3><p>Stöttar arbetet med att hålla lektionerna gratis för alla.</p></article>
-        <article class="card"><span class="card-role"><span class="icon" aria-hidden="true">verified</span>Ämnesgranskare</span><h3><span class="ph">[Fyll i: namn och roll]</span></h3><p>Granskar att innehållet är korrekt och neutralt.</p></article>
-        <article class="card"><span class="card-role"><span class="icon" aria-hidden="true">groups</span>Lärarnätverk</span><h3><span class="ph">[Fyll i: nätverk]</span></h3><p>Lärare som tycker till om upplägget och lektionspaketet.</p></article>
-        <article class="card"><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Mentor</span><h3><span class="ph">[Fyll i: namn]</span></h3><p>Hjälper oss att bygga en hållbar organisation.</p></article>
-        <a class="card join" href="../../samarbete.html"><span class="arrow"><span class="icon" aria-hidden="true">arrow_forward</span></span><h3>Vill du stå bakom UngEkonom?</h3><p>Bli samarbetspartner och hjälp fler unga förstå pengar.</p></a>
+      <div class="part-group">
+        <h3 class="part-sub" data-reveal>Pilotskola</h3>
+        <article class="card pilot" data-reveal>
+          <div class="pilot-main">
+            <span class="card-role"><span class="icon" aria-hidden="true">school</span>Pilotskola</span>
+            <h3 class="card-org"><img src="../../stitch-assets/partners/affarsgymnasiet.png?v=2" alt="" width="40" height="40" loading="lazy" decoding="async"/>Affärsgymnasiet</h3>
+            <p>Vår första gymnasieskola testar lektionspaketet med sina elever.</p>
+            <a class="card-cta" href="../../for-gymnasieskolor.html">Bli nästa<span class="icon" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <div class="facts pilot-facts">
+            <div class="fact"><b data-count="13">13</b><span>aktiva elever</span></div>
+            <div class="fact"><b data-count="2">2</b><span>projekt i pilot</span></div>
+            <div class="fact"><b data-count="6">6</b><span>personer i teamet</span></div>
+          </div>
+        </article>
       </div>
-      <div class="facts" data-stagger>
-        <div class="fact"><b data-count="70" data-suffix="+">70+</b><span>elever har börjat</span></div>
-        <div class="fact"><b data-count="1">1</b><span>gymnasieskola i pilot</span></div>
-        <div class="fact"><b data-count="5">5</b><span>lektioner öppna nu, fler på väg</span></div>
-        <div class="fact"><b data-count="100" data-suffix=" %">100 %</b><span>oberoende, inga sponsrade råd</span></div>
+      <div class="part-group">
+        <h3 class="part-sub" data-reveal>Rådgivargrupp</h3>
+        <div class="cards advisors" data-stagger>
+          <a class="card advisor-c" href="../../samarbete.html#radgivargrupp"><img class="advisor-img" src="../../stitch-assets/radgivare/oliver-lind.jpg" alt="Oliver Lind, privatrådgivare på Swedbank" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Oliver Lind</h3><p>Bollplank och rådgivare när vi spånar idéer, både praktiska och strategiska.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
+          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo.</p></article>
+          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo.</p></article>
+        </div>
+        <a class="card join join-wide" href="../../engagera-dig.html" data-reveal><span class="arrow"><span class="icon" aria-hidden="true">arrow_forward</span></span><h3>Vill du stå bakom UngEkonom?</h3><p>Engagera dig och hjälp fler gymnasieelever att förstå pengar.</p></a>
+      </div>
       </div>
     </div>
   </section>
