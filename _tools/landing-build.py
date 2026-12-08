@@ -260,7 +260,7 @@ def page(t):
           <div class="pilot-main">
             <span class="card-role"><span class="icon" aria-hidden="true">school</span>Pilotskola</span>
             <h3 class="card-org"><img src="../../stitch-assets/partners/affarsgymnasiet.png?v=2" alt="" width="40" height="40" loading="lazy" decoding="async"/>Affärsgymnasiet</h3>
-            <p>Vår första gymnasieskola testar lektionspaketet med sina elever.</p>
+            <p>Vår första gymnasieskola testar lektionspaketet med sina elever</p>
             <a class="card-cta" href="../../for-gymnasieskolor.html">Bli nästa<span class="icon" aria-hidden="true">arrow_forward</span></a>
           </div>
           <div class="facts pilot-facts">
@@ -273,11 +273,11 @@ def page(t):
       <div class="part-group">
         <h3 class="part-sub" data-reveal>Rådgivargrupp</h3>
         <div class="cards advisors" data-stagger>
-          <a class="card advisor-c" href="../../samarbete.html#radgivargrupp"><img class="advisor-img" src="../../stitch-assets/radgivare/oliver-lind.jpg" alt="Oliver Lind, privatrådgivare på Swedbank" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Oliver Lind</h3><p>Bollplank och rådgivare när vi spånar idéer, både praktiska och strategiska.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
-          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo.</p></article>
-          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo.</p></article>
+          <a class="card advisor-c" href="../../samarbete.html#radgivargrupp"><img class="advisor-img" src="../../stitch-assets/radgivare/oliver-lind.jpg" alt="Oliver Lind, privatrådgivare på Swedbank" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Oliver Lind</h3><p>Bollplank och rådgivare när vi spånar idéer, både praktiska och strategiska</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
+          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo</p></article>
+          <article class="card advisor-c advisor-soon"><span class="advisor-ph" aria-hidden="true"><span class="icon">person</span></span><span class="card-role"><span class="icon" aria-hidden="true">psychology</span>Rådgivare</span><h3>Presenteras snart</h3><p>Fler i vår rådgivargrupp presenteras här när de är redo</p></article>
         </div>
-        <a class="card join join-wide" href="../../engagera-dig.html" data-reveal><span class="arrow"><span class="icon" aria-hidden="true">arrow_forward</span></span><h3>Vill du stå bakom UngEkonom?</h3><p>Engagera dig och hjälp fler gymnasieelever att förstå pengar.</p></a>
+        <a class="card join join-wide" href="../../engagera-dig.html" data-reveal><span class="arrow"><span class="icon" aria-hidden="true">arrow_forward</span></span><h3>Vill du stå bakom UngEkonom?</h3><p>Engagera dig och hjälp fler gymnasieelever att förstå pengar</p></a>
       </div>
       </div>
     </div>
