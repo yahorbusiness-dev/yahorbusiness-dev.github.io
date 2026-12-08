@@ -302,7 +302,7 @@ body[data-theme="ungekonom"] .foot .mega{background:linear-gradient(180deg,#DBE1
 [data-reveal]{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
 [data-reveal].in{opacity:1;transform:none;filter:none}
 .no-js [data-reveal]{opacity:1;transform:none;filter:none}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em;margin:0 -.04em -.22em}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 55ms + 120ms)}
 .split.in .w>span{transform:none}
 
