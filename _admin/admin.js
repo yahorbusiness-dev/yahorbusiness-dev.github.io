@@ -220,7 +220,7 @@ function initAccounts(me, root) {
             <div class="flex flex-wrap gap-2">
               <button type="button" data-approve="${u.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-colors"><span class="material-symbols-outlined text-[18px]">check</span>Godkänn</button>
               <button type="button" data-reject="${u.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border-subtle hover:bg-surface-subdued text-text-secondary font-label-md text-label-md transition-colors"><span class="material-symbols-outlined text-[18px]">close</span>Neka</button>
-              <button type="button" data-user-open="${u.id}" class="inline-flex items-center px-3 py-2 rounded-xl text-primary-container hover:underline font-label-md text-label-md">Visa konto</button>
+              <button type="button" data-user-open="${u.id}" class="inline-flex items-center px-3 py-2 rounded-xl text-primary-container  font-label-md text-label-md">Visa konto</button>
             </div>
           </div>`).join('')}</div>`
         : '<div class="bg-surface-card rounded-2xl shadow-sm px-space-lg py-space-md flex items-center gap-2 font-body-regular text-[14px] text-text-tertiary"><span class="material-symbols-outlined text-[18px] text-positive-spruce">check_circle</span>Inga lärare väntar på granskning.</div>'}
@@ -491,7 +491,7 @@ function initSchools(root) {
     </div>`;
   const bar = pct => `<div class="h-1.5 bg-border-subtle rounded-full overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width:${pct}%"></div></div>`;
   const crumbs = parts => `<nav class="flex flex-wrap items-center gap-1 font-label-md text-label-md text-text-secondary mb-space-md">${parts.map((p, i) => i < parts.length - 1
-    ? `<button type="button" data-crumb="${i}" class="hover:text-primary-deep hover:underline">${esc(p)}</button><span class="material-symbols-outlined text-[16px] text-text-tertiary">chevron_right</span>`
+    ? `<button type="button" data-crumb="${i}" class="hover:text-primary-deep ">${esc(p)}</button><span class="material-symbols-outlined text-[16px] text-text-tertiary">chevron_right</span>`
     : `<span class="text-text-primary">${esc(p)}</span>`).join('')}</nav>`;
   const who = p => esc(p?.name || p?.email || '–');
 
@@ -731,7 +731,7 @@ function initDemoRequests(root) {
     const kchip = (k, label) => `<button type="button" data-k="${k}" class="px-3 py-1.5 rounded-xl font-label-md text-[12px] transition-colors ${state.kind === k ? 'bg-primary-container text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-70">${nk(k)}</span></button>`;
     const chip = (k, label) => `<button type="button" data-f="${k}" class="px-3 py-1.5 rounded-full font-label-md text-[12px] transition-colors ${state.filter === k ? 'bg-text-primary text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-60">${n(k)}</span></button>`;
     root.innerHTML = `
-      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Lärare som har fyllt i formuläret på <a class="text-primary-container font-semibold hover:underline" href="demo.html" target="_blank" rel="noopener">Begär demo</a> och skolor som har fyllt i <a class="text-primary-container font-semibold hover:underline" href="demo-gymnasiet.html" target="_blank" rel="noopener">Demo för gymnasiet</a>. Förfrågningarna tas bort automatiskt efter 12 månader.</p>
+      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Lärare som har fyllt i formuläret på <a class="text-primary-container font-semibold " href="demo.html" target="_blank" rel="noopener">Begär demo</a> och skolor som har fyllt i <a class="text-primary-container font-semibold " href="demo-gymnasiet.html" target="_blank" rel="noopener">Demo för gymnasiet</a>. Förfrågningarna tas bort automatiskt efter 12 månader.</p>
       <div class="flex flex-wrap gap-2 mb-3">${kchip('alla', 'Alla')}${kchip('larare', 'Lärare')}${kchip('skola', 'Gymnasiet')}</div>
       <div class="flex flex-wrap gap-2 mb-space-lg">${chip('alla', 'Alla')}${chip('ny', 'Nya')}${chip('kontaktad', 'Kontaktade')}${chip('klar', 'Klara')}</div>
       ${rows.length ? `<div class="flex flex-col gap-3">${rows.map(r => {
@@ -747,7 +747,7 @@ function initDemoRequests(root) {
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold bg-bg-root text-text-secondary border border-border-subtle"><span class="material-symbols-outlined text-[14px]">${KIND[kindOf(r)][1]}</span>${KIND[kindOf(r)][0]}</span>
               </div>
               <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.city ? `, ${esc(r.city)}` : ''}${r.role ? ` · ${esc(r.role)}` : ''}</p>
-              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold hover:underline" href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? ` · <a class="text-text-primary hover:underline" href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
+              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold " href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? ` · <a class="text-text-primary " href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
             </div>
             <p class="font-caption-micro text-caption-micro text-text-tertiary shrink-0">${fmtDateTime(r.created_at)}</p>
           </div>
@@ -974,7 +974,7 @@ function initMail(root) {
       const clickable = done;
       return `<li class="flex items-center gap-2">
         ${i ? '<span class="material-symbols-outlined text-[18px] text-text-tertiary">chevron_right</span>' : ''}
-        <${clickable ? `button type="button" data-goto="${n}"` : 'span'} class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-label-md text-label-md ${active ? 'bg-text-primary text-on-primary' : done ? 'bg-primary-tint text-primary-deep hover:underline' : 'bg-surface-card border border-border-subtle text-text-tertiary'}">
+        <${clickable ? `button type="button" data-goto="${n}"` : 'span'} class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-label-md text-label-md ${active ? 'bg-text-primary text-on-primary' : done ? 'bg-primary-tint text-primary-deep ' : 'bg-surface-card border border-border-subtle text-text-tertiary'}">
           <span style="width:20px;height:20px" class="rounded-full flex items-center justify-center text-[12px] ${active ? 'bg-surface-card text-text-primary' : done ? 'bg-primary-container text-on-primary' : 'bg-surface-subdued'}">${done ? '<span class="material-symbols-outlined text-[14px]">check</span>' : n}</span>${label}
         </${clickable ? 'button' : 'span'}>
       </li>`;
@@ -1106,7 +1106,7 @@ function initMail(root) {
             <td class="py-3 pr-4"><p class="font-label-md text-[14px] text-text-primary">${esc(u.name || '–')}</p><p class="font-caption-micro text-caption-micro text-text-tertiary">${esc(u.email)}</p></td>
             ${state.aud === 'teacher' ? `<td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary">${esc((state.classesByTeacher.get(u.id) || []).join(', ') || '–')}</td>` : ''}
             <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${ago(u.last_sign_in_at)}</td>
-            <td class="py-3 text-right"><button type="button" data-preview-user="${u.id}" class="inline-flex items-center gap-1 font-label-md text-[13px] ${state.previewId === u.id ? 'text-text-primary' : 'text-primary-container hover:underline'}"><span class="material-symbols-outlined text-[18px]">visibility</span>${state.previewId === u.id ? 'Visas' : 'Förhandsvisa'}</button></td>
+            <td class="py-3 text-right"><button type="button" data-preview-user="${u.id}" class="inline-flex items-center gap-1 font-label-md text-[13px] ${state.previewId === u.id ? 'text-text-primary' : 'text-primary-container '}"><span class="material-symbols-outlined text-[18px]">visibility</span>${state.previewId === u.id ? 'Visas' : 'Förhandsvisa'}</button></td>
           </tr>`).join('')}</tbody>
       </table></div>`;
     return `
@@ -1137,7 +1137,7 @@ function initMail(root) {
     const body = state.step === 1 ? step1() : state.step === 2 ? step2() : step3();
     root.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">${stepper()}
-        <button type="button" data-old class="font-label-md text-[13px] text-text-tertiary hover:text-text-primary hover:underline mb-space-lg">Gamla vyn</button>
+        <button type="button" data-old class="font-label-md text-[13px] text-text-tertiary hover:text-text-primary  mb-space-lg">Gamla vyn</button>
       </div>
       ${notice}${body}`;
   }
@@ -1172,7 +1172,7 @@ function initMail(root) {
       initMailV1(fresh);
       const back = document.createElement('div');
       back.className = 'flex justify-end mb-space-md';
-      back.innerHTML = '<button type="button" class="font-label-md text-[13px] text-primary-container hover:underline">Till nya vyn</button>';
+      back.innerHTML = '<button type="button" class="font-label-md text-[13px] text-primary-container ">Till nya vyn</button>';
       back.firstChild.addEventListener('click', () => {
         const again = document.createElement('div');
         fresh.parentNode.replaceChild(again, fresh);
@@ -1372,7 +1372,7 @@ function initMailV1(root) {
               <td class="py-3 pr-4"><p class="font-label-md text-[14px] text-text-primary">${esc(u.name || '–')}</p><p class="font-caption-micro text-caption-micro text-text-tertiary">${esc(u.email)}</p></td>
               ${state.kind === 'teacher' ? `<td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary">${esc((state.classesByTeacher.get(u.id) || []).join(', ') || '–')}</td>` : ''}
               <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${ago(u.last_sign_in_at)}</td>
-              <td class="py-3 text-right"><button type="button" data-preview-user="${u.id}" class="inline-flex items-center gap-1 font-label-md text-[13px] ${state.previewId === u.id ? 'text-text-primary' : 'text-primary-container hover:underline'}"><span class="material-symbols-outlined text-[18px]">visibility</span>${state.previewId === u.id ? 'Visas' : 'Förhandsvisa'}</button></td>
+              <td class="py-3 text-right"><button type="button" data-preview-user="${u.id}" class="inline-flex items-center gap-1 font-label-md text-[13px] ${state.previewId === u.id ? 'text-text-primary' : 'text-primary-container '}"><span class="material-symbols-outlined text-[18px]">visibility</span>${state.previewId === u.id ? 'Visas' : 'Förhandsvisa'}</button></td>
             </tr>`).join('')}</tbody>
         </table></div>`
         : `<p class="font-body-regular text-[14px] text-text-secondary">Inga ${kindLabel.toLowerCase()} har varit borta i ${MAIL_INACTIVE_DAYS} dagar just nu.</p>`;
@@ -1607,7 +1607,7 @@ function initVolunteerApplications(root) {
     const n = k => state.rows.filter(r => k === 'alla' || r.status === k).length;
     const chip = (k, label) => `<button type="button" data-f="${k}" class="px-3 py-1.5 rounded-full font-label-md text-[12px] transition-colors ${state.filter === k ? 'bg-text-primary text-on-primary' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${label} <span class="opacity-60">${n(k)}</span></button>`;
     root.innerHTML = `
-      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Unga som har fyllt i intresseanmälan på <a class="text-primary-container font-semibold hover:underline" href="engagera-dig.html#anmalan" target="_blank" rel="noopener">Engagera dig</a>. Anmälningarna tas bort automatiskt efter 12 månader.</p>
+      <p class="font-body-regular text-body-regular text-text-secondary mb-space-md">Unga som har fyllt i intresseanmälan på <a class="text-primary-container font-semibold " href="engagera-dig.html#anmalan" target="_blank" rel="noopener">Engagera dig</a>. Anmälningarna tas bort automatiskt efter 12 månader.</p>
       <div class="flex flex-wrap items-center gap-2 mb-space-lg">${chip('alla', 'Alla')}${chip('ny', 'Nya')}${chip('kontaktad', 'Kontaktade')}${chip('klar', 'Klara')}
         <label class="sr-only" for="vol-area">Område</label>
         <select id="vol-area" data-area style="margin-left:auto" class="px-3 py-2 rounded-xl border border-border-subtle bg-surface-card font-body-regular text-[14px]">
@@ -1626,7 +1626,7 @@ function initVolunteerApplications(root) {
                 <span class="font-body-regular text-[14px] text-text-secondary">${esc(String(r.age))} år</span>
                 <span class="px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold ${sc}">${sl}</span>
               </div>
-              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold hover:underline" href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a></p>
+              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold " href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a></p>
             </div>
             <p class="font-caption-micro text-caption-micro text-text-tertiary shrink-0">${fmtDateTime(r.created_at)}</p>
           </div>

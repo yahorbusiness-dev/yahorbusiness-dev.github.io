@@ -260,7 +260,7 @@ body[data-theme="ungekonom"] .card.join .arrow{background:#2563EB;color:#fff}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:20px 64px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .fact b{display:block;font-size:40px;line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
 .fact span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
-@media(max-width:639px){.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}}
+@media(max-width:639px){.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px}}
 
 /* CTA */
 .cta{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;padding:88px 32px;text-align:center;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}

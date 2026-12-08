@@ -23,7 +23,7 @@
 <button class="flex-1 py-2.5 rounded-lg font-label-md text-label-md transition-all" id="tab-register" type="button">Skapa konto</button>
 </div>
 
-<div class="hidden bg-primary-tint rounded-xl p-space-md mb-space-lg" id="signup-closed"><p class="font-label-md text-label-md text-primary-deep">Registreringen öppnar snart</p><p class="font-body-regular text-[13px] text-text-secondary mt-1">Vi lägger sista handen vid plattformen. Har du frågor? <a class="text-primary-container font-semibold hover:underline" href="kontakt.html">Kontakta oss</a>.</p></div>
+<div class="hidden bg-primary-tint rounded-xl p-space-md mb-space-lg" id="signup-closed"><p class="font-label-md text-label-md text-primary-deep">Registreringen öppnar snart</p><p class="font-body-regular text-[13px] text-text-secondary mt-1">Vi lägger sista handen vid plattformen. Har du frågor? <a class="text-primary-container font-semibold " href="kontakt.html">Kontakta oss</a>.</p></div>
 <form id="auth-form" class="flex flex-col gap-space-md">
 <div id="name-field" class="hidden flex-col gap-1.5">
 <label class="font-label-md text-label-md text-text-secondary" for="display-name">Namn</label>
@@ -38,7 +38,7 @@
 <input autocomplete="email" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-surface-subdued/50 font-body-regular text-body-regular focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="email" placeholder="namn@skola.se" required type="email"/>
 </div>
 <div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between gap-2"><label class="font-label-md text-label-md text-text-secondary" for="password">Lösenord</label><button class="font-label-md text-[13px] text-primary-container hover:underline" id="forgot-link" type="button">Glömt lösenord?</button></div>
+<div class="flex items-center justify-between gap-2"><label class="font-label-md text-label-md text-text-secondary" for="password">Lösenord</label><button class="font-label-md text-[13px] text-primary-container " id="forgot-link" type="button">Glömt lösenord?</button></div>
 <input autocomplete="current-password" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-surface-subdued/50 font-body-regular text-body-regular focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="password" placeholder="Ditt lösenord" required type="password"/>
 </div>
 
@@ -66,13 +66,13 @@
 </form>
 
 <p class="text-center font-caption-micro text-caption-micro text-text-tertiary mt-space-lg">
-Läs hur vi hanterar dina uppgifter i vår <a class="text-primary-container font-semibold hover:underline" href="integritetspolicy.html">integritetspolicy</a>.
+Läs hur vi hanterar dina uppgifter i vår <a class="text-primary-container font-semibold " href="integritetspolicy.html">integritetspolicy</a>.
 </p>
 </div>
 
 <p class="text-center mt-space-lg">
 <a class="font-label-md text-label-md text-text-secondary hover:text-text-primary transition-colors" href="for-larare.html">← Tillbaka till För lärare</a>
-<span class="block mt-2 font-caption-micro text-caption-micro text-text-tertiary">Är du elev? <a class="text-primary-container font-semibold hover:underline" href="auth.html">Logga in här</a></span>
+<span class="block mt-2 font-caption-micro text-caption-micro text-text-tertiary">Är du elev? <a class="text-primary-container font-semibold " href="auth.html">Logga in här</a></span>
 </p>
 </div>
 
@@ -131,7 +131,7 @@ const wrongAccountMessage = user => {
   const role = roleOf(user);
   return role === 'admin'
     ? 'Adminkonton kan inte logga in här.'
-    : 'Det här är ett elevkonto. <a class="font-semibold underline" href="auth.html">Logga in som elev →</a>';
+    : 'Det här är ett elevkonto. <a class="font-semibold " href="auth.html">Logga in som elev →</a>';
 };
 const HOME = 'larare.html';
 let mode = 'login'; // 'login' | 'register'

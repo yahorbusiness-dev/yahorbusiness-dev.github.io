@@ -114,7 +114,7 @@
 .faq .ans>div{padding:0 56px 26px 4px;color:var(--text-2);font-size:16px;line-height:1.65}
 .faq .ans p{margin:0}
 .faq .ans p+p{margin-top:12px}
-.faq .ans a{color:#004AC6;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.faq .ans a{color:#004AC6;font-weight:600;text-decoration:none}
 @media(max-width:639px){.faq .ans>div{padding-right:4px}}
 
 /* Kontakt */
@@ -165,7 +165,7 @@
 .pol-sec ul,.pol-sec ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
 .pol-sec li::marker{color:#2563EB;font-weight:700}
 .pol-sec strong{color:var(--text)}
-.pol-sec a{color:#004AC6;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pol-sec a{color:#004AC6;font-weight:600;text-decoration:none}
 #kort{background:linear-gradient(160deg,#EFF6FF,#fff 70%);box-shadow:inset 0 0 0 1px #DBE1FF}
 @media(max-width:639px){.pol-sec{padding:22px}}
 
@@ -191,7 +191,7 @@
 .err:empty{display:none}
 .consent{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:6px 0 4px;font-size:14px;color:var(--text-2);cursor:pointer}
 .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#2563EB}
-.consent a{color:#004AC6;font-weight:600;text-decoration:underline}
+.consent a{color:#004AC6;font-weight:600;text-decoration:none}
 .form-error{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FEE2E2;color:#991B1B;font-size:14px;font-weight:600}
 .demo-form .submit{width:100%;margin-top:20px}
 .demo-form .submit[disabled]{opacity:.7;cursor:wait}
@@ -229,4 +229,4 @@
 .qhint{margin:-4px 0 10px;color:var(--muted)}
 .demo-alt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:22px;color:var(--text-2)}
 .demo-alt .icon{font-size:18px;color:#004AC6}
-.demo-alt a{color:#004AC6;font-weight:600;text-decoration:underline}
+.demo-alt a{color:#004AC6;font-weight:600;text-decoration:none}
