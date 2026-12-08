@@ -1,4 +1,16 @@
 // Shared Supabase client + auth/data helpers for the UngEkonom platform pages.
+
+// Hälsningsfraser under "Hej, namn" på Översikt (elev) och Lärarvyn. En slumpas per sidvisning.
+const GREETING_LINES = {
+  elev: ['Kör hårt idag', 'Lycka till med dagens plugg', 'En lektion idag gör skillnad imorgon', 'Små steg ger stora resultat', 'Dags att ta koll på pengarna', 'Fortsätt där du slutade', 'Bra att se dig igen', 'Varje quiz gör dig lite vassare', 'Ditt framtida jag tackar dig'],
+  larare: ['Hoppas klassen har en bra dag', 'Här ser du hur klassen ligger till', 'Bra att se dig igen', 'Lycka till med dagens lektion', 'Dags att se vem som behöver stöd', 'Små steg varje vecka ger resultat', 'Tack för att du undervisar i privatekonomi', 'Kör hårt idag', 'En lektion i taget', 'Klassen är redo när du är'],
+};
+function greetingLine(kind, streak) {
+  const list = GREETING_LINES[kind].slice();
+  if (kind === 'elev' && streak > 0) list.push(`Du är inne på ${streak} dagars streak`);
+  return list[Math.floor(Math.random() * list.length)];
+}
+
 const SUPABASE_URL = 'https://psvjlxqdqcuhmafqorlv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_yuBvIFJ1sU3sfLpC0P3rmA_lNdgxITd';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -84,10 +96,10 @@ function showPrototypeGuide() {
   overlay.innerHTML = `
     <div class="bg-surface-card rounded-2xl shadow-lg w-full p-space-lg md:p-space-xl" style="max-width:480px;max-height:calc(100vh - 32px);overflow:auto">
       <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-primary-deep text-[11px] font-semibold uppercase tracking-wide">Prototyp</span>
-      <h2 class="font-headline-2 text-headline-2 text-text-primary mt-3" id="prototype-guide-title">Välkommen till UngEkonom! 👋</h2>
+      <h2 class="font-headline-2 text-headline-2 text-text-primary mt-3" id="prototype-guide-title">Välkommen till UngEkonom!</h2>
       <p class="font-body-regular text-body-regular text-text-secondary mt-1">Tack för att du testar vår första prototyp. Så här hjälper du oss mest:</p>
       <ol class="flex flex-col gap-4 mt-space-lg">
-        ${item(1, 'Gör de fem lektionerna', 'En per ämne. Du behöver nästan alla rätt på quizet för att klara en lektion.')}
+        ${item(1, 'Gör de 5 lektionerna', 'En per ämne. Du behöver nästan alla rätt på quizet för att klara en lektion.')}
         ${item(2, 'Testa aktiesimulatorn', 'Den finns i sista steget av lektionen om aktier – köp en aktie med låtsaspengar.')}
         ${item(3, 'Säg vad du tycker', FEEDBACK_URL ? 'Klicka på "Ge feedback" uppe i menyn när du vill – allt hjälper, även små saker.' : 'Berätta för oss vad som var bra, krångligt eller otydligt – allt hjälper, även små saker.')}
       </ol>
@@ -297,8 +309,8 @@ function renderAccountMenu(user, profile, role) {
           <span class="material-symbols-outlined text-[18px]">logout</span>Logga ut
         </button>
         <div class="mt-space-md pt-space-md border-t border-border-subtle flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <a href="integritetspolicy.html" target="_blank" rel="noopener" class="font-label-md text-[13px] text-text-secondary hover:text-text-primary hover:underline">Integritetspolicy</a>
-          <button type="button" data-settings-delete aria-expanded="false" class="inline-flex items-center gap-1 font-label-md text-[13px] text-text-tertiary hover:text-critical-danger hover:underline"><span class="material-symbols-outlined text-[16px]">delete</span>Radera konto</button>
+          <a href="integritetspolicy.html" target="_blank" rel="noopener" class="font-label-md text-[13px] text-text-secondary hover:text-text-primary ">Integritetspolicy</a>
+          <button type="button" data-settings-delete aria-expanded="false" class="inline-flex items-center gap-1 font-label-md text-[13px] text-text-tertiary hover:text-critical-danger "><span class="material-symbols-outlined text-[16px]">delete</span>Radera konto</button>
         </div>
         <div data-delete-panel hidden class="mt-space-md"></div>
       </div>`;
@@ -551,7 +563,8 @@ async function renderDashboard(data) {
   root.innerHTML = `
     <div class="mb-space-xl">
       <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Översikt</span>
-      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">${greeting}, ${profile.display_name} 👋</h1>
+      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">${greeting}, ${profile.display_name}</h1>
+      <p class="font-body-medium text-body-medium text-text-secondary mt-1">${escapeHtml(greetingLine('elev', profile.streak_days))}</p>
     </div>
     ${classSectionHtml(data, statusOf)}
     ${continueCard}
@@ -562,7 +575,7 @@ async function renderDashboard(data) {
     <div class="mt-12">
       <div class="flex items-end justify-between mb-space-md">
         <h2 class="font-headline-2 text-headline-2 text-text-primary">Ämnen</h2>
-        <a href="kurser.html" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:underline">Alla kurser<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        <a href="kurser.html" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container ">Alla kurser<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${subjects}</div>
     </div>`;
@@ -688,7 +701,7 @@ async function initLessonPage(ctx) {
   const root = document.getElementById('lesson-root');
   const lessonId = new URLSearchParams(location.search).get('id');
   if (!lessonId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary underline" href="kurser.html">Gå till kurser →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary " href="kurser.html">Gå till kurser →</a></p>';
     return;
   }
 
@@ -1284,7 +1297,7 @@ function initJourneyPage(ctx) {
           <span class="font-label-md text-label-md text-text-primary">${lesson.title}</span>
         </div>
         <span class="font-caption-micro text-caption-micro text-text-tertiary">Quiz: ${p.quiz_score ?? '–'}%</span>
-      </a>`).join('')}</div>` : `<p class="font-body-regular text-body-regular text-text-secondary">Du har inte slutfört någon lektion än. <a class="text-primary underline" href="kurser.html">Börja här →</a></p>`}
+      </a>`).join('')}</div>` : `<p class="font-body-regular text-body-regular text-text-secondary">Du har inte slutfört någon lektion än. <a class="text-primary " href="kurser.html">Börja här →</a></p>`}
   `;
 }
 
@@ -1313,12 +1326,12 @@ function computeBadges(ctx, readCount) {
   const halfGoal = Math.max(1, Math.ceil(totalLessons / 2));
 
   return [
-    { icon: '🎯', bg: 'bg-indigo-50', color: 'text-indigo-600', title: 'Första lektionen', desc: 'Slutförde din första lektion och tog första steget mot ekonomisk koll.', unlocked: completed.length >= 1, progressText: `${Math.min(completed.length, 1)} / 1 lektion` },
-    { icon: '🏆', bg: 'bg-amber-50', color: 'text-amber-600', title: 'Perfekt poäng', desc: 'Fick 100% rätt på ett quiz utan ledtrådar.', unlocked: perfect, progressText: perfect ? null : 'Klara ett quiz med 100%' },
-    { icon: '⚡', bg: 'bg-blue-50', color: 'text-blue-600', title: 'Kunskapstörst', desc: 'Läste minst 5 artiklar om sparande, fonder och privatekonomi.', unlocked: readCount >= 5, progressText: `${Math.min(readCount, 5)} / 5 artiklar` },
-    { icon: '🔥', bg: 'bg-[#FEF3C7]', color: 'text-[#D97706]', title: 'Vecko-streak', desc: 'Höll igång en aktiv streak i 7 dagar.', unlocked: (profile.best_streak_days || 0) >= 7, progressText: `${Math.min(profile.best_streak_days || 0, 7)} / 7 dagar` },
-    { icon: '📈', bg: 'bg-emerald-50', color: 'text-emerald-600', title: 'Halvvägs', desc: 'Slutförde minst hälften av alla lektioner på UngEkonom.', unlocked: completed.length >= halfGoal, progressText: `${Math.min(completed.length, halfGoal)} / ${halfGoal} lektioner` },
-    { icon: '👑', bg: 'bg-primary-tint', color: 'text-primary-deep', title: 'Ämnesmästare', desc: mastered ? `Klarade alla lektioner inom ${CATEGORY_META[mastered[0]].label}.` : 'Klara alla lektioner inom ett ämne.', unlocked: !!mastered, progressText: mastered ? null : 'Slutför alla lektioner i ett ämne' },
+    { icon: 'target', bg: 'bg-indigo-50', color: 'text-indigo-600', title: 'Första lektionen', desc: 'Slutförde din första lektion och tog första steget mot ekonomisk koll.', unlocked: completed.length >= 1, progressText: `${Math.min(completed.length, 1)} / 1 lektion` },
+    { icon: 'trophy', bg: 'bg-amber-50', color: 'text-amber-600', title: 'Perfekt poäng', desc: 'Fick 100% rätt på ett quiz utan ledtrådar.', unlocked: perfect, progressText: perfect ? null : 'Klara ett quiz med 100%' },
+    { icon: 'bolt', bg: 'bg-blue-50', color: 'text-blue-600', title: 'Kunskapstörst', desc: 'Läste minst 5 artiklar om sparande, fonder och privatekonomi.', unlocked: readCount >= 5, progressText: `${Math.min(readCount, 5)} / 5 artiklar` },
+    { icon: 'local_fire_department', bg: 'bg-[#FEF3C7]', color: 'text-[#D97706]', title: 'Vecko-streak', desc: 'Höll igång en aktiv streak i 7 dagar.', unlocked: (profile.best_streak_days || 0) >= 7, progressText: `${Math.min(profile.best_streak_days || 0, 7)} / 7 dagar` },
+    { icon: 'trending_up', bg: 'bg-emerald-50', color: 'text-emerald-600', title: 'Halvvägs', desc: 'Slutförde minst hälften av alla lektioner på UngEkonom.', unlocked: completed.length >= halfGoal, progressText: `${Math.min(completed.length, halfGoal)} / ${halfGoal} lektioner` },
+    { icon: 'workspace_premium', bg: 'bg-primary-tint', color: 'text-primary-deep', title: 'Ämnesmästare', desc: mastered ? `Klarade alla lektioner inom ${CATEGORY_META[mastered[0]].label}.` : 'Klara alla lektioner inom ett ämne.', unlocked: !!mastered, progressText: mastered ? null : 'Slutför alla lektioner i ett ämne' },
   ];
 }
 
@@ -1408,7 +1421,7 @@ async function initProfilePage(ctx) {
   const badgesHtml = badges.map(b => `
     <div class="relative bg-surface-card rounded-2xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all ${b.unlocked ? '' : 'opacity-70'}">
       <div class="flex items-start gap-space-md">
-        <div class="w-12 h-12 rounded-2xl ${b.unlocked ? b.bg : 'bg-surface-subdued'} ${b.unlocked ? b.color : 'text-text-tertiary'} flex items-center justify-center text-2xl shadow-sm shrink-0">${b.unlocked ? b.icon : '🔒'}</div>
+        <div class="w-12 h-12 rounded-2xl ${b.unlocked ? b.bg : 'bg-surface-subdued'} ${b.unlocked ? b.color : 'text-text-tertiary'} flex items-center justify-center shadow-sm shrink-0"><span class="material-symbols-outlined text-[26px]" aria-hidden="true">${b.unlocked ? b.icon : 'lock'}</span></div>
         <div class="flex flex-col">
           <h3 class="font-headline-3 text-headline-3 text-text-primary">${b.title}</h3>
           <p class="font-body-regular text-body-regular text-text-secondary text-sm mt-0.5">${b.desc}</p>
@@ -1472,9 +1485,9 @@ async function initProfilePage(ctx) {
       </div>
       <div class="mt-4 pt-3 flex items-center justify-between font-caption-micro text-caption-micro text-text-tertiary">
         <span>${x.article.read_minutes} min lästid</span>
-        <a class="font-label-md text-label-md text-primary-container hover:underline" href="utkast/plattform-v1/artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
+        <a class="font-label-md text-label-md text-primary-container " href="utkast/plattform-v1/artikel.html?id=${encodeURIComponent(x.article.id)}">Läs artikel →</a>
       </div>
-    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary underline" href="utkast/plattform-v1/artiklar.html">Bläddra bland artiklar →</a></p>`;
+    </div>`).join('') : `<p class="font-body-regular text-body-regular text-text-secondary col-span-full">Inga sparade artiklar än. <a class="text-primary " href="utkast/plattform-v1/artiklar.html">Bläddra bland artiklar →</a></p>`;
 
   root.innerHTML = `
     <section class="relative bg-surface-card rounded-2xl shadow-sm p-space-xl mb-space-lg overflow-hidden">
@@ -1563,7 +1576,7 @@ async function initProfilePage(ctx) {
         <div>
           <div class="flex items-baseline gap-space-xs"><span class="font-display-xl text-display-xl text-text-primary tracking-tight">${profile.streak_days}</span><span class="font-label-md text-label-md text-text-secondary">dagar</span></div>
           <div class="mt-2 flex items-center justify-between font-caption-micro text-caption-micro text-text-tertiary">
-            <span>Personbästa: ${profile.best_streak_days || profile.streak_days} dagar</span><span class="text-[#D97706] font-semibold">${profile.streak_days > 0 ? 'Aktiv idag 🔥' : 'Ingen streak'}</span>
+            <span>Personbästa: ${profile.best_streak_days || profile.streak_days} dagar</span><span class="text-[#D97706] font-semibold">${profile.streak_days > 0 ? 'Aktiv idag' : 'Ingen streak'}</span>
           </div>
           <div class="w-full h-1.5 bg-surface-subdued rounded-full mt-2 overflow-hidden"><div class="h-full bg-[#D97706] rounded-full" style="width:${profile.best_streak_days ? Math.round((profile.streak_days / profile.best_streak_days) * 100) : 0}%"></div></div>
         </div>
@@ -1643,7 +1656,7 @@ async function initProfilePage(ctx) {
           </div>
           <div class="pt-2 flex items-center justify-between">
             <span class="text-caption-micro font-caption-micro text-text-tertiary">Medlem sedan ${swedishMonthYear(profile.created_at)}</span>
-            <button id="signout-btn" class="font-label-md text-label-md text-critical-danger hover:underline" type="button">Logga ut</button>
+            <button id="signout-btn" class="font-label-md text-label-md text-critical-danger " type="button">Logga ut</button>
           </div>
         </div>
       </div>
@@ -1740,7 +1753,7 @@ async function initArticleReaderPage(ctx) {
   const root = document.getElementById('article-root');
   const articleId = new URLSearchParams(location.search).get('id');
   if (!articleId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary underline" href="utkast/plattform-v1/artiklar.html">Till artiklar →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen artikel vald. <a class="text-primary " href="utkast/plattform-v1/artiklar.html">Till artiklar →</a></p>';
     return;
   }
   const { data: article, error } = await sb.from('articles').select('*').eq('id', articleId).single();
@@ -1977,7 +1990,7 @@ function renderTeacherDemo(ctx, root) {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
           <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Exempel</span>
-          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName} 👋</h1>
+          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName}</h1>
           <p class="font-body-regular text-body-regular text-text-secondary mt-1">${cls.name} · ${cls.course} · ${n} elever</p>
         </div>
         <div class="flex gap-2">${DEMO_CLASSES.map(c => `<button type="button" data-class="${c.id}" class="px-4 py-2 rounded-xl font-label-md text-label-md transition-colors ${c.id === state.classId ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${c.name}</button>`).join('')}</div>
@@ -2376,7 +2389,8 @@ async function initTeacherPage(ctx) {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
           <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Lärarvy</span>
-          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName} 👋</h1>
+          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName}</h1>
+          <p class="font-body-medium text-body-medium text-text-secondary mt-1">${escapeHtml(greetingLine('larare'))}</p>
           ${schoolLine ? `<p class="font-body-regular text-body-regular text-text-secondary mt-1">${schoolLine}</p>` : ''}
         </div>
         <button type="button" data-show-demo class="${btnGhost} self-start md:self-auto"><span class="material-symbols-outlined text-[18px]">visibility</span>Visa exempel</button>
@@ -2519,10 +2533,10 @@ function initPlanningPage() {
     <div class="mt-12 relative overflow-hidden bg-primary-container rounded-3xl px-space-xl py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
       <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
       <div class="relative">
-        <h2 class="font-headline-1 text-headline-1 text-on-primary tracking-tight">Vill du ha oss i klassrummet?</h2>
-        <p class="font-body-medium text-body-medium text-primary-fixed mt-1">Vi håller en kostnadsfri gästföreläsning anpassad efter din klass.</p>
+        <h2 class="font-headline-1 text-headline-1 text-on-primary tracking-tight">Vill du testa med fler klasser?</h2>
+        <p class="font-body-medium text-body-medium text-primary-fixed mt-1">Begär en demo så visar vi lektionspaketet och lärarvyn.</p>
       </div>
-      <a href="mailto:hej@ungekonom.se?subject=Bokning%20av%20f%C3%B6rel%C3%A4sning" class="relative inline-flex items-center justify-center gap-1.5 shrink-0 bg-surface-card hover:bg-primary-tint text-primary-deep font-label-md text-label-md px-space-lg py-3 rounded-xl transition-all shadow-sm"><span class="material-symbols-outlined text-[18px]">event_available</span>Boka en föreläsning</a>
+      <a href="demo.html" class="relative inline-flex items-center justify-center gap-1.5 shrink-0 bg-surface-card hover:bg-primary-tint text-primary-deep font-label-md text-label-md px-space-lg py-3 rounded-xl transition-all shadow-sm"><span class="material-symbols-outlined text-[18px]">co_present</span>Begär demo för lärare</a>
     </div>`;
 
   const cal = root.querySelector('#calendar');
