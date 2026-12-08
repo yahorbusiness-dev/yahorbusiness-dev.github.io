@@ -250,7 +250,6 @@ def page(t):
   <section class="section" id="partners" aria-labelledby="part-title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-reveal><span class="dot"></span>Vilka står bakom</p>
         <h2 class="h2 split" id="part-title">Byggt tillsammans med skolor och partners</h2>
         <p class="lead" data-reveal>UngEkonom är oberoende. Samarbeten påverkar aldrig innehållet.</p>
       </div>
