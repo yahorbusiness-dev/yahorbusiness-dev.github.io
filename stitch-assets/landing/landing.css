@@ -485,3 +485,10 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .card.join.join-wide .arrow{grid-row:span 2}
 .advisor-soon h3{color:var(--text-2)}
 #hero-title{font-size:clamp(36px,4.6vw,62px);line-height:1.04;margin-top:0}
+/* Penselstreck under "på ett ställe" i heron, dras fram från vänster när rubriken visas */
+.brush{position:relative;display:inline-block;white-space:nowrap}
+.brush-stroke{position:absolute;left:-.04em;bottom:-.24em;width:calc(100% + .08em);height:.3em;overflow:visible;pointer-events:none;transform:scaleX(0);transform-origin:left center;transition:transform .9s var(--ease) .8s}
+.brush-stroke path{fill:#2563EB}
+.brush-stroke .b2{opacity:.35}
+.split.in .brush-stroke{transform:none}
+@media (prefers-reduced-motion:reduce){.brush-stroke{transition:none;transform:none}}
