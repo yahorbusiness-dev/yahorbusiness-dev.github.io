@@ -226,6 +226,19 @@
       setTimeout(() => requestAnimationFrame(run), 700);
     }, { once: true });
     ['pointerdown', 'keydown'].forEach(ev => r.addEventListener(ev, () => { ba.dataset.touched = '1'; }));
+    // Släpper man på första halvan stängs kortet, på andra halvan öppnas det helt
+    let anim = 0;
+    const glide = to => {
+      cancelAnimationFrame(anim); const from = +r.value;
+      if (reduce || from === to) { r.value = to; set(to); return; }
+      let t0; const step = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 420), e = 1 - (1 - k) ** 3, v = from + (to - from) * e;
+        r.value = Math.round(v); set(v); if (k < 1) anim = requestAnimationFrame(step); };
+      anim = requestAnimationFrame(step);
+    };
+    let dragging = false;
+    r.addEventListener('pointerdown', () => { dragging = true; cancelAnimationFrame(anim); });
+    const release = () => { if (!dragging) return; dragging = false; glide(+r.value < 50 ? 0 : 100); };
+    ['pointerup', 'pointercancel', 'touchend', 'change'].forEach(ev => r.addEventListener(ev, release));
   });
 
   // ---------- Plattformen: elev / lärare ----------
