@@ -435,8 +435,7 @@ function initShell(me) {
   let current = tabs.some(t => '#' + t.key === location.hash) ? location.hash.slice(1) : 'konton';
   root.innerHTML = `
     <div class="mb-space-lg">
-      <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Admin</span>
-      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Adminpanel</h1>
+      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Adminpanel</h1>
       <p class="font-body-regular text-body-regular text-text-secondary mt-1">Hantera konton, skolor, klasser, lektionspaket, mejl och anmälningar.</p>
     </div>
     <div class="flex gap-1 border-b border-border-subtle mb-space-xl overflow-x-auto" role="tablist" data-tabs></div>
@@ -1071,7 +1070,7 @@ function initMail(root) {
           </div>
         </form>
         <div class="flex flex-col gap-2 min-w-0">
-          <span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Förhandsvisning</span>
+          <span class="font-label-md text-label-md text-text-secondary">Förhandsvisning</span>
           <div data-preview>${previewHtml()}</div>
         </div>
       </div>
@@ -1117,7 +1116,7 @@ function initMail(root) {
           ${table}
         </section>
         <div class="flex flex-col gap-2 min-w-0">
-          <span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Förhandsvisning</span>
+          <span class="font-label-md text-label-md text-text-secondary">Förhandsvisning</span>
           <div data-preview>${previewHtml()}</div>
         </div>
       </div>
@@ -1263,7 +1262,7 @@ function initMailV1(root) {
       <form class="${card} p-space-lg md:p-space-xl flex flex-col gap-space-md" data-editor novalidate></form>
       <div class="flex flex-col gap-space-lg min-w-0">
         <div class="flex flex-col gap-2">
-          <span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Förhandsvisning</span>
+          <span class="font-label-md text-label-md text-text-secondary">Förhandsvisning</span>
           <div data-preview></div>
         </div>
       </div>
