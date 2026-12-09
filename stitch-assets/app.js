@@ -309,8 +309,8 @@ function renderAccountMenu(user, profile, role) {
           <span class="material-symbols-outlined text-[18px]">logout</span>Logga ut
         </button>
         <div class="mt-space-md pt-space-md border-t border-border-subtle flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <a href="integritetspolicy.html" target="_blank" rel="noopener" class="font-label-md text-[13px] text-text-secondary hover:text-text-primary ">Integritetspolicy</a>
-          <button type="button" data-settings-delete aria-expanded="false" class="inline-flex items-center gap-1 font-label-md text-[13px] text-text-tertiary hover:text-critical-danger "><span class="material-symbols-outlined text-[16px]">delete</span>Radera konto</button>
+          <a href="integritetspolicy.html" target="_blank" rel="noopener" class="font-label-md text-[13px] text-text-secondary hover:text-text-primary">Integritetspolicy</a>
+          <button type="button" data-settings-delete aria-expanded="false" class="inline-flex items-center gap-1 font-label-md text-[13px] text-text-tertiary hover:text-critical-danger"><span class="material-symbols-outlined text-[16px]">delete</span>Radera konto</button>
         </div>
         <div data-delete-panel hidden class="mt-space-md"></div>
       </div>`;
@@ -482,7 +482,7 @@ async function renderDashboard(data) {
       <div class="relative overflow-hidden bg-primary-container rounded-3xl p-space-xl md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
         <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
         <div class="relative flex flex-col gap-2 max-w-xl">
-          <span class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'} · ${meta.label}</span>
+          <span class="font-label-md text-label-md text-primary-fixed">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'} · ${meta.label}</span>
           <h2 class="font-headline-1 text-headline-1 text-on-primary tracking-tight">${nextUp.title}</h2>
           <p class="font-body-regular text-body-regular text-primary-fixed">${nextUp.description || ''}</p>
           <span class="inline-flex items-center gap-1 font-caption-micro text-caption-micro text-primary-fixed"><span class="material-symbols-outlined text-[15px]">schedule</span>~${nextUp.estimated_minutes} min · ${nextUp.xp_reward} XP</span>
@@ -562,8 +562,7 @@ async function renderDashboard(data) {
 
   root.innerHTML = `
     <div class="mb-space-xl">
-      <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Översikt</span>
-      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">${greeting}, ${profile.display_name}</h1>
+      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">${greeting}, ${profile.display_name}</h1>
       <p class="font-body-medium text-body-medium text-text-secondary mt-1">${escapeHtml(greetingLine('elev', profile.streak_days))}</p>
     </div>
     ${classSectionHtml(data, statusOf)}
@@ -575,7 +574,7 @@ async function renderDashboard(data) {
     <div class="mt-12">
       <div class="flex items-end justify-between mb-space-md">
         <h2 class="font-headline-2 text-headline-2 text-text-primary">Ämnen</h2>
-        <a href="kurser.html" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container ">Alla kurser<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+        <a href="kurser.html" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container">Alla kurser<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${subjects}</div>
     </div>`;
@@ -620,7 +619,7 @@ function classSectionHtml(data, statusOf) {
         <a href="lektion.html?id=${encodeURIComponent(l.id)}" class="flex items-center gap-space-md px-space-md py-3 rounded-xl hover:bg-surface-subdued transition-colors group">
           <span class="material-symbols-outlined text-[22px] ${color}">${icon}</span>
           <span class="flex-1 min-w-0">
-            <span class="block font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Lektion ${i + 1}</span>
+            <span class="block font-caption-micro text-caption-micro text-text-tertiary">Lektion ${i + 1}</span>
             <span class="block font-label-md text-[14px] text-text-primary truncate group-hover:text-primary-deep">${escapeHtml(l.title)}</span>
           </span>
           <span class="font-caption-micro text-caption-micro text-text-tertiary whitespace-nowrap">${st === 'completed' ? 'Klar' : st === 'in_progress' ? 'Påbörjad' : `~${l.estimated_minutes} min`}</span>
@@ -634,7 +633,7 @@ function classSectionHtml(data, statusOf) {
           <div class="flex items-center gap-space-md min-w-0">
             ${classLogoSvg(c.logo, 44)}
             <div class="min-w-0">
-              <p class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Din klass${c.school ? ` · ${escapeHtml(c.school)}` : ''}</p>
+              <p class="font-caption-micro text-caption-micro text-text-tertiary">Din klass${c.school ? ` · ${escapeHtml(c.school)}` : ''}</p>
               <h2 class="font-headline-3 text-headline-3 text-text-primary truncate">${escapeHtml(c.name)}</h2>
             </div>
           </div>
@@ -777,7 +776,7 @@ async function initLessonPage(ctx) {
           <div class="flex items-center gap-1.5 shrink-0">${dots}</div>
         </div>
         <div class="flex items-center justify-between mb-2">
-          <span class="font-caption-micro text-caption-micro text-primary uppercase tracking-wider">${label}</span>
+          <span class="font-caption-micro text-caption-micro text-primary">${label}</span>
           <span class="font-caption-micro text-caption-micro text-text-tertiary">${counter}</span>
         </div>
         <div class="w-full h-1.5 bg-surface-subdued rounded-full overflow-hidden">
@@ -1106,7 +1105,7 @@ async function initLessonPage(ctx) {
       </div>
       ${points.length ? `
       <div class="mt-space-xl bg-positive-wash rounded-2xl p-space-lg">
-        <p class="font-label-md text-label-md text-positive-spruce uppercase tracking-wider mb-2">Det här kan du nu</p>
+        <p class="font-label-md text-label-md text-positive-spruce mb-2">Det här kan du nu</p>
         <ul class="flex flex-col gap-1.5">
           ${points.map(p => `<li class="flex items-start gap-2 font-body-regular text-body-regular text-text-primary"><span class="material-symbols-outlined text-[20px] text-positive-spruce">check_circle</span>${p}</li>`).join('')}
         </ul>
@@ -1227,8 +1226,7 @@ function initCoursesPage(ctx) {
   root.innerHTML = `
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
       <div>
-        <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Kurser</span>
-        <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Lär dig ekonomi</h1>
+        <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Lär dig ekonomi</h1>
         <p class="font-body-medium text-body-medium text-text-secondary mt-2 max-w-2xl">Första lektionen i varje ämne är öppen. Fler lektioner är under utveckling.</p>
       </div>
       <div class="flex items-center gap-2 bg-surface-card px-4 py-2.5 rounded-xl shadow-sm shrink-0">
@@ -1837,7 +1835,7 @@ function packageCardHtml(ctx) {
         <div class="flex items-start gap-space-md min-w-0">
           <div class="w-12 h-12 shrink-0 rounded-xl bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[26px]">menu_book</span></div>
           <div class="min-w-0">
-            <p class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Ditt lektionspaket</p>
+            <p class="font-caption-micro text-caption-micro text-text-tertiary">Ditt lektionspaket</p>
             <h2 class="font-headline-2 text-headline-2 text-text-primary">Test lektion</h2>
             <p class="font-body-regular text-[14px] text-text-secondary mt-1">En lektion för dig att hålla (PDF) och ${pl.length || 5} lektioner för eleverna, som de hittar på sin översikt när de gått med i klassen.</p>
           </div>
@@ -1946,7 +1944,7 @@ function renderTeacherDemo(ctx, root) {
         <div class="bg-surface-card rounded-2xl p-space-lg shadow-sm flex flex-col sm:flex-row sm:items-center gap-space-md">
           <div class="flex items-center gap-space-md sm:w-2/5 min-w-0">
             <div class="w-10 h-10 shrink-0 rounded-xl ${meta.iconBg} ${meta.iconColor} flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">${meta.icon}</span></div>
-            <div class="min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">${meta.label}</p><p class="font-label-md text-[14px] text-text-primary truncate">${l.title}</p></div>
+            <div class="min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary">${meta.label}</p><p class="font-label-md text-[14px] text-text-primary truncate">${l.title}</p></div>
           </div>
           <div class="flex-1 flex flex-col gap-1.5">
             <div class="flex justify-between font-caption-micro text-caption-micro text-text-secondary"><span>${doneCount} av ${n} klara</span><span>${pct}%</span></div>
@@ -1989,9 +1987,8 @@ function renderTeacherDemo(ctx, root) {
     root.innerHTML = `
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
-          <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Exempel</span>
-          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName}</h1>
-          <p class="font-body-regular text-body-regular text-text-secondary mt-1">${cls.name} · ${cls.course} · ${n} elever</p>
+          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Hej, ${firstName}</h1>
+          <p class="font-body-regular text-body-regular text-text-secondary mt-1">Exempeldata · ${cls.name} · ${cls.course} · ${n} elever</p>
         </div>
         <div class="flex gap-2">${DEMO_CLASSES.map(c => `<button type="button" data-class="${c.id}" class="px-4 py-2 rounded-xl font-label-md text-label-md transition-colors ${c.id === state.classId ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${c.name}</button>`).join('')}</div>
       </div>
@@ -2270,7 +2267,7 @@ async function initTeacherPage(ctx) {
     const codeCard = `
       <div class="bg-primary-container rounded-3xl p-space-lg md:p-space-xl text-on-primary flex flex-col md:flex-row md:items-center justify-between gap-space-md">
         <div>
-          <p class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider">Klasskod · ${escapeHtml(cls.name)}</p>
+          <p class="font-label-md text-label-md text-primary-fixed">Klasskod · ${escapeHtml(cls.name)}</p>
           <p class="font-display-xl text-[40px] leading-tight tracking-widest mt-1 select-all" data-code>${escapeHtml(cls.join_code)}</p>
           <p class="font-body-regular text-[14px] text-primary-fixed mt-1 max-w-md">Eleverna skapar ett elevkonto, går till <strong class="text-on-primary">Översikt</strong> och skriver in koden under "Gå med i din klass".</p>
         </div>
@@ -2282,7 +2279,7 @@ async function initTeacherPage(ctx) {
       const pct = n ? Math.round(done / n * 100) : 0;
       return `
         <div class="bg-surface-card rounded-2xl p-space-md md:px-space-lg shadow-sm flex flex-col sm:flex-row sm:items-center gap-space-sm sm:gap-space-md">
-          <div class="sm:w-2/5 min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">Lektion ${j + 1}</p><p class="font-label-md text-[14px] text-text-primary truncate">${escapeHtml(l.title)}</p></div>
+          <div class="sm:w-2/5 min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary">Lektion ${j + 1}</p><p class="font-label-md text-[14px] text-text-primary truncate">${escapeHtml(l.title)}</p></div>
           <div class="flex-1 flex flex-col gap-1.5">
             <div class="flex justify-between font-caption-micro text-caption-micro text-text-secondary"><span>${done} av ${n} klara${started ? ` · ${started} påbörjade` : ''}</span><span>${pct}%</span></div>
             <div class="h-2 bg-border-subtle rounded-full overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width:${pct}%"></div></div>
@@ -2388,8 +2385,7 @@ async function initTeacherPage(ctx) {
     root.innerHTML = `
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
-          <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Lärarvy</span>
-          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Hej, ${firstName}</h1>
+          <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Hej, ${firstName}</h1>
           <p class="font-body-medium text-body-medium text-text-secondary mt-1">${escapeHtml(greetingLine('larare'))}</p>
           ${schoolLine ? `<p class="font-body-regular text-body-regular text-text-secondary mt-1">${schoolLine}</p>` : ''}
         </div>
@@ -2520,8 +2516,7 @@ function initPlanningPage() {
 
   root.innerHTML = `
     <div class="mb-space-xl">
-      <span class="font-label-md text-label-md text-primary-deep uppercase tracking-wider">Lärarvy · Planering</span>
-      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight mt-2">Planering</h1>
+      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Planering</h1>
       <p class="font-body-regular text-body-regular text-text-secondary mt-1">Planera terminen, hitta färdiga lektionsupplägg och boka en gästföreläsning.</p>
     </div>
     <div class="bg-surface-card rounded-3xl shadow-sm p-space-lg md:p-space-xl" id="calendar"></div>
