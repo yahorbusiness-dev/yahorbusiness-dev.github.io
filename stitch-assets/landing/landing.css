@@ -523,10 +523,8 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#2563EB;transition:opacity .25s}
 /* Linjen syns bara när kortet är på väg att öppnas, inte vid kanterna */
 .ba.start .ba-handle::before,.ba.full .ba-handle::before{opacity:0}
-.ba-knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,99,235,.16),0 10px 24px -8px rgba(30,64,175,.6);transition:transform .2s}
+.ba-knob{position:absolute;top:50%;left:0;transform:translate(calc(-50% + var(--kx,0px)),-50%);width:48px;height:48px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,99,235,.16),0 10px 24px -8px rgba(30,64,175,.6)}
 .ba-knob .icon{font-size:20px;margin:0 -5px}
-.ba.start .ba-knob{transform:translate(10px,-50%)}
-.ba.full .ba-knob{transform:translate(calc(-100% - 10px),-50%)}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
 .ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:100vh}
 .ba-range::-moz-range-thumb{width:48px;height:100vh;border:0}

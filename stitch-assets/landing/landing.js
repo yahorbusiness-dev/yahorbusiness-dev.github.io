@@ -206,9 +206,12 @@
 
   // ---------- Problemet: kortet visar problemet, reglaget dras åt höger och öppnar UngEkonoms lösning ----------
   $$('[data-ba]').forEach(ba => {
-    const r = $('.ba-range', ba), stage = $('.ba-stage', ba), cols = $$('.ba-col', ba);
+    const r = $('.ba-range', ba), stage = $('.ba-stage', ba), cols = $$('.ba-col', ba), knob = $('.ba-knob', ba);
     const set = v => {
       ba.style.setProperty('--pos', v + '%');
+      // Knappen följer linjen men stannar innanför kortets kanter, utan hopp
+      const w = stage.offsetWidth, px = v / 100 * w, r0 = (knob.offsetWidth || 48) / 2 + 10;
+      ba.style.setProperty('--kx', (Math.min(Math.max(px, r0), w - r0) - px).toFixed(1) + 'px');
       r.setAttribute('aria-valuetext', v <= 2 ? 'Problemet visas' : v >= 98 ? 'Hela lösningen visas' : `${Math.round(v)} procent av lösningen visas`);
       ba.classList.toggle('start', v <= 2); ba.classList.toggle('full', v >= 98);
     };
@@ -220,7 +223,7 @@
     new ResizeObserver(fitH).observe(stage.parentElement); if (document.fonts) document.fonts.ready.then(fitH);
     // En liten knuff när kortet kommer i bild visar att reglaget går att dra
     if (!reduce) ba.addEventListener('reveal', () => {
-      let t0; const run = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 1400), v = Math.sin(k * Math.PI) * 16;
+      let t0; const run = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 1600), v = (1 - Math.cos(k * Math.PI * 2)) / 2 * 14;
         if (!ba.dataset.touched) { r.value = Math.round(v); set(v); } if (k < 1 && !ba.dataset.touched) requestAnimationFrame(run); };
       setTimeout(() => requestAnimationFrame(run), 700);
     }, { once: true });
