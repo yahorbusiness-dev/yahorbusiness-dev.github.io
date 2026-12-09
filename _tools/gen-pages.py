@@ -219,22 +219,11 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         <h3>Det här lovar vi</h3>
         <ul class="checks stack">
           <li style="color:#E2E8F0"><span class="icon" aria-hidden="true" style="color:#85F8C4">check_circle</span>Samarbeten påverkar aldrig innehållets objektivitet</li>
+          <li style="color:#E2E8F0"><span class="icon" aria-hidden="true" style="color:#85F8C4">check_circle</span><span><b>Transparens</b>: ni ser hur samarbetet används och vad det leder till</span></li>
+          <li style="color:#E2E8F0"><span class="icon" aria-hidden="true" style="color:#85F8C4">check_circle</span><span><b>Professionalism</b> i varje del av samarbetet</span></li>
+          <li style="color:#E2E8F0"><span class="icon" aria-hidden="true" style="color:#85F8C4">check_circle</span><span><b>Mätbar effekt</b> som vi följer upp tillsammans</span></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="section tight" aria-labelledby="proc-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-reveal><span class="dot"></span>Processen</p>
-        <h2 class="h2 split" id="proc-title">Så kommer vi igång</h2>
-      </div>
-      <ol class="steps" data-stagger>
-        <li><span class="n">1</span><h3>Hör av er</h3><p>Berätta kort om er och vad ni vill åstadkomma.</p></li>
-        <li><span class="n">2</span><h3>Vi tar ett samtal</h3><p>Vi utforskar hur vi kan skapa värde tillsammans.</p></li>
-        <li><span class="n">3</span><h3>Vi bygger samarbetet</h3><p>Ett upplägg som passar er och som gör skillnad för unga.</p></li>
-      </ol>
     </div>
   </section>
 
