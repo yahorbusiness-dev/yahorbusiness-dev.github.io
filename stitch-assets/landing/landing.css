@@ -484,3 +484,4 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .card.join.join-wide{margin-top:16px;min-height:0;padding:28px 30px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:4px;align-items:center}
 .card.join.join-wide .arrow{grid-row:span 2}
 .advisor-soon h3{color:var(--text-2)}
+#hero-title{font-size:clamp(36px,4.6vw,62px);line-height:1.04;margin-top:0}
