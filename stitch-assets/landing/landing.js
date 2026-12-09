@@ -204,24 +204,24 @@
   requestAnimationFrame(heroLoop);
   if (document.fonts) document.fonts.ready.then(sizeHero);
 
-  // ---------- Problemet: dra linjen mellan problem och lösning ----------
+  // ---------- Problemet: kortet visar problemet, reglaget dras åt höger och öppnar UngEkonoms lösning ----------
   $$('[data-ba]').forEach(ba => {
-    const r = $('.ba-range', ba);
+    const r = $('.ba-range', ba), stage = $('.ba-stage', ba), cols = $$('.ba-col', ba);
     const set = v => {
       ba.style.setProperty('--pos', v + '%');
-      r.setAttribute('aria-valuetext', v <= 2 ? 'Hela lösningen visas' : v >= 98 ? 'Hela problemet visas' : `${100 - v} procent lösning visas`);
-      ba.classList.toggle('full', v <= 2);
-      ba.classList.toggle('none', v >= 98);
+      r.setAttribute('aria-valuetext', v <= 2 ? 'Problemet visas' : v >= 98 ? 'Hela lösningen visas' : `${Math.round(v)} procent av lösningen visas`);
+      ba.classList.toggle('start', v <= 2); ba.classList.toggle('full', v >= 98);
     };
     r.addEventListener('input', () => set(+r.value)); set(+r.value);
-    // Kortets höjd = det högsta innehållet när linjen står i mitten, så att ingen text klipps
-    const stage = $('.ba-stage', ba), cols = $$('.ba-col', ba);
-    const fitH = () => { const cur = ba.style.getPropertyValue('--pos'); ba.style.setProperty('--pos', '50%'); ba.classList.remove('full');
-      stage.style.height = Math.max(...cols.map(c => c.offsetHeight)) + 'px'; set(+r.value); };
+    // Kortets höjd = det högsta innehållet i början, i mitten och när lösningen är helt öppen
+    const fitH = () => { stage.style.height = 'auto'; let h = 0;
+      // problemsidan mäts när den är hel eller halv, lösningen likadant (en nästan stängd sida får klippas)
+      [[0, 0], [50, 0], [50, 1], [100, 1]].forEach(([v, i]) => { set(v); h = Math.max(h, cols[i].offsetHeight); });
+      stage.style.height = h + 'px'; set(+r.value); };
     new ResizeObserver(fitH).observe(stage.parentElement); if (document.fonts) document.fonts.ready.then(fitH);
-    // En liten knuff när kortet kommer i bild visar att linjen går att dra
+    // En liten knuff när kortet kommer i bild visar att reglaget går att dra
     if (!reduce) ba.addEventListener('reveal', () => {
-      let t0; const run = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 1400), v = 50 - Math.sin(k * Math.PI) * 14;
+      let t0; const run = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 1400), v = Math.sin(k * Math.PI) * 16;
         if (!ba.dataset.touched) { r.value = Math.round(v); set(v); } if (k < 1 && !ba.dataset.touched) requestAnimationFrame(run); };
       setTimeout(() => requestAnimationFrame(run), 700);
     }, { once: true });
