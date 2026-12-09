@@ -520,7 +520,9 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .ba-ic .icon{font-size:20px}
 .ok .ba-ic{background:#EFF6FF;color:#004AC6}
 .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:0;pointer-events:none;z-index:2}
-.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#2563EB}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#2563EB;transition:opacity .25s}
+/* Linjen syns bara när kortet är på väg att öppnas, inte vid kanterna */
+.ba.start .ba-handle::before,.ba.full .ba-handle::before{opacity:0}
 .ba-knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,99,235,.16),0 10px 24px -8px rgba(30,64,175,.6);transition:transform .2s}
 .ba-knob .icon{font-size:20px;margin:0 -5px}
 .ba.start .ba-knob{transform:translate(10px,-50%)}

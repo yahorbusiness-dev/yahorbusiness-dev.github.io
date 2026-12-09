@@ -29,7 +29,7 @@ def page(file, title, desc, main):
 <meta name="description" content="{desc}"/>
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=30"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=31"/>
 <link rel="stylesheet" href="stitch-assets/landing/pages.css?v=9"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/pages.js?v=3"></script>
