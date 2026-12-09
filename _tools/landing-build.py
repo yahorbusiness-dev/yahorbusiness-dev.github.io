@@ -1,4 +1,6 @@
 import re
+# INAKTUELLT: index.html har ändrats direkt efter att mallen skrevs (hero, Problemet-kortet, texter enligt
+# språkmanualen). Kör inte skriptet utan att först föra in de ändringarna, annars skrivs startsidan tillbaka.
 # Bygger startsidan (index.html) och utkasten i utkast/landing/ från samma mall.
 # Kör från repots rot: python3 _tools/landing-build.py
 import sys, os
