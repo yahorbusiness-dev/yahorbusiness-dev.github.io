@@ -238,7 +238,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Låt oss skapa värde tillsammans', 'Vi tar gärna ett samtal om hur ni kan bidra. Är du ung och vill vara med och bygga UngEkonom? Engagera dig.',
+{cta('Kom igång', 'Låt oss skapa värde tillsammans', 'Hör av er så tar vi gärna ett samtal om hur ni kan bidra.',
  '<a class="btn btn-primary" href="kontakt.html"><span class="icon" aria-hidden="true">handshake</span>Diskutera ett samarbete<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="engagera-dig.html"><span class="icon" aria-hidden="true">volunteer_activism</span>Engagera dig</a>')}
 ''')
 
