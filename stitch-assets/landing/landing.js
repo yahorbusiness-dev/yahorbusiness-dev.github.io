@@ -204,33 +204,29 @@
   requestAnimationFrame(heroLoop);
   if (document.fonts) document.fonts.ready.then(sizeHero);
 
-  // ---------- Caset: ränta på ränta ----------
-  const P = 1000, R = .07 / 12, END = 65;
-  const fv = (start, age) => { const m = Math.max(0, (age - start) * 12); return m ? P * ((1 + R) ** m - 1) / R : 0; };
-  const kr = v => (Math.round(v / 1000) * 1000).toLocaleString('sv-SE') + ' kr';
-  const range = $('#age'), ageOut = $('[data-age]'), kA = $('[data-kpi-a]'), kB = $('[data-kpi-b]'), lA = $('[data-lbl-a]'), lB = $('[data-lbl-b]'), cost = $('[data-cost]');
-  const pathA = $('[data-line-a]'), pathB = $('[data-line-b]'), area = $('[data-area]'), dotA = $('[data-dot-a]'), dotB = $('[data-dot-b]');
-  const CW = 600, CH = 280, A0 = 16; let YMAX = fv(18, END) * 1.08;
-  const X = a => (a - A0) / (END - A0) * CW, Y = v => CH - v / YMAX * CH;
-  const series = s => { let d = ''; for (let a = Math.max(A0, s); a <= END + .001; a += .5) d += (d ? 'L' : 'M') + X(a).toFixed(1) + ',' + Y(fv(s, a)).toFixed(1); return d || `M${X(END)},${CH}`; };
-  let shown = +range.value, target = +range.value, raf = 0;
-  const paint = s => {
-    const a = s, b = s + 10; YMAX = fv(a, END) * 1.08;
-    const dA = series(a), dB = series(b);
-    pathA.setAttribute('d', dA); pathB.setAttribute('d', dB);
-    area.setAttribute('d', dA + `L${X(END)},${CH}L${X(Math.max(A0, a))},${CH}Z`);
-    dotA.setAttribute('cy', Y(fv(a, END)).toFixed(1)); dotB.setAttribute('cy', Y(fv(b, END)).toFixed(1));
-    const va = fv(a, END), vb = fv(b, END);
-    kA.textContent = kr(va); kB.textContent = kr(vb);
-    cost.innerHTML = `Att vänta tio år kostar cirka <b>${kr(va - vb)}</b> vid 65 – fast du bara sätter in 120 000 kr mer om du börjar tidigt.`;
-  };
-  const tick = () => { shown = lerp(shown, target, .16); if (Math.abs(shown - target) < .01) shown = target; paint(shown); if (shown !== target) raf = requestAnimationFrame(tick); else raf = 0; };
-  const onAge = () => {
-    target = +range.value; ageOut.textContent = target; lA.textContent = target; lB.textContent = target + 10;
-    range.style.setProperty('--p', ((target - range.min) / (range.max - range.min) * 100) + '%');
-    if (reduce) { shown = target; paint(target); } else if (!raf) raf = requestAnimationFrame(tick);
-  };
-  range.addEventListener('input', onAge); onAge(); paint(shown);
+  // ---------- Problemet: dra linjen mellan problem och lösning ----------
+  $$('[data-ba]').forEach(ba => {
+    const r = $('.ba-range', ba);
+    const set = v => {
+      ba.style.setProperty('--pos', v + '%');
+      r.setAttribute('aria-valuetext', v <= 2 ? 'Hela lösningen visas' : v >= 98 ? 'Hela problemet visas' : `${100 - v} procent lösning visas`);
+      ba.classList.toggle('full', v <= 2);
+      ba.classList.toggle('none', v >= 98);
+    };
+    r.addEventListener('input', () => set(+r.value)); set(+r.value);
+    // Kortets höjd = det högsta innehållet när linjen står i mitten, så att ingen text klipps
+    const stage = $('.ba-stage', ba), cols = $$('.ba-col', ba);
+    const fitH = () => { const cur = ba.style.getPropertyValue('--pos'); ba.style.setProperty('--pos', '50%'); ba.classList.remove('full');
+      stage.style.height = Math.max(...cols.map(c => c.offsetHeight)) + 'px'; set(+r.value); };
+    new ResizeObserver(fitH).observe(stage.parentElement); if (document.fonts) document.fonts.ready.then(fitH);
+    // En liten knuff när kortet kommer i bild visar att linjen går att dra
+    if (!reduce) ba.addEventListener('reveal', () => {
+      let t0; const run = now => { t0 = t0 || now; const k = Math.min(1, (now - t0) / 1400), v = 50 - Math.sin(k * Math.PI) * 14;
+        if (!ba.dataset.touched) { r.value = Math.round(v); set(v); } if (k < 1 && !ba.dataset.touched) requestAnimationFrame(run); };
+      setTimeout(() => requestAnimationFrame(run), 700);
+    }, { once: true });
+    ['pointerdown', 'keydown'].forEach(ev => r.addEventListener(ev, () => { ba.dataset.touched = '1'; }));
+  });
 
   // ---------- Plattformen: elev / lärare ----------
   const tabs = $$('[role="tab"]'), pill = $('.switch .pill'), panelsWrap = $('.panels');
