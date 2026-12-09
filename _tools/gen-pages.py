@@ -191,7 +191,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         </div>
       </div>
       <div class="advisor advisor-2" id="morgan">
-        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/morgan-lindstrom.jpg" alt="Morgan Lindström, Nya Ledarskapet, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/morgan-lindstrom.jpg?v=2" alt="Morgan Lindström, Nya Ledarskapet, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
         <div class="advisor-text" data-reveal>
           <div class="advisor-head">
             <div>
