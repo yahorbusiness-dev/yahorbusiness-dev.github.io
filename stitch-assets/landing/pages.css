@@ -245,3 +245,6 @@
 .advisor-li:hover{color:#004AC6}
 .advisor-li:hover .icon{transform:translate(2px,-2px)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.advisor-2{margin-top:72px}
+.advisor-org{display:block;height:28px;width:auto;margin:18px 0 4px}
+@media(min-width:900px){.advisor-2{grid-template-columns:1fr minmax(0,440px)}.advisor-2 .advisor-card{order:2}}
