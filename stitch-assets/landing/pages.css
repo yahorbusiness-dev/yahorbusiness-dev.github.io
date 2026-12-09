@@ -239,3 +239,9 @@
 .advisor-role{margin:6px 0 0;font-weight:600;color:#004AC6}
 .advisor-text p{color:var(--text-2);line-height:1.6;max-width:38rem}
 .advisor-text .advisor-role+p{margin-top:18px}
+.advisor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.advisor-li{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:15px;font-weight:600;color:var(--text);transition:color .2s}
+.advisor-li .icon{font-size:18px;transition:transform .3s var(--ease)}
+.advisor-li:hover{color:#004AC6}
+.advisor-li:hover .icon{transform:translate(2px,-2px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
