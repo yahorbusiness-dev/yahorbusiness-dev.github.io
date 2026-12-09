@@ -213,10 +213,9 @@
       ba.classList.toggle('start', v <= 2); ba.classList.toggle('full', v >= 98);
     };
     r.addEventListener('input', () => set(+r.value)); set(+r.value);
-    // Kortets höjd = det högsta innehållet i början, i mitten och när lösningen är helt öppen
+    // Kortets höjd = den högsta av de två sidorna (texten radbryts inte om när man drar)
     const fitH = () => { stage.style.height = 'auto'; let h = 0;
-      // problemsidan mäts när den är hel eller halv, lösningen likadant (en nästan stängd sida får klippas)
-      [[0, 0], [50, 0], [50, 1], [100, 1]].forEach(([v, i]) => { set(v); h = Math.max(h, cols[i].offsetHeight); });
+      h = Math.max(...cols.map(c => c.offsetHeight));
       stage.style.height = h + 'px'; set(+r.value); };
     new ResizeObserver(fitH).observe(stage.parentElement); if (document.fonts) document.fonts.ready.then(fitH);
     // En liten knuff när kortet kommer i bild visar att reglaget går att dra

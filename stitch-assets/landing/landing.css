@@ -500,10 +500,9 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .ba-before{background:#F3F4F6}
 .ba-after{background:#fff;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .ba-after::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(16,185,129,.10);pointer-events:none}
-.ba-in{position:absolute;top:0;bottom:0;overflow:hidden}
-.ba-before .ba-in{left:var(--pos);right:0}
-.ba-after .ba-in{left:0;width:var(--pos)}
-.ba-col{min-width:260px;padding:40px 48px;box-sizing:border-box}
+/* Texten ligger still och avtäcks som en ridå (ingen omradbrytning medan man drar) */
+.ba-in{position:absolute;inset:0;overflow:hidden}
+.ba-col{padding:40px 48px;box-sizing:border-box}
 .ba-tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
 .ba-before .ba-tag{background:#FEF3C7;color:#92400E}
 .ba-after .ba-tag{background:#ECFDF5;color:#006C4A}
@@ -515,7 +514,7 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .ba-stat .pre{display:block;margin:0 0 4px;font-size:15px;line-height:20px;font-weight:600;letter-spacing:0;color:var(--text-2)}
 .ba-stat>span{display:block;margin-top:10px;font-size:16px;line-height:24px;color:var(--text-2);max-width:26ch}
 .ba-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-@media(min-width:760px){.ba.full .ba-list{grid-template-columns:1fr 1fr;gap:16px 40px}}
+@media(min-width:760px){.ba-list{grid-template-columns:1fr 1fr;gap:16px 40px}}
 .ba-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:23px;color:var(--text)}
 .ba-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
 .ba-ic .icon{font-size:20px}
@@ -533,6 +532,6 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .ba-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ba-before .ba-col{padding-left:80px}
 .ba-after .ba-col{padding-right:72px}
-@media(max-width:639px){.ba-stage{min-height:0}.ba-col{min-width:160px;padding:24px 20px}.ba-before .ba-col{padding-left:62px}.ba-after .ba-col{padding-right:44px}.ba-title{font-size:19px;line-height:25px;margin:12px 0 18px}.ba-list{gap:12px}.ba-list li{font-size:14px;line-height:20px}.ba-ic{display:none}.ba-knob{width:42px;height:42px}}
+@media(max-width:639px){.ba-stage{min-height:0}.ba-col{padding:24px 20px}.ba-before .ba-col{padding-left:62px}.ba-after .ba-col{padding-right:64px}.ba-title{font-size:19px;line-height:25px;margin:12px 0 18px}.ba-list{gap:12px}.ba-list li{font-size:14px;line-height:20px}.ba-ic{display:none}.ba-knob{width:42px;height:42px}}
 /* Inga etiketter ovanför rubriker: rubriken står först i sektionen */
 .sec-head > .h2:first-child,.sec-head > .h1:first-child,.cta > canvas + .h2{margin-top:0}
