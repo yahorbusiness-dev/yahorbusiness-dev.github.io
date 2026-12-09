@@ -492,3 +492,43 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .brush-stroke .b2{opacity:.35}
 .split.in .brush-stroke{transform:none}
 @media (prefers-reduced-motion:reduce){.brush-stroke{transition:none;transform:none}}
+/* Problemet: jämförelsekort med dragbar linje. Problemet fyller ytan till vänster om linjen och lösningen ytan
+   till höger; texten radbryts mot linjen, och drar man linjen ända ut fyller lösningen hela kortet */
+.ba{position:relative}
+.ba-stage{position:relative;min-height:400px;border-radius:var(--r-panel);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 60px -32px rgba(15,23,42,.25);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba-layer{position:absolute;inset:0;overflow:hidden}
+.ba-before{background:#F3F4F6}
+.ba-after{background:#fff;clip-path:inset(0 0 0 var(--pos))}
+.ba-after::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(16,185,129,.10);pointer-events:none}
+.ba-in{position:absolute;top:0;bottom:0;overflow:hidden}
+.ba-before .ba-in{left:0;width:var(--pos)}
+.ba-after .ba-in{left:var(--pos);right:0}
+.ba-col{min-width:250px;padding:40px 48px;box-sizing:border-box}
+.ba-before .ba-col{padding-right:40px}
+.ba-after .ba-col{padding-left:40px}
+.ba-tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.ba-before .ba-tag{background:#FEF3C7;color:#92400E}
+.ba-after .ba-tag{background:#ECFDF5;color:#006C4A}
+.ba-tag .icon{font-size:15px}
+.ba-title{margin:16px 0 24px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.ba-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:760px){.ba.full .ba-list{grid-template-columns:1fr 1fr;gap:16px 40px}}
+.ba-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:23px;color:var(--text-2)}
+.ba-after .ba-list li{color:var(--text)}
+.ba-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.ba-ic .icon{font-size:20px}
+.warn .ba-ic{background:#FEF3C7;color:#B45309}
+.ok .ba-ic{background:#EFF6FF;color:#004AC6}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:0;pointer-events:none;z-index:2}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#2563EB}
+.ba-knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,99,235,.16),0 10px 24px -8px rgba(30,64,175,.6);transition:transform .2s}
+.ba-knob .icon{font-size:20px;margin:0 -5px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:100vh}
+.ba-range::-moz-range-thumb{width:48px;height:100vh;border:0}
+.ba:has(.ba-range:focus-visible) .ba-knob{box-shadow:0 0 0 3px #fff,0 0 0 5px #2563EB}
+.ba:has(.ba-range:active) .ba-knob{transform:translate(-50%,-50%) scale(1.06)}
+.ba-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:639px){.ba-stage{min-height:0}.ba-col{min-width:150px;padding:24px 18px}.ba-before .ba-col{padding-right:28px}.ba-after .ba-col{padding-left:28px}.ba-title{font-size:17px;line-height:23px;margin:12px 0 16px}.ba-list{gap:12px}.ba-list li{font-size:14px;line-height:20px}.ba-ic{display:none}.ba-knob{width:42px;height:42px}}
+.ba.full .ba-knob{transform:translate(4px,-50%)}
+.ba.none .ba-knob{transform:translate(calc(-100% - 4px),-50%)}
