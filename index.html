@@ -7,7 +7,7 @@
 <meta name="description" content="Korta lektioner i privatekonomi för gymnasieelever och en bekväm plattform för lärare."/>
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=32"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=34"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/landing.js?v=18"></script>
 <script>
@@ -246,9 +246,15 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
     <div class="cta" data-reveal>
       <canvas aria-hidden="true"></canvas>
       <h2 class="h2 split" id="cta-title">Din första lektion tar 5 minuter</h2>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa konto som elev<span class="icon" aria-hidden="true">arrow_forward</span></a>
-        <a class="btn btn-ghost" href="demo.html"><span class="icon" aria-hidden="true">co_present</span>Begär demo för lärare</a>
+      <div class="cta-paths">
+        <div class="cta-path">
+          <p>Vill du lära dig om aktier, sparande och privatekonomi?</p>
+          <a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa konto som elev<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="cta-path">
+          <p>Vill du i stället ta det till klassrummet?</p>
+          <a class="btn btn-ghost" href="demo.html"><span class="icon" aria-hidden="true">co_present</span>Begär demo för lärare</a>
+        </div>
       </div>
     </div>
   </section>
