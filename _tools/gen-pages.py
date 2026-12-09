@@ -50,13 +50,13 @@ def page(file, title, desc, main):
     open(file, 'w').write(html)
 
 def cta(eyebrow, title, lead, actions):
+    l = f'      <p class="lead">{lead}</p>\n' if lead else ''
     return f'''  <section class="wrap" aria-labelledby="cta-title">
     <div class="cta" data-reveal>
       <canvas aria-hidden="true"></canvas>
       <p class="eyebrow"><span class="dot"></span>{eyebrow}</p>
       <h2 class="h2 split" id="cta-title">{title}</h2>
-      <p class="lead">{lead}</p>
-      <div class="hero-actions">
+{l}      <div class="hero-actions">
         {actions}
       </div>
     </div>
@@ -238,8 +238,8 @@ page('samarbete.html', 'Samarbete – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Låt oss skapa värde tillsammans', 'Hör av er så tar vi gärna ett samtal om hur ni kan bidra.',
- '<a class="btn btn-primary" href="kontakt.html"><span class="icon" aria-hidden="true">handshake</span>Diskutera ett samarbete<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="engagera-dig.html"><span class="icon" aria-hidden="true">volunteer_activism</span>Engagera dig</a>')}
+{cta('Kom igång', 'Låt oss skapa värde tillsammans', '',
+ '<a class="btn btn-primary" href="kontakt.html"><span class="icon" aria-hidden="true">handshake</span>Diskutera ett samarbete<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="engagera-dig.html"><span class="icon" aria-hidden="true">volunteer_activism</span>Engagera dig som elev</a>')}
 ''')
 
 # ---------------- Frågor och svar ----------------
