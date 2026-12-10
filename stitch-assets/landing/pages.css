@@ -231,14 +231,16 @@
 .demo-alt .icon{font-size:18px;color:#004AC6}
 .demo-alt a{color:#004AC6;font-weight:600;text-decoration:none}
 /* Rådgivargrupp (samarbete.html) */
-.advisor{display:grid;gap:32px;align-items:center;margin-top:40px}
+.advisor{display:grid;gap:32px;align-items:start;margin-top:40px}
 @media(min-width:900px){.advisor{grid-template-columns:minmax(0,440px) 1fr;gap:64px}}
 .advisor-card{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,64,175,.55);max-width:440px}
 .advisor-card img{display:block;width:100%;height:auto}
 .advisor-text h3{margin:0;font-size:24px;letter-spacing:-.02em;color:var(--text)}
-.advisor-role{margin:6px 0 0;font-weight:600;color:#004AC6}
+.advisor-role{margin:8px 0 0;font-size:15px;font-weight:500;color:var(--muted)}
 .advisor-text p{color:var(--text-2);line-height:1.6;max-width:38rem}
 .advisor-text .advisor-role+p{margin-top:18px}
+.advisor-text{padding-top:8px}
+.advisor-head{margin-bottom:28px}
 .advisor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .advisor-li{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:15px;font-weight:600;color:var(--text);transition:color .2s}
 .advisor-li .icon{font-size:18px;transition:transform .3s var(--ease)}

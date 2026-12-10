@@ -30,7 +30,7 @@ def page(file, title, desc, main):
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=34"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=11"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=12"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/pages.js?v=3"></script>
 </head>
@@ -175,12 +175,12 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         <p class="lead" data-reveal>Vår rådgivargrupp delar med sig av sin erfarenhet och hjälper oss att ta både praktiska och strategiska beslut.</p>
       </div>
       <div class="advisor">
-        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/oliver-lindh.jpg" alt="Oliver Lindh, privatrådgivare på Swedbank och rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/oliver-lindh.jpg?v=2" alt="Oliver Lindh, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
         <div class="advisor-text" data-reveal>
           <div class="advisor-head">
             <div>
               <h3>Oliver Lindh</h3>
-              <p class="advisor-role">Privatrådgivare, Swedbank</p>
+              <p class="advisor-role">Rådgivare</p>
             </div>
             <a class="advisor-li" href="https://www.linkedin.com/in/oliver-lindh-495106203/" target="_blank" rel="noopener">LinkedIn<span class="icon" aria-hidden="true">north_east</span><span class="sr-only"> (öppnas i ny flik)</span></a>
           </div>
