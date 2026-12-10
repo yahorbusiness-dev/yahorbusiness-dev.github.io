@@ -30,7 +30,7 @@ def page(file, title, desc, main):
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=34"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=12"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=13"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/pages.js?v=3"></script>
 </head>
@@ -171,22 +171,20 @@ page('samarbete.html', 'Samarbete – UngEkonom',
   <section class="section tight" id="radgivargrupp" aria-labelledby="rad-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2 split" id="rad-title">De som hjälper oss framåt</h2>
-        <p class="lead" data-reveal>Vår rådgivargrupp delar med sig av sin erfarenhet och hjälper oss att ta både praktiska och strategiska beslut.</p>
+        <h2 class="h2 split" id="rad-title">Teamet bakom UngEkonom</h2>
+        <p class="lead" data-reveal>Grundaren och rådgivargruppen som hjälper oss att ta både praktiska och strategiska beslut.</p>
       </div>
-      <div class="advisor">
-        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/oliver-lindh.jpg?v=2" alt="Oliver Lindh, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+      <div class="advisor" id="yahor">
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/yahor-melchanka.jpg" alt="Yahor Melchanka, grundare av UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
         <div class="advisor-text" data-reveal>
           <div class="advisor-head">
             <div>
-              <h3>Oliver Lindh</h3>
-              <p class="advisor-role">Rådgivare</p>
+              <h3>Yahor Melchanka</h3>
+              <p class="advisor-role">Grundare</p>
             </div>
-            <a class="advisor-li" href="https://www.linkedin.com/in/oliver-lindh-495106203/" target="_blank" rel="noopener">LinkedIn<span class="icon" aria-hidden="true">north_east</span><span class="sr-only"> (öppnas i ny flik)</span></a>
+            <a class="advisor-li" href="https://www.linkedin.com/in/yahor-melchanka-4a4160335" target="_blank" rel="noopener">LinkedIn<span class="icon" aria-hidden="true">north_east</span><span class="sr-only"> (öppnas i ny flik)</span></a>
           </div>
-          <p>Oliver Lindh började engagera sig i UngEkonom i november 2026 som rådgivare och diskussionspartner. I UngEkonom bidrar Oliver med perspektiv och råd kring både praktiska och strategiska frågor i organisationens utveckling.</p>
-          <p>Oliver arbetar idag som privatrådgivare på Swedbank. Han har tidigare varit aktiv i flera olika organisationer och har även grundat en ideell förening.</p>
-          <p>Oliver har en kandidatexamen i ekonomi från Södertörns högskola.</p>
+          <p>Yahor Melchanka grundade UngEkonom med en idé och en dröm om att påverka den svenska gymnasieutbildningen genom att ge privatekonomin en större plats i den.</p>
         </div>
       </div>
       <div class="advisor advisor-2" id="morgan">
@@ -201,6 +199,21 @@ page('samarbete.html', 'Samarbete – UngEkonom',
           </div>
           <img class="advisor-org" src="stitch-assets/partners/nya-ledarskapet.png?v=2" alt="Nya Ledarskapet" width="678" height="88" loading="lazy" decoding="async"/>
           <p>Morgan är en del av vår rådgivargrupp och bidrar med erfarenhet när vi tar praktiska och strategiska beslut. Han presenterar sig snart här.</p>
+        </div>
+      </div>
+      <div class="advisor advisor-3" id="oliver">
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/oliver-lindh.jpg?v=2" alt="Oliver Lindh, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <div class="advisor-text" data-reveal>
+          <div class="advisor-head">
+            <div>
+              <h3>Oliver Lindh</h3>
+              <p class="advisor-role">Rådgivare</p>
+            </div>
+            <a class="advisor-li" href="https://www.linkedin.com/in/oliver-lindh-495106203/" target="_blank" rel="noopener">LinkedIn<span class="icon" aria-hidden="true">north_east</span><span class="sr-only"> (öppnas i ny flik)</span></a>
+          </div>
+          <p>Oliver Lindh började engagera sig i UngEkonom i november 2026 som rådgivare och diskussionspartner. I UngEkonom bidrar Oliver med perspektiv och råd kring både praktiska och strategiska frågor i organisationens utveckling.</p>
+          <p>Oliver arbetar idag som privatrådgivare på Swedbank. Han har tidigare varit aktiv i flera olika organisationer och har även grundat en ideell förening.</p>
+          <p>Oliver har en kandidatexamen i ekonomi från Södertörns högskola.</p>
         </div>
       </div>
     </div>
