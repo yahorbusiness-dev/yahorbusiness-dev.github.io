@@ -175,7 +175,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         <p class="lead" data-reveal>Grundaren och rådgivargruppen som hjälper oss att ta både praktiska och strategiska beslut.</p>
       </div>
       <div class="advisor" id="yahor">
-        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/yahor-melchanka.jpg" alt="Yahor Melchanka, grundare av UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/yahor-melchanka.jpg?v=2" alt="Yahor Melchanka, grundare av UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
         <div class="advisor-text" data-reveal>
           <div class="advisor-head">
             <div>
