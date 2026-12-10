@@ -184,10 +184,9 @@ page('samarbete.html', 'Samarbete – UngEkonom',
             </div>
             <a class="advisor-li" href="https://www.linkedin.com/in/oliver-lindh-495106203/" target="_blank" rel="noopener">LinkedIn<span class="icon" aria-hidden="true">north_east</span><span class="sr-only"> (öppnas i ny flik)</span></a>
           </div>
-          <p>Jag arbetar idag som privatrådgivare på bank och som instruktör i Hammarby Akademi. Genom åren har jag arbetat i flera olika organisationer och roller.</p>
-          <p>I UngEkonom är jag bollplank och rådgivare när vi spånar idéer, både praktiska och strategiska. Jag engagerar mig för att jag brinner för UngEkonoms arbete och den skillnad organisationen vill göra för ungas ekonomiska kunskaper.</p>
-          <p>Engagemanget är oftast några träffar per kvartal och tar inte mycket tid i vardagen. Det går därför bra att bidra vid sidan av jobbet.</p>
-          <p>Jag ser fram emot att fler vill engagera sig och hjälpa UngEkonom att nå fler gymnasieskolor och driva förändringen framåt.</p>
+          <p>Oliver Lindh började engagera sig i UngEkonom i november 2026 som rådgivare och bollplank. I UngEkonom bidrar Oliver med perspektiv och råd kring både praktiska och strategiska frågor i organisationens utveckling.</p>
+          <p>Oliver arbetar idag som privatrådgivare på Swedbank. Han har tidigare varit aktiv i flera olika organisationer och har även grundat en ideell förening.</p>
+          <p>Oliver har en kandidatexamen i ekonomi från Södertörns högskola.</p>
         </div>
       </div>
       <div class="advisor advisor-2" id="morgan">
