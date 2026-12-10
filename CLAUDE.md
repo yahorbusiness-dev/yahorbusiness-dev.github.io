@@ -145,6 +145,12 @@ public pages, in the platform or in the admin panel (the user's choice, overridi
 (Artiklar, Nyhetsbrev, Press), the "Nyhetsbrevet startar snart" box and Instagram/TikTok/YouTube were removed at the
 user's request.
 
+## Texter från användaren
+
+When the user dictates or writes text for the site ("skriv att …"), stay as close to their wording as possible: only fix
+grammar and spelling and apply the language manual's rules (numbers, punctuation, terms). Don't rephrase, shorten or swap
+words for synonyms. If a change beyond that seems needed, ask first.
+
 ## Filer
 
 `README.md` has a map of every page. Live pages stay in the repo root under their current
