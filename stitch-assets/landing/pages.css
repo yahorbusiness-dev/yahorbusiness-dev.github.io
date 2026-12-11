@@ -194,12 +194,39 @@
 .consent a{color:#004AC6;font-weight:600;text-decoration:none}
 .form-error{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FEE2E2;color:#991B1B;font-size:14px;font-weight:600}
 .demo-form .submit{width:100%;margin-top:20px}
-.demo-form .submit[disabled]{opacity:.7;cursor:wait}
+.demo-form .submit[disabled]:not(.is-sending):not(.is-sent){opacity:.7;cursor:wait}
 .form-note{margin:14px 0 0;text-align:center}
 .form-note a{color:#004AC6;font-weight:600}
 .demo-done{text-align:center;padding:24px 8px;outline:0}
-.done-ic{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#ECFDF5;color:#006C4A}
-.done-ic .icon{font-size:34px}
+.done-ic{position:relative;width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#ECFDF5;color:#006C4A}
+.done-ic svg{width:72px;height:72px;overflow:visible}
+.done-ic .dc{fill:none;stroke:#006C4A;stroke-width:2.5;opacity:.25;transform:rotate(-90deg);transform-origin:26px 26px}
+.done-ic .dk{fill:none;stroke:#006C4A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.done-ic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(16,185,129,.35);opacity:0}
+.done-dot{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#2563EB;opacity:0}
+.done-dot:nth-child(odd){background:#10B981;width:5px;height:5px;margin:-2.5px}
+.demo-done.play .done-ic{animation:doneIc .6s cubic-bezier(.2,1.4,.4,1) both}
+.demo-done.play .dc{stroke-dasharray:151;stroke-dashoffset:151;opacity:1;animation:doneDraw .6s .1s cubic-bezier(.65,0,.35,1) forwards,doneFade .5s .9s forwards}
+.demo-done.play .dk{stroke-dasharray:34;stroke-dashoffset:34;animation:doneDraw .45s .45s cubic-bezier(.65,0,.35,1) forwards}
+.demo-done.play .done-ic::after{animation:donePulse 1.1s .55s ease-out}
+.demo-done.play .done-dot{animation:doneDot .8s .5s cubic-bezier(.2,.8,.2,1) forwards}
+.demo-done.play .h3,.demo-done.play p,.demo-done.play .hero-actions{animation:doneUp .6s cubic-bezier(.2,.8,.2,1) both}
+.demo-done.play .h3{animation-delay:.35s}.demo-done.play p{animation-delay:.45s}.demo-done.play .hero-actions{animation-delay:.6s}
+@keyframes doneIc{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes doneDraw{to{stroke-dashoffset:0}}
+@keyframes doneFade{to{opacity:.25}}
+@keyframes donePulse{0%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.4)}100%{opacity:0;box-shadow:0 0 0 26px rgba(16,185,129,0)}}
+@keyframes doneDot{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-58px) scale(.4)}}
+@keyframes doneUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.demo-form .submit.is-sending{cursor:wait;opacity:1}
+.demo-form .submit.is-sending .icon{font-size:0;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sendSpin .7s linear infinite}
+@keyframes sendSpin{to{transform:rotate(360deg)}}
+.demo-form .submit.is-sent,.demo-form .submit.is-sent[disabled]{opacity:1;cursor:default;background:#059669;box-shadow:0 12px 32px -12px rgba(5,150,105,.55);animation:sentPop .5s cubic-bezier(.2,1.4,.4,1)}
+.sent-check{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:doneDraw .4s .15s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes sentPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+[data-form-body]{transition:opacity .25s,transform .25s}
+[data-form-body].is-leaving{opacity:0;transform:translateY(-8px)}
+@media(prefers-reduced-motion:reduce){.demo-done.play *,.demo-done.play .done-ic::after,.demo-form .submit.is-sent,.sent-check{animation:none!important;stroke-dashoffset:0!important}.done-dot{display:none}}
 .demo-done p{color:var(--text-2);margin:10px 0 0}
 .demo-done .hero-actions{justify-content:center;margin-top:24px}
 @media(max-width:639px){.demo-form{padding:22px;border-radius:22px}.demo-done .hero-actions .btn{width:100%}}
