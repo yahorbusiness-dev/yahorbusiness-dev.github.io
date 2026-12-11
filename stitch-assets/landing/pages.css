@@ -225,8 +225,8 @@
 .demo-form .submit.is-sent,.demo-form .submit.is-sent[disabled]{opacity:1;cursor:default;background:#059669;box-shadow:0 12px 32px -12px rgba(5,150,105,.55);animation:sentPop .5s cubic-bezier(.2,1.4,.4,1)}
 .sent-check{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:doneDraw .4s .15s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes sentPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-[data-form-body]{transition:opacity .25s,transform .25s}
-[data-form-body].is-leaving{opacity:0;transform:translateY(-8px)}
+[data-form-body],.sec-head:has(+form){transition:opacity .25s,transform .25s}
+[data-form-body].is-leaving,.sec-head.is-leaving{opacity:0;transform:translateY(-8px)}
 @media(prefers-reduced-motion:reduce){.demo-done.play *,.demo-done.play .done-ic::after,.demo-form .submit.is-sent,.sent-check{animation:none!important;stroke-dashoffset:0!important}.done-dot{display:none}}
 .demo-done p{color:var(--text-2);margin:10px 0 0}
 .demo-done .hero-actions{justify-content:center;margin-top:24px}

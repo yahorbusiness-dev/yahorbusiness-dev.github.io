@@ -22,6 +22,21 @@
     btn.disabled = on;
     btn.classList.toggle('is-sending', on);
   };
+  // Rubriken ovanför formuläret (bara där den står direkt före, som på Engagera dig)
+  const sentHead = form => { const h = form.previousElementSibling; return h && h.classList.contains('sec-head') ? h : null; };
+  // Tackrutan står kvar om sidan laddas om, så länge fliken är öppen (sessionStorage)
+  const sentKey = form => 'ue-sent:' + location.pathname + ':' + [...form.attributes].map(a => a.name).find(n => /^data-.*form$/.test(n));
+  const remember = form => { try { sessionStorage.setItem(sentKey(form), $('[data-done-email]', form)?.textContent || ''); } catch (e) { /* ingen lagring */ } };
+  $$('form [data-form-done]').forEach(done => {
+    const form = done.closest('form');
+    let email = null;
+    try { email = sessionStorage.getItem(sentKey(form)); } catch (e) { /* ingen lagring */ }
+    if (email === null) return;
+    const em = $('[data-done-email]', form); if (em) em.textContent = email;
+    $('[data-form-body]', form).hidden = true;
+    done.hidden = false;
+    const head = sentHead(form); if (head) head.hidden = true;
+  });
   window.ueFormSent = async form => {
     const btn = $('[data-submit]', form), body = $('[data-form-body]', form), done = $('[data-form-done]', form);
     const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
@@ -30,8 +45,12 @@
     btn.disabled = true;
     btn.innerHTML = SENT_CHECK + '<span>Skickat</span>';
     await wait(1250);
+    const head = sentHead(form);
     body.classList.add('is-leaving');
+    if (head) head.classList.add('is-leaving');
+    remember(form);
     await wait(260);
+    if (head) head.hidden = true;
     const h0 = form.getBoundingClientRect().height;
     body.hidden = true;
     done.hidden = false;
