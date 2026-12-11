@@ -552,3 +552,7 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 #caset .ba-stat>span{font-size:17px;line-height:26px;margin-top:12px}
 #caset .ba-after .ba-title{margin-top:0}
 #caset .ba-after .ba-col{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+/* Färgövergång i rubriker: läggs på varje ord (ordanimationen ger varje ord ett eget lager, och då
+   kan Chrome tappa background-clip:text på föräldern så att texten blir osynlig) */
+.split .grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.split .grad-text .w>span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
