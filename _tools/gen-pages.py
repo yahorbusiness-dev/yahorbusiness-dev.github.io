@@ -83,7 +83,7 @@ page('var-vision.html', 'Vår vision – UngEkonom',
         {back}
         <p class="eyebrow" data-reveal><span class="dot"></span>Vår vision</p>
         <h1 class="h1 split" id="page-title">UngEkonom startades utifrån ett samhällsproblem</h1>
-        <p class="lead" data-reveal>Vi ville bygga det vi själva hade önskat fanns när vi var yngre: ett enkelt ställe att lära sig privatekonomi och sparande. Vi lyssnar på vad unga frågar efter och förbättrar lektionerna hela tiden, så att fler känner sig trygga med sina pengar.</p>
+        <p class="lead" data-reveal>Vi ville bygga det vi själva hade önskat fanns när vi var yngre: ett enkelt ställe att lära sig privatekonomi och sparande. Vi lyssnar på vad unga frågar efter och förbättrar lektionerna hela tiden, så att fler känner sig trygga med sina pengar</p>
       </div>
       <div class="stats" data-stagger>
         <div><b data-count="13">13</b><span>aktiva elever</span></div>
@@ -98,7 +98,7 @@ page('var-vision.html', 'Vår vision – UngEkonom',
       <div class="sec-head center">
         <p class="eyebrow" data-reveal><span class="dot"></span>Vår resa</p>
         <h2 class="h2 split" id="resa-title">Vår resa hittills</h2>
-        <p class="lead" data-reveal>Från en idé i december 2025 till första pilotskolan och vinsten på Business Gala hösten 2026.</p>
+        <p class="lead" data-reveal>Från en idé i december 2025 till första pilotskolan och vinsten på Business Gala hösten 2026</p>
       </div>
       <ol class="timeline" data-stagger>
 {tl_html}
@@ -106,7 +106,7 @@ page('var-vision.html', 'Vår vision – UngEkonom',
     </div>
   </section>
 
-{cta('Var med', 'Nästa kapitel skriver vi tillsammans', 'Vill du vara med och bygga UngEkonom, eller har du en idé om hur fler unga kan lära sig om pengar? Hör av dig.',
+{cta('Var med', 'Nästa kapitel skriver vi tillsammans', 'Vill du vara med och bygga UngEkonom, eller har du en idé om hur fler unga kan lära sig om pengar? Hör av dig',
  '<a class="btn btn-primary" href="engagera-dig.html"><span class="icon" aria-hidden="true">volunteer_activism</span>Engagera dig<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="kontakt.html"><span class="icon" aria-hidden="true">mail</span>Kontakta oss</a>')}
 ''')
 
@@ -120,7 +120,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         {back}
         <p class="eyebrow" data-reveal><span class="dot"></span>Samarbete</p>
         <h1 class="h1 split" id="page-title">Bygg framtidens ekonomiska trygghet tillsammans med oss</h1>
-        <p class="lead" data-reveal>Vi söker företag, organisationer och myndigheter som vill ge fler unga verktygen att förstå och ta kontroll över sin ekonomi.</p>
+        <p class="lead" data-reveal>Vi söker företag, organisationer och myndigheter som vill ge fler unga verktygen att förstå och ta kontroll över sin ekonomi</p>
         <div class="hero-actions" data-reveal>
           <a class="btn btn-primary" href="kontakt.html">Diskutera ett samarbete<span class="icon" aria-hidden="true">arrow_forward</span></a>
           <a class="btn btn-ghost" href="#bidra">Så kan ni bidra</a>
@@ -155,7 +155,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
       <div class="sec-head center">
         <p class="eyebrow" data-reveal><span class="dot"></span>Partners</p>
         <h2 class="h2 split" id="med-title">Vi vill samarbeta med</h2>
-        <p class="lead" data-reveal>Aktörer som delar vår tro på att ekonomisk kunskap är en rättighet, inte ett privilegium.</p>
+        <p class="lead" data-reveal>Aktörer som delar vår tro på att ekonomisk kunskap är en rättighet, inte ett privilegium</p>
       </div>
       <div class="chips" data-stagger style="justify-content:center">
         <span class="chip"><span class="icon" aria-hidden="true">account_balance</span>Banker</span>
@@ -172,7 +172,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
     <div class="wrap">
       <div class="sec-head">
         <h2 class="h2 split" id="rad-title">Teamet bakom UngEkonom</h2>
-        <p class="lead" data-reveal>Grundaren och rådgivargruppen som hjälper oss att ta både praktiska och strategiska beslut.</p>
+        <p class="lead" data-reveal>Grundaren och rådgivargruppen som hjälper oss att ta både praktiska och strategiska beslut</p>
       </div>
       <div class="advisor" id="yahor">
         <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/yahor-melchanka.jpg?v=2" alt="Yahor Melchanka, grundare av UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
@@ -224,7 +224,7 @@ page('samarbete.html', 'Samarbete – UngEkonom',
       <div>
         <p class="eyebrow" data-reveal><span class="dot"></span>Integritet</p>
         <h2 class="h2 split" id="int-title">Utbildning kommer alltid först</h2>
-        <p class="lead" data-reveal>Vi är noga med vår integritet. Det är därför unga, lärare och skolor litar på oss.</p>
+        <p class="lead" data-reveal>Vi är noga med vår integritet. Det är därför unga, lärare och skolor litar på oss</p>
       </div>
       <div class="panel-box" data-reveal>
         <span class="icon big" aria-hidden="true">verified_user</span>
@@ -260,7 +260,7 @@ page('fragor-och-svar.html', 'Frågor och svar – UngEkonom',
         {back}
         <p class="eyebrow" data-reveal><span class="dot"></span>Frågor och svar</p>
         <h1 class="h1 split" id="page-title">Vanliga frågor om UngEkonom</h1>
-        <p class="lead" data-reveal>Hittar du inte svaret du letar efter? Hör av dig till oss, vi svarar gärna.</p>
+        <p class="lead" data-reveal>Hittar du inte svaret du letar efter? Hör av dig till oss, vi svarar gärna</p>
       </div>
     </div>
   </section>
@@ -273,7 +273,7 @@ page('fragor-och-svar.html', 'Frågor och svar – UngEkonom',
     </div>
   </section>
 
-{cta('Fler frågor', 'Vi svarar gärna', 'Mejla oss om du undrar något mer. Lärare kan också boka en demo av lärarvyn.',
+{cta('Fler frågor', 'Vi svarar gärna', 'Mejla oss om du undrar något mer. Lärare kan också boka en demo av lärarvyn',
  '<a class="btn btn-primary" href="kontakt.html"><span class="icon" aria-hidden="true">mail</span>Kontakta oss<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="' + DEMO + '"><span class="icon" aria-hidden="true">co_present</span>Begär demo för lärare</a>')}
 ''')
 
@@ -287,7 +287,7 @@ page('kontakt.html', 'Kontakt – UngEkonom',
         {back}
         <p class="eyebrow" data-reveal><span class="dot"></span>Kontakt</p>
         <h1 class="h1 split" id="page-title">Hör av dig till oss</h1>
-        <p class="lead" data-reveal>Har du en fråga, vill boka en demo, engagera dig eller bara säga hej? Mejla oss, vi svarar så snart vi kan.</p>
+        <p class="lead" data-reveal>Har du en fråga, vill boka en demo, engagera dig eller bara säga hej? Mejla oss, vi svarar så snart vi kan</p>
       </div>
       <div class="mailcard" data-reveal>
         <span class="ic"><span class="icon" aria-hidden="true">mail</span></span>
@@ -319,7 +319,7 @@ page('kontakt.html', 'Kontakt – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Läs, repetera och använd kunskaperna', 'Med våra interaktiva lektioner kan du använda det du lär dig i verkligheten.',
+{cta('Kom igång', 'Läs, repetera och använd kunskaperna', 'Med våra interaktiva lektioner kan du använda det du lär dig i verkligheten',
  '<a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa konto<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="auth.html"><span class="icon" aria-hidden="true">login</span>Logga in</a>')}
 ''')
 print('ok')
@@ -373,13 +373,13 @@ tones = ['', 'green', 'amber', '', 'green']
 topic_html = '\n'.join(f'''        <article class="card"><span class="ic {tones[i]}"><span class="icon" aria-hidden="true">{ic}</span></span><span class="card-role">{tag}</span><h3>{h}</h3><p>{p}</p><div class="actions"><a class="tlink" href="{href}">{lbl}<span class="icon" aria-hidden="true">arrow_forward</span></a></div></article>''' for i, (ic, h, p, tag, href, lbl) in enumerate(topics))
 page('for-elever.html', 'För elever – UngEkonom',
  'Korta lektioner i privatekonomi som ger dig kunskap och självförtroende att ta smarta ekonomiska beslut i vuxenlivet.', f'''
-{hero('För elever', 'Ekonomi som faktiskt fastnar', 'Ingen lär dig att deklarera, jämföra sparkonton eller läsa ditt första lönebesked i skolan. Inte än i alla fall. Tills dess finns UngEkonom: korta lektioner du hinner med på bussen hem.',
+{hero('För elever', 'Ekonomi som faktiskt fastnar', 'Ingen lär dig att deklarera, jämföra sparkonton eller läsa ditt första lönebesked i skolan. Inte än i alla fall. Tills dess finns UngEkonom: korta lektioner du hinner med på bussen hem',
   btn(REG, 'Skapa konto', 'school') + NL + '  ' + btn('#amnen', 'Se vad du lär dig', '', 'ghost', False),
   checks(['3–5 minuter per lektion', 'Ett quiz efter varje lektion']))}
 
   <section class="section tight" aria-labelledby="bygg-title">
     <div class="wrap">
-{head('Så funkar det', 'Byggt för dig som har fullt upp', 'Du behöver inte avsätta en hel kväll. En lektion tar några minuter, och du fortsätter där du slutade.', hid='bygg-title')}
+{head('Så funkar det', 'Byggt för dig som har fullt upp', 'Du behöver inte avsätta en hel kväll. En lektion tar några minuter, och du fortsätter där du slutade', hid='bygg-title')}
       <div class="cards" data-stagger>
         {ic_card('schedule', 'Korta lektioner', 'Varje lektion handlar om en sak i taget. Inga långa föreläsningar.')}
         {ic_card('bolt', 'XP och streak', 'Varje avklarad lektion ger XP och håller din streak vid liv. Quizet visar att du faktiskt har förstått.', 'amber')}
@@ -390,7 +390,7 @@ page('for-elever.html', 'För elever – UngEkonom',
 
   <section class="section tight alt" id="amnen" aria-labelledby="amnen-title">
     <div class="wrap">
-{head('Ämnen', 'Det här lär du dig', '5 ämnen som tar dig från noll till att förstå hur pengar fungerar. Den första lektionen i varje ämne är öppen nu.', hid='amnen-title')}
+{head('Ämnen', 'Det här lär du dig', '5 ämnen som tar dig från noll till att förstå hur pengar fungerar. Den första lektionen i varje ämne är öppen nu', hid='amnen-title')}
       <div class="cards" data-stagger>
 {topic_html}
       </div>
@@ -399,14 +399,14 @@ page('for-elever.html', 'För elever – UngEkonom',
 
   <section class="section tight" aria-labelledby="steg-title">
     <div class="wrap">
-{head('Kom igång', '3 steg till din första lektion', 'Från konto till första avklarade lektion på ungefär 5 minuter.', hid='steg-title')}
+{head('Kom igång', '3 steg till din första lektion', 'Från konto till första avklarade lektion på ungefär 5 minuter', hid='steg-title')}
       <ol class="steps" data-stagger>
 {steps([('Skapa ett konto', 'Det tar under 1 minut.'), ('Välj ett ämne', 'Börja där du är nyfiken. Du kan byta när du vill.'), ('Klara första lektionen', 'Läs, gör quizet och samla dina första XP.')])}
       </ol>
     </div>
   </section>
 
-{cta('Redo att börja?', 'Ta din första lektion idag', 'Skapa ett konto och kom igång direkt. Vill du att hela klassen ska vara med? Tipsa din lärare om UngEkonom för lärare.',
+{cta('Redo att börja?', 'Ta din första lektion idag', 'Skapa ett konto och kom igång direkt. Vill du att hela klassen ska vara med? Tipsa din lärare om UngEkonom för lärare',
  btn(REG, 'Skapa konto som elev', 'school') + NL + btn('for-larare.html', 'UngEkonom för lärare', 'co_present', 'ghost', False))}
 ''')
 
@@ -414,7 +414,7 @@ page('for-elever.html', 'För elever – UngEkonom',
 TREG = 'larare-konto.html?mode=register'
 page('for-larare.html', 'För lärare – UngEkonom',
  'Ett färdigt lektionspaket, en klasskod och hela klassens framsteg i en lärarvy.', f'''
-{hero('För lärare', 'Gör privatekonomi till en del av din undervisning', 'Ett färdigt lektionspaket och en egen lärarvy som kompletterar din undervisning. Byggt tillsammans med lärare, för klassrummet.',
+{hero('För lärare', 'Gör privatekonomi till en del av din undervisning', 'Ett färdigt lektionspaket och en egen lärarvy som kompletterar din undervisning. Byggt tillsammans med lärare, för klassrummet',
   btn(TREG, 'Skapa lärarkonto', 'co_present') + NL + '  ' + btn(DEMO, 'Begär demo', 'calendar_month', 'ghost', False),
   checks(['Klart att använda', 'Anpassat efter klassen']))}
 
@@ -433,7 +433,7 @@ page('for-larare.html', 'För lärare – UngEkonom',
       <div>
         <p class="eyebrow" data-reveal><span class="dot"></span>Lärarvyn</p>
         <h2 class="h2 split" id="vy-title">Följ klassen på ett ställe</h2>
-        <p class="lead" data-reveal>Se hur många som har klarat varje lektion och vilka elever som kan behöva lite extra stöd. Eleverna går med med en klasskod, och lektionspaketet dyker upp på deras översikt.</p>
+        <p class="lead" data-reveal>Se hur många som har klarat varje lektion och vilka elever som kan behöva lite extra stöd. Eleverna går med med en klasskod, och lektionspaketet dyker upp på deras översikt</p>
         <ul class="checks stack" data-reveal>
           <li><span class="icon" aria-hidden="true">check_circle</span>Klasskod och antal platser som du väljer själv</li>
           <li><span class="icon" aria-hidden="true">check_circle</span>Status per elev och lektion</li>
@@ -461,14 +461,14 @@ page('for-larare.html', 'För lärare – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Vill du testa med din klass?', 'Begär en demo så visar vi lektionspaketet och lärarvyn. Vill hela skolan vara med? Läs om UngEkonom för skolor.',
+{cta('Kom igång', 'Vill du testa med din klass?', 'Begär en demo så visar vi lektionspaketet och lärarvyn. Vill hela skolan vara med? Läs om UngEkonom för skolor',
  btn('demo.html', 'Begär demo', 'co_present') + NL + btn('for-gymnasieskolor.html', 'UngEkonom för skolor', 'school', 'ghost', False))}
 ''')
 
 # ---------------- För skolor ----------------
 page('for-gymnasieskolor.html', 'För skolor – UngEkonom',
  'För gymnasieskolor erbjuder vi ett lektionspaket, en demoversion av plattformen och ett upplägg för en lyckad integration.', f'''
-{hero('UngEkonom i skolan', 'Gör privatekonomi levande i klassrummet', 'Vårt program för gymnasieskolor som gör undervisningen i privatekonomi mer varierad, relevant och engagerande för eleverna.',
+{hero('UngEkonom i skolan', 'Gör privatekonomi levande i klassrummet', 'Vårt program för gymnasieskolor som gör undervisningen i privatekonomi mer varierad, relevant och engagerande för eleverna',
   btn('demo-gymnasiet.html', 'Boka demo för gymnasiet', 'co_present') + NL + '  ' + btn('#program', 'Se programmet', '', 'ghost', False),
   checks(['För gymnasieskolor', 'Komplement till undervisningen', 'Praktisk kunskap för livet']))}
 
@@ -499,14 +499,14 @@ page('for-gymnasieskolor.html', 'För skolor – UngEkonom',
 
   <section class="section tight" aria-labelledby="lar-title">
     <div class="wrap">
-{head('Innehåll', 'Det här lär sig eleverna', 'Enkelt att förstå och nära vardagen, från första lönen till första sparandet.', hid='lar-title')}
+{head('Innehåll', 'Det här lär sig eleverna', 'Enkelt att förstå och nära vardagen, från första lönen till första sparandet', hid='lar-title')}
       <div class="chips" data-stagger>
         {chip('account_balance_wallet', 'Budget')}{chip('savings', 'Sparande')}{chip('credit_card', 'Lån och skulder')}{chip('balance', 'Ekonomiska beslut')}{chip('auto_graph', 'Ränta på ränta')}{chip('pie_chart', 'Fonder och aktier')}
       </div>
     </div>
   </section>
 
-{cta('Kom igång', 'Ge eleverna bättre ekonomiska förutsättningar', 'Boka en demo av lektionspaketet för skolans lärare. Efter demon kan ni också boka en föreläsning för eleverna. Är du lärare och vill börja med din egen klass? Skapa ett lärarkonto.',
+{cta('Kom igång', 'Ge eleverna bättre ekonomiska förutsättningar', 'Boka en demo av lektionspaketet för skolans lärare. Efter demon kan ni också boka en föreläsning för eleverna. Är du lärare och vill börja med din egen klass? Skapa ett lärarkonto',
  btn('demo-gymnasiet.html', 'Boka demo för gymnasiet', 'co_present') + NL + btn('kontakt.html', 'Kontakta oss', 'mail', 'ghost', False))}
 ''')
 
@@ -548,7 +548,7 @@ def area(name, label, ph=''):
           </div>'''
 VOL_FORM = f'''  <section class="section tight alt" id="anmalan" aria-labelledby="anm-title">
     <div class="wrap vol-wrap">
-{head('Intresseanmälan', 'Berätta lite om dig', 'Det tar några minuter. Vi går igenom ditt svar och hör av oss om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom.', True, 'anm-title')}
+{head('Intresseanmälan', 'Berätta lite om dig', 'Det tar några minuter. Vi går igenom ditt svar och hör av oss om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom', True, 'anm-title')}
       <form class="demo-form vol-form" data-vol-form novalidate data-reveal>
         <div data-form-body>
 {qset('areas', 'Vad skulle du helst vilja arbeta med? <span class="opt">Välj ett eller flera</span>', [optbox('checkbox', 'areas', t, i) for i, t in VOL_AREAS])}
@@ -576,7 +576,7 @@ VOL_FORM = f'''  <section class="section tight alt" id="anmalan" aria-labelledby
   </section>'''
 page('engagera-dig.html', 'Engagera dig – UngEkonom',
  'Engagera dig i UngEkonom: bygg erfarenhet, testa dina styrkor och hjälp fler ungdomar att få koll på sin ekonomi. Fyll i intresseanmälan.', f'''
-{hero('Engagera dig', 'Engagera dig i UngEkonom', 'UngEkonom är skapat av unga, för unga. Hos oss bygger du erfarenhet, testar dina styrkor och hjälper fler ungdomar att få koll på sin ekonomi.',
+{hero('Engagera dig', 'Engagera dig i UngEkonom', 'Är du ung och vill engagera dig i UngEkonom? Här kan du välja vad du vill vara med och göra',
   FORMBTN + NL + '  ' + btn('#omraden', 'Se vad du kan göra', '', 'ghost', False))}
 
   <section class="section tight" aria-labelledby="ut-title">
@@ -592,7 +592,7 @@ page('engagera-dig.html', 'Engagera dig – UngEkonom',
 
   <section class="section tight alt" id="omraden" aria-labelledby="omr-title">
     <div class="wrap">
-{head('Områden', 'Hur kan jag engagera mig?', 'Välj ett eller flera områden som låter roligt. Du behöver inte vara expert, bara nyfiken.', True, 'omr-title')}
+{head('Områden', 'Hur kan jag engagera mig?', 'Välj ett eller flera områden som låter roligt. Du behöver inte vara expert, bara nyfiken', True, 'omr-title')}
       <div class="chips" data-stagger style="justify-content:center">
         {''.join(chip(i, t) for i, t in areas)}
       </div>
@@ -610,7 +610,7 @@ page('engagera-dig.html', 'Engagera dig – UngEkonom',
 
 {VOL_FORM}
 
-{cta('Företag', 'Representerar du ett företag?', 'Är du över 30 år, arbetar i näringslivet eller representerar ett företag? Bli samarbetspartner i stället.',
+{cta('Företag', 'Representerar du ett företag?', 'Är du över 30 år, arbetar i näringslivet eller representerar ett företag? Bli samarbetspartner i stället',
  btn('samarbete.html', 'Bli samarbetspartner', 'handshake') + NL + btn('kontakt.html', 'Kontakta oss', 'mail', 'ghost', False))}
 ''')
 
@@ -620,7 +620,7 @@ toc = '\n'.join(f'          <li><a href="#{sid}">{h}</a></li>' for sid, h, _ in 
 secs = '\n'.join(f'''        <section id="{sid}" class="pol-sec" data-reveal><h2>{h}</h2>{body}</section>''' for sid, h, body in pol['secs'])
 page('integritetspolicy.html', 'Integritetspolicy – UngEkonom',
  'Så hanterar UngEkonom dina personuppgifter: vad vi sparar, varför, vem som ser dem, hur länge och hur du raderar ditt konto.', f'''
-{hero('Integritet', 'Integritetspolicy', 'Så här hanterar UngEkonom dina personuppgifter: vad vi sparar, varför, vem som ser dem och hur du får dem raderade.', '', f'<p class="small" data-reveal style="margin-top:16px">{pol["upd"]}</p>', mark=False)}
+{hero('Integritet', 'Integritetspolicy', 'Så här hanterar UngEkonom dina personuppgifter: vad vi sparar, varför, vem som ser dem och hur du får dem raderade', '', f'<p class="small" data-reveal style="margin-top:16px">{pol["upd"]}</p>', mark=False)}
 
   <section class="section tight" style="padding-top:8px" aria-label="Policyn">
     <div class="wrap pol">
@@ -650,7 +650,7 @@ page('demo.html', 'Begär demo – UngEkonom',
         {back}
         <p class="eyebrow" data-reveal><span class="dot"></span>För lärare</p>
         <h1 class="h1 split" id="page-title">Begär en demo</h1>
-        <p class="lead" data-reveal>Berätta vem du är och vilken skola du arbetar på, så hör vi av oss och visar lärarvyn och lektionspaketet.</p>
+        <p class="lead" data-reveal>Berätta vem du är och vilken skola du arbetar på, så hör vi av oss och visar lärarvyn och lektionspaketet</p>
         <ul class="checks stack" data-reveal>
           <li><span class="icon" aria-hidden="true">check_circle</span>Vi går igenom lärarvyn och lektionspaketet</li>
           <li><span class="icon" aria-hidden="true">check_circle</span>Du får en klasskod att testa med direkt</li>
@@ -715,7 +715,7 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
         <a class="crumb" href="for-gymnasieskolor.html"><span class="icon" aria-hidden="true">arrow_back</span>UngEkonom för skolor</a>
         <p class="eyebrow" data-reveal><span class="dot"></span>För gymnasieskolor</p>
         <h1 class="h1 split" id="page-title">Boka demo för gymnasiet</h1>
-        <p class="lead" data-reveal>Vi visar lektionspaketet och lärarvyn för skolans lärare, så att ni kan se hur UngEkonom passar i er undervisning. Vi bokar demon tillsammans och bestämmer en tid som passar er.</p>
+        <p class="lead" data-reveal>Vi visar lektionspaketet och lärarvyn för skolans lärare, så att ni kan se hur UngEkonom passar i er undervisning. Vi bokar demon tillsammans och bestämmer en tid som passar er</p>
         <ul class="checks stack" data-reveal>
           <li><span class="icon" aria-hidden="true">check_circle</span>Genomgång av lärarvyn och lektionspaketet</li>
           <li><span class="icon" aria-hidden="true">check_circle</span>Så fungerar klasser och klasskoder</li>
