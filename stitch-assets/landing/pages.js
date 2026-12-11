@@ -178,7 +178,7 @@
       if (!reduce) parts.forEach(el => el.animate([{ filter: 'blur(6px)', opacity: 0, transform: 'scale(1.04)' }, { filter: 'blur(0)', opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }));
     };
     clearTimeout(b._t);
-    if (!b.classList.contains('done')) swap(true, 'Kopierad adress', 'check');
+    if (!b.classList.contains('done')) swap(true, 'Kopierad', 'check');
     toast(`${v} är kopierad`);
     b._t = setTimeout(() => swap(false, 'Kopiera adress', 'content_copy'), 2400);
   }));
