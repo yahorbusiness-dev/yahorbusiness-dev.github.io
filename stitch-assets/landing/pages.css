@@ -127,6 +127,7 @@
 .mailcard .addr a:hover{color:#004AC6}
 .mailcard .acts{display:flex;flex-wrap:wrap;gap:10px}
 .page-hero.center .mailcard{margin-left:auto;margin-right:auto;text-align:left}
+.copy{transition:background .35s,color .35s,box-shadow .35s,transform .35s var(--ease)}
 .copy.done{background:#ECFDF5;color:#006C4A;box-shadow:inset 0 0 0 1px #A7F3D0}
 @media(max-width:639px){.mailcard{padding:22px}.mailcard .acts,.mailcard .acts .btn{width:100%}}
 
