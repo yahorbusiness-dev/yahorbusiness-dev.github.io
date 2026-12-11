@@ -179,6 +179,7 @@
 .demo-grid .sec-head{max-width:34rem}
 .demo-grid.sent{display:block}
 .demo-grid.sent>.demo-form{max-width:720px;margin:0 auto}
+.demo-grid.sent>[data-demo-form]{max-width:none}
 .page-hero.sent,.page-hero.sent[class]{padding:calc(var(--hdr) + 120px) 0 0}
 .demo-grid .checks.stack{margin-top:28px}
 .demo-form{position:relative;padding:32px;border-radius:28px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 30px 60px -30px rgba(15,23,42,.3)}
