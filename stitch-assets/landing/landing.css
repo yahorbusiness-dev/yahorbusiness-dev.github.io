@@ -541,3 +541,12 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .cta-path{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 20px;border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .cta-path p{flex:1;display:flex;align-items:center;margin:0;font-size:17px;line-height:25px;font-weight:500;color:#fff;max-width:26ch;text-wrap:balance}
 @media(max-width:639px){.cta-path .btn{width:100%;justify-content:center}}
+/* Dagens utmaning: luft mellan rubrik och kort, större siffror, problemsidan utan märke och rubrik */
+#caset .sec-head{margin-bottom:44px}
+#caset .ba-before .ba-stats{margin:0 auto;text-align:center;width:100%}
+#caset .ba-before .ba-stat>span{margin-left:auto;margin-right:auto}
+#caset .ba-before .ba-col{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+#caset .ba-stats{gap:40px}
+#caset .ba-stat b{font-size:clamp(52px,6.4vw,84px);letter-spacing:-.04em}
+#caset .ba-stat .pre{font-size:17px}
+#caset .ba-stat>span{font-size:17px;line-height:26px;margin-top:12px}
