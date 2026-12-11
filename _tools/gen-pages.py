@@ -32,7 +32,7 @@ def page(file, title, desc, main):
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=40"/>
 <link rel="stylesheet" href="stitch-assets/landing/pages.css?v=15"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="stitch-assets/landing/pages.js?v=6"></script>
+<script defer src="stitch-assets/landing/pages.js?v=7"></script>
 </head>
 <body data-theme="ungekonom">
 <div class="progress" aria-hidden="true"></div>
