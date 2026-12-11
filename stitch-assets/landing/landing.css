@@ -550,3 +550,5 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 #caset .ba-stat b{font-size:clamp(52px,6.4vw,84px);letter-spacing:-.04em}
 #caset .ba-stat .pre{font-size:17px}
 #caset .ba-stat>span{font-size:17px;line-height:26px;margin-top:12px}
+#caset .ba-after .ba-title{margin-top:0}
+#caset .ba-after .ba-col{display:flex;flex-direction:column;justify-content:center;min-height:100%}
