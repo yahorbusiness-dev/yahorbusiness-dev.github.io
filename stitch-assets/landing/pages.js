@@ -23,7 +23,9 @@
     btn.classList.toggle('is-sending', on);
   };
   // Rubriken ovanför formuläret (bara där den står direkt före, som på Engagera dig)
+  // På demosidorna (texten bredvid formuläret) centreras tackrutan när texten är borta
   const sentHead = form => { const h = form.previousElementSibling; return h && h.classList.contains('sec-head') ? h : null; };
+  const markSent = form => { form.parentElement.classList.add('sent'); form.closest('section')?.classList.add('sent'); };
   // Tackrutan står kvar om sidan laddas om, så länge fliken är öppen (sessionStorage)
   const sentKey = form => 'ue-sent:' + location.pathname + ':' + [...form.attributes].map(a => a.name).find(n => /^data-.*form$/.test(n));
   const remember = form => { try { sessionStorage.setItem(sentKey(form), $('[data-done-email]', form)?.textContent || ''); } catch (e) { /* ingen lagring */ } };
@@ -35,7 +37,7 @@
     const em = $('[data-done-email]', form); if (em) em.textContent = email;
     $('[data-form-body]', form).hidden = true;
     done.hidden = false;
-    const head = sentHead(form); if (head) head.hidden = true;
+    const head = sentHead(form); if (head) { head.hidden = true; markSent(form); }
   });
   window.ueFormSent = async form => {
     const btn = $('[data-submit]', form), body = $('[data-form-body]', form), done = $('[data-form-done]', form);
@@ -50,14 +52,18 @@
     if (head) head.classList.add('is-leaving');
     remember(form);
     await wait(260);
-    if (head) head.hidden = true;
-    const h0 = form.getBoundingClientRect().height;
+    const r0 = form.getBoundingClientRect();
+    if (head) { head.hidden = true; markSent(form); }
     body.hidden = true;
     done.hidden = false;
-    const h1 = form.getBoundingClientRect().height;
+    const r1 = form.getBoundingClientRect();
     if (!reduce && form.animate) {
       form.style.overflow = 'hidden';
-      form.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' })
+      const moved = Math.abs(r1.left - r0.left) > 8;
+      const kf = moved
+        ? [{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }]
+        : [{ height: r0.height + 'px' }, { height: r1.height + 'px' }];
+      form.animate(kf, { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' })
         .finished.then(() => { form.style.overflow = ''; }, () => { form.style.overflow = ''; });
       const ic = $('.done-ic', done);
       if (ic && !ic.querySelector('.done-dot')) {
@@ -71,9 +77,9 @@
       done.classList.add('play');
     }
     done.focus({ preventScroll: true });
-    const top = form.getBoundingClientRect().top;
-    if (top < 90) {
-      const y = scrollY + top - 110;
+    const top = form.getBoundingClientRect().top, inHero = form.closest('.page-hero.sent');
+    if (inHero || top < 90) {
+      const y = inHero ? 0 : scrollY + top - 110;
       if (window.lenis) window.lenis.scrollTo(y, { duration: 1 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }
   };

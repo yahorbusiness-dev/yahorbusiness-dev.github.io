@@ -177,6 +177,9 @@
 .demo-grid{display:grid;gap:40px;align-items:start}
 @media(min-width:1000px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}}
 .demo-grid .sec-head{max-width:34rem}
+.demo-grid.sent{display:block}
+.demo-grid.sent>.demo-form{max-width:720px;margin:0 auto}
+.page-hero.sent,.page-hero.sent[class]{padding:calc(var(--hdr) + 120px) 0 0}
 .demo-grid .checks.stack{margin-top:28px}
 .demo-form{position:relative;padding:32px;border-radius:28px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 30px 60px -30px rgba(15,23,42,.3)}
 .demo-form .h3{margin:0 0 18px}
