@@ -30,7 +30,7 @@ def page(file, title, desc, main):
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=40"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=16"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=17"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/pages.js?v=8"></script>
 </head>
@@ -547,7 +547,7 @@ def area(name, label, ph=''):
             <label for="{name}">{label} <span class="opt">(valfritt)</span></label>
             <textarea id="{name}" name="{name}" rows="3" maxlength="2000"{p}></textarea>
           </div>'''
-VOL_FORM = f'''  <section class="section tight alt" id="anmalan" aria-labelledby="anm-title">
+VOL_FORM = f'''  <section class="section tight" id="anmalan" aria-labelledby="anm-title">
     <div class="wrap vol-wrap">
 {head('Intresseanmälan', 'Berätta lite om dig', 'Det tar några minuter. Vi går igenom ditt svar och hör av oss om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom', True, 'anm-title')}
       <form class="demo-form vol-form" data-vol-form novalidate data-reveal>
