@@ -169,9 +169,18 @@
       const t = document.createElement('textarea'); t.value = v; document.body.append(t); t.select();
       try { document.execCommand('copy'); } catch (e2) { /* inget urklipp */ } t.remove();
     }
-    b.classList.add('done'); if (lbl) lbl.textContent = 'Kopierad'; if (ic) ic.textContent = 'check';
+    // Texten och ikonen blurras bort, byts och blurras fram igen
+    const swap = async (done, text, icon) => {
+      const parts = [ic, lbl].filter(Boolean);
+      if (!reduce) await Promise.all(parts.map(el => el.animate([{ filter: 'blur(0)', opacity: 1, transform: 'none' }, { filter: 'blur(6px)', opacity: 0, transform: 'scale(.96)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished));
+      b.classList.toggle('done', done);
+      if (lbl) lbl.textContent = text; if (ic) ic.textContent = icon;
+      if (!reduce) parts.forEach(el => el.animate([{ filter: 'blur(6px)', opacity: 0, transform: 'scale(1.04)' }, { filter: 'blur(0)', opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }));
+    };
+    clearTimeout(b._t);
+    if (!b.classList.contains('done')) swap(true, 'Kopierad adress', 'check');
     toast(`${v} är kopierad`);
-    setTimeout(() => { b.classList.remove('done'); if (lbl) lbl.textContent = 'Kopiera adress'; if (ic) ic.textContent = 'content_copy'; }, 2400);
+    b._t = setTimeout(() => swap(false, 'Kopiera adress', 'content_copy'), 2400);
   }));
 
   onScroll();
