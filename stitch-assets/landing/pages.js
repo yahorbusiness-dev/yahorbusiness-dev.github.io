@@ -13,6 +13,52 @@
     window.lenis = new window.Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: true, anchors: { offset: -84 } });
   }
 
+  // Formulär (demo, gymnasiedemo, intresseanmälan): knappen visar "Skickar…" med
+  // en snurra, blir grön med en bock som ritas fram ("Skickat"), sedan glider
+  // formuläret ihop och tackrutan kommer fram med en animerad bock och en puls.
+  const SENT_CHECK = '<svg class="sent-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  window.ueFormSending = (form, on) => {
+    const btn = $('[data-submit]', form);
+    btn.disabled = on;
+    btn.classList.toggle('is-sending', on);
+  };
+  window.ueFormSent = async form => {
+    const btn = $('[data-submit]', form), body = $('[data-form-body]', form), done = $('[data-form-done]', form);
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    btn.classList.remove('is-sending');
+    btn.classList.add('is-sent');
+    btn.disabled = true;
+    btn.innerHTML = SENT_CHECK + '<span>Skickat</span>';
+    await wait(1250);
+    body.classList.add('is-leaving');
+    await wait(260);
+    const h0 = form.getBoundingClientRect().height;
+    body.hidden = true;
+    done.hidden = false;
+    const h1 = form.getBoundingClientRect().height;
+    if (!reduce && form.animate) {
+      form.style.overflow = 'hidden';
+      form.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' })
+        .finished.then(() => { form.style.overflow = ''; }, () => { form.style.overflow = ''; });
+      const ic = $('.done-ic', done);
+      if (ic && !ic.querySelector('.done-dot')) {
+        for (let i = 0; i < 10; i++) {
+          const d = document.createElement('i');
+          d.className = 'done-dot';
+          d.style.setProperty('--a', (i * 36 + 18) + 'deg');
+          ic.appendChild(d);
+        }
+      }
+      done.classList.add('play');
+    }
+    done.focus({ preventScroll: true });
+    const top = form.getBoundingClientRect().top;
+    if (top < 90) {
+      const y = scrollY + top - 110;
+      if (window.lenis) window.lenis.scrollTo(y, { duration: 1 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+
   // Sidhuvud och förloppslinje
   const hdr = $('.hdr'), bar = $('.progress');
   let lastY = 0;

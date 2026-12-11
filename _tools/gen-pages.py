@@ -30,9 +30,9 @@ def page(file, title, desc, main):
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=40"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=13"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=14"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="stitch-assets/landing/pages.js?v=3"></script>
+<script defer src="stitch-assets/landing/pages.js?v=4"></script>
 </head>
 <body data-theme="ungekonom">
 <div class="progress" aria-hidden="true"></div>
@@ -567,7 +567,7 @@ VOL_FORM = f'''  <section class="section tight alt" id="anmalan" aria-labelledby
           <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka anmälan</span></button>
         </div>
         <div class="demo-done" data-form-done hidden tabindex="-1">
-          <span class="done-ic"><span class="icon" aria-hidden="true">check</span></span>
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
           <h2 class="h3">Tack för att du vill engagera dig i UngEkonom</h2>
           <p>Vi går igenom ditt svar och återkommer till <b data-done-email></b> om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom.</p>
         </div>
@@ -637,7 +637,7 @@ page('integritetspolicy.html', 'Integritetspolicy – UngEkonom',
   </section>
 ''')
 s2 = open('engagera-dig.html').read()
-s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/volunteer.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/volunteer.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('engagera-dig.html', 'w').write(s2)
 print('ok2')
 
@@ -682,7 +682,7 @@ page('demo.html', 'Begär demo – UngEkonom',
           <p class="small form-note">Vill du hellre mejla? Skriv till <a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a>.</p>
         </div>
         <div class="demo-done" data-form-done hidden tabindex="-1">
-          <span class="done-ic"><span class="icon" aria-hidden="true">check</span></span>
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
           <h2 class="h3">Tack, vi har fått din förfrågan</h2>
           <p>Vi hör av oss till <b data-done-email></b> inom 24 timmar.</p>
           <div class="hero-actions"><a class="btn btn-ghost" href="for-larare.html">Läs mer för lärare</a><a class="btn btn-primary" href="larare-konto.html?mode=register"><span class="icon" aria-hidden="true">co_present</span>Skapa lärarkonto<span class="icon" aria-hidden="true">arrow_forward</span></a></div>
@@ -693,7 +693,7 @@ page('demo.html', 'Begär demo – UngEkonom',
 '''.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/landing/pages.js'))
 # Supabase-skript bara på demosidan
 s = open('demo.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo.html', 'w').write(s)
 
 # ---------------- Demo för gymnasiet ----------------
@@ -758,7 +758,7 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
           <p class="small form-note">Vill du hellre mejla? Skriv till <a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a>.</p>
         </div>
         <div class="demo-done" data-form-done hidden tabindex="-1">
-          <span class="done-ic"><span class="icon" aria-hidden="true">check</span></span>
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
           <h2 class="h3">Tack, vi har fått er förfrågan</h2>
           <p>Vi hör av oss till <b data-done-email></b> inom 24 timmar och föreslår en tid för demon.</p>
           <div class="hero-actions"><a class="btn btn-ghost" href="for-gymnasieskolor.html">Tillbaka till För skolor</a></div>
@@ -768,6 +768,6 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
   </section>
 """)
 s = open('demo-gymnasiet.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/school-demo.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/school-demo.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo-gymnasiet.html', 'w').write(s)
 print('ok3')

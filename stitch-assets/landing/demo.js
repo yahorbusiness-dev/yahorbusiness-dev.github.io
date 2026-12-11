@@ -5,6 +5,7 @@
   if (!form || !window.supabase) return;
   const sb = window.supabase.createClient('https://psvjlxqdqcuhmafqorlv.supabase.co', 'sb_publishable_yuBvIFJ1sU3sfLpC0P3rmA_lNdgxITd', { auth: { persistSession: false } });
   const $ = s => form.querySelector(s);
+  const sending = on => window.ueFormSending ? window.ueFormSending(form, on) : (btn.disabled = on);
   const btn = $('[data-submit]'), lbl = $('[data-submit-label]'), formErr = $('[data-form-error]');
 
   const rules = {
@@ -33,20 +34,20 @@
     const names = [...Object.keys(rules), 'consent'];
     const bad = names.filter(n => !check(n));
     if (bad.length) { form.elements[bad[0]].focus(); return; }
-    btn.disabled = true; lbl.textContent = 'Skickar…';
+    lbl.textContent = 'Skickar…'; sending(true);
     const f = form.elements;
     const { error } = await sb.rpc('request_demo', {
       p_name: f.name.value, p_school: f.school.value, p_email: f.email.value,
       p_phone: f.phone.value || null, p_role: f.role.value || null, p_message: f.message.value || null,
     });
-    btn.disabled = false; lbl.textContent = 'Skicka förfrågan';
+    sending(false); lbl.textContent = 'Skicka förfrågan';
     if (error) {
       formErr.textContent = error.code === 'P0001' && error.message ? error.message : 'Det gick inte att skicka just nu. Försök igen, eller mejla hej@ungekonom.se.';
       formErr.hidden = false;
       return;
     }
     $('[data-done-email]').textContent = f.email.value.trim();
-    $('[data-form-body]').hidden = true;
-    const done = $('[data-form-done]'); done.hidden = false; done.focus();
+    if (window.ueFormSent) window.ueFormSent(form);
+    else { $('[data-form-body]').hidden = true; const done = $('[data-form-done]'); done.hidden = false; done.focus(); }
   });
 })();
